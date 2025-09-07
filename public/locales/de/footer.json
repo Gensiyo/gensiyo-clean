@@ -1,0 +1,34 @@
+{
+  "quickNav": "Schnellnavigation",
+  "allRights": "Alle Rechte vorbehalten.",
+  "contact": {
+    "title": "Kontakt",
+    "api": "API-Dokumentation"
+  },
+  "products": {
+    "title": "Produkte",
+    "alpha": "Alpha-Version",
+    "beta": "Beta-Version",
+    "pro": "Pro-Version",
+    "enterprise": "Enterprise"
+  },
+  "connect": {
+    "title": "Connect",
+    "community": "Öffentliche Community",
+    "market": "Marktplatz",
+    "mylab": "MyLab",
+    "profile": "Profil"
+  },
+  "account": {
+    "title": "Konto",
+    "profile": "Profil",
+    "billing": "Abrechnung"
+  },
+  "legal": {
+    "title": "Rechtliches",
+    "privacy": "Datenschutz",
+    "terms": "Nutzungsbedingungen",
+    "license": "Lizenz"
+  }
+}
+

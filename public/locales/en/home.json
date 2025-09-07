@@ -1,0 +1,33 @@
+{
+  "hero": {
+    "h1a": "Maximize Cognitive Potential",
+    "h1b": "Build the Cognitive Economy™",
+    "sub": "<strong>Gensiyo™</strong> — General System of Intelligent Understanding & Orchestration<br/><strong>Gen-DCE-OS™</strong> — Dynamic Cognitive Economic Operating System",
+    "primary": "Get Started",
+    "secondary": "Learn More"
+  },
+  "framework": {
+    "title": "Holistic Cognitive Growth",
+    "subtitle": "Elevate your core cognitive and soft skills with Gensiyo",
+    "ctaMirror": "Open Mirror",
+    "ctaLearn": "Open Learn"
+  },
+  "mirror": {
+    "title": "Gen-Cog Mirror™",
+    "subtitle": "Discover your cognitive boundaries and potential",
+    "list": [
+      "Map your thinking patterns and preferences",
+      "Spot blind spots and growth areas",
+      "Get personalized improvement insights"
+    ],
+    "cta": "Start Assessment"
+  },
+  "final": {
+    "title": "Cognition is Productivity™",
+    "subtitle": "Join the future of the cognitive economy",
+    "primary": "Free Trial",
+    "secondary": "Sign Up",
+    "tertiary": "Contact Us"
+  }
+}
+

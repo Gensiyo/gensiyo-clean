@@ -1,0 +1,21 @@
+{
+  "hero": {
+    "title": "订阅与账单",
+    "subtitle": "管理你的订阅计划和支付方式。"
+  },
+  "sections": {
+    "plan": {
+      "title": "订阅计划",
+      "desc": "查看或升级你的套餐。"
+    },
+    "invoices": {
+      "title": "发票记录",
+      "desc": "下载历史账单与支付凭证。"
+    },
+    "payment": {
+      "title": "支付方式",
+      "desc": "绑定或更新信用卡 / PayPal 信息。"
+    }
+  }
+}
+

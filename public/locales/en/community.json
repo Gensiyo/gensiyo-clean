@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "title": "Community",
+    "description": "Share your Mirror insights, learning paths and collaboration templates."
+  },
+  "hero": {
+    "title": "Community",
+    "subtitle": "Share insights, connect people, orchestrate innovation."
+  },
+  "tabs": { "public": "Public", "profile": "My Profile" },
+  "actions": {
+    "searchPlaceholder": "Search posts / keywords…",
+    "newPost": "New Post",
+    "readMore": "Read more"
+  },
+  "filter": {
+    "all": "All topics",
+    "mirror": "Gen-Cog Mirror",
+    "learn": "Gen-Learn",
+    "connect": "Gen-Connect"
+  },
+  "announcement": {
+    "title": "Announcements",
+    "items": [
+      "New: Team retrospective templates",
+      "Event: Mirror practice sharing (Fri 20:00)",
+      "Code: Respect, honesty, reproducibility"
+    ]
+  },
+  "empty": "No matching content. Try another keyword or filter?",
+  "profile": {
+    "nickname": "Your nickname",
+    "subtitle": "Create your cognitive identity and connect your knowledge graph.",
+    "emptyFeed": "No posts yet. Create your first post!"
+  },
+  "sample": {
+    "post1": {
+      "title": "Using Gen-Cog Mirror to identify my decision preferences",
+      "summary": "I realized I over-rely on intuition under time pressure. Here are my review methods and practice checklist."
+    },
+    "post2": {
+      "title": "Connecting my knowledge graph to the learning path",
+      "summary": "I decomposed 'systems thinking' into nodes and sequenced them by difficulty and dependency."
+    },
+    "post3": {
+      "title": "Team retrospective template (copyable)",
+      "summary": "Turn meetings into knowledge assets with four steps: Goal–Action–Result–Insight."
+    }
+  }
+}
+

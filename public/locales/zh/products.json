@@ -1,0 +1,32 @@
+{
+  "mirror": {
+    "overview": {
+      "title": "Gen-Cog Mirror 概览",
+      "subtitle": "从适合你的版本开始：快速体验、深度诊断、专业能力、或企业治理。",
+      "seePricing": "查看价格",
+      "note": "不同版本的题量与报告深度不同；可随时从低版本升级。"
+    },
+    "alpha": {
+      "title": "Mirror Alpha",
+      "desc": "10 道题，快速得到基础洞察与初步建议。",
+      "badge": "入门 / 快速体验"
+    },
+    "beta": {
+      "title": "Mirror Beta",
+      "desc": "更完整的诊断维度，带有追踪与建议迭代。",
+      "badge": "进阶 / 追踪"
+    },
+    "pro": {
+      "title": "Mirror Pro",
+      "desc": "专业级评估，含趋势分析与能力画像。",
+      "badge": "专业 / 深度"
+    },
+    "enterprise": {
+      "title": "Mirror Enterprise",
+      "desc": "面向组织的成员洞察、团队对齐与治理能力。",
+      "badge": "组织 / 治理"
+    },
+    "cta": "立即体验"
+  }
+}
+

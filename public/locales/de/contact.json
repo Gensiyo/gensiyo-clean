@@ -1,0 +1,21 @@
+{
+  "hero": {
+    "title": "Kontakt",
+    "subtitle": "Fragen oder Kooperationsideen? Kontaktieren Sie das Gensiyo-Team."
+  },
+  "sections": {
+    "email": {
+      "title": "E-Mail",
+      "desc": "Schreiben Sie uns an support@gensiyo.com. Wir antworten innerhalb von 2 Werktagen."
+    },
+    "form": {
+      "title": "Online-Formular",
+      "desc": "Füllen Sie das Kontaktformular aus, unser Team meldet sich zeitnah."
+    },
+    "social": {
+      "title": "Soziale Medien",
+      "desc": "Folgen Sie uns auf unseren Kanälen, um aktuelle Informationen zu erhalten."
+    }
+  }
+}
+

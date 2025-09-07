@@ -1,0 +1,59 @@
+{
+  "hero": {
+    "title": "Community",
+    "subtitle": "Teile Einsichten, Lernpfade und Kollaborationsvorlagen; baue ein dezentrales kognitives Netzwerk auf."
+  },
+  "tabs": {
+    "public": "Öffentlicher Feed",
+    "profile": "Profil"
+  },
+  "search": {
+    "placeholder": "Beiträge/Stichwörter suchen…"
+  },
+  "filter": {
+    "all": "Alle Themen",
+    "mirror": "Gen-Cog Mirror",
+    "learn": "Gen-Learn",
+    "connect": "Gen-Connect"
+  },
+  "actions": {
+    "newPost": "Neuer Beitrag",
+    "readMore": "Mehr lesen"
+  },
+  "announcement": {
+    "title": "Ankündigungen",
+    "items": [
+      "Neu: Team-Retrospektiven-Vorlagenpaket",
+      "Event: Mirror-Praxis-Session (Fr 20:00)",
+      "Regeln: Respekt, Ehrlichkeit, Reproduzierbarkeit"
+    ]
+  },
+  "topics": {
+    "title": "Heiße Themen",
+    "tags": ["Entscheidungspräferenzen", "Lernpfad", "Wissensgraph", "Teamarbeit", "Retro-Tools"]
+  },
+  "posts": {
+    "items": [
+      {
+        "title": "Mit Gen-Cog Mirror meine Entscheidungspräferenzen erkennen",
+        "summary": "Ich bemerkte, dass ich unter Zeitdruck zu sehr auf Intuition vertraue. Habe Reflexionsmethoden und Übungslisten dokumentiert.",
+        "time": "Vor 2 Stunden",
+        "timestamp": "2025-09-05T10:00:00Z"
+      },
+      {
+        "title": "Meinen Wissensgraphen mit Lernpfad verknüpfen",
+        "summary": "Die Knoten von 'Systemdenken' zerlegt und nach Schwierigkeit und Abhängigkeit geordnet.",
+        "time": "Gestern",
+        "timestamp": "2025-09-04T15:30:00Z"
+      },
+      {
+        "title": "Team-Retrospektive-Vorlage (wiederverwendbar)",
+        "summary": "Sitzungen in Wissenswerte verwandelt durch Ziel–Aktion–Ergebnis–Einsicht.",
+        "time": "Vor 3 Tagen",
+        "timestamp": "2025-09-02T20:00:00Z"
+      }
+    ]
+  },
+  "empty": "Keine passenden Inhalte. Versuche ein anderes Stichwort oder Filter."
+}
+

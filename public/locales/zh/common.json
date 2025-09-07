@@ -1,0 +1,26 @@
+{
+  "site": {
+    "title": "GENSIYO 认知平台",
+    "tagline": "连接理解与行动"
+  },
+  "hero": {
+    "cta": "欢迎体验 <bold>Gen-Cog Mirror</bold>，开始你的认知之旅。"
+  },
+  "nav": {
+    "home": "首页",
+    "about": "关于我们",
+    "products": "产品",
+    "pricing": "价格",
+    "community": "社区",
+    "auth": "注册/登录",
+    "lang": "语言"
+  },
+"actions": {
+    "learnMore": "了解更多",
+    "getStarted": "开始使用"
+  },
+  "lang": {
+    "label": "语言"
+  }
+}
+

@@ -1,0 +1,59 @@
+{
+  "hero": {
+    "title": "About Us",
+    "subtitle": "Gensiyo™ — General System of Intelligent Understanding & Orchestration"
+  },
+  "mission": {
+    "p1": "We live in an age of information overload. Data floods in every second, yet true insight remains scarce. Gensiyo™ aims to enable human–AI co-evolution in cognition to break this dilemma.",
+    "p2": "By structuring information, reflective analysis, and creative practice, we help individuals and organizations gain high-quality cognition and executable strategies in complex environments."
+  },
+  "philosophy": {
+    "title": "Our Core Philosophy",
+    "coEvolution": {
+      "title": "Human–AI Co-Evolution",
+      "items": [
+        "AI provides instant information and analysis; humans apply first principles and systems thinking to create new value.",
+        "A bi-directional loop reduces errors and bias, making cognitive upgrades predictable, repeatable, and scalable."
+      ]
+    },
+    "dei": {
+      "title": "Decentralized Experiment in Innovation",
+      "items": [
+        "Not dependent on centralized institutions; users, teams, and outcomes are nodes in the network.",
+        "Innovation is orchestrated, not controlled."
+      ]
+    },
+    "ce": {
+      "title": "Vision of the Cognitive Economy",
+      "items": [
+        "Beyond the information economy lies the cognitive economy; cognition becomes a new productive force.",
+        "Human–AI collaboration unlocks unprecedented potential and amplifies value."
+      ]
+    }
+  },
+  "how": {
+    "title": "How We Realize This",
+    "intro": "Imagine a Dynamic Cognitive Economy Operating System (Gen-DCE-OS™):",
+    "items": [
+      "Instant access to structured information and analysis",
+      "Deep processing into knowledge graphs and upgrade paths",
+      "Breakthroughs via critical thinking and creativity",
+      "Continuous evolution in the AI ⇆ Human cycle",
+      "Decentralized sharing that spreads, accumulates, and monetizes cognitive value"
+    ],
+    "outro": "We turn diagnostics into action, action into knowledge, and knowledge into repeatable innovation capability."
+  },
+  "vision": {
+    "title": "Our Vision",
+    "p1": "Empower everyone to become a unique thought leader in their field. Fuse creativity with computation to transform how people think and work.",
+    "p2": "Accelerate society’s shift from information consumption to cognitive-economy creation."
+  },
+  "closing": {
+    "brand": "Gensiyo™",
+    "tagline": "Amplify Your Mind. Create Your Future.",
+    "ctaPricing": "See Pricing",
+    "ctaCommunity": "Join Community",
+    "ctaContact": "Contact Us"
+  }
+}
+

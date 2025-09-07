@@ -1,0 +1,32 @@
+{
+  "mirror": {
+    "overview": {
+      "title": "Gen-Cog Mirror Übersicht",
+      "subtitle": "Starte mit der passenden Version: schneller Einstieg, tiefere Diagnostik, Pro-Funktionen oder Enterprise-Governance.",
+      "seePricing": "Preise ansehen",
+      "note": "Die Versionen unterscheiden sich in Fragenanzahl und Berichttiefe; ein Upgrade ist jederzeit möglich."
+    },
+    "alpha": {
+      "title": "Mirror Alpha",
+      "desc": "10 Fragen für schnelle Einblicke und erste Empfehlungen.",
+      "badge": "Einstieg / Schnell"
+    },
+    "beta": {
+      "title": "Mirror Beta",
+      "desc": "Erweiterte Diagnostik mit Fortschritts-Tracking und iterativen Tipps.",
+      "badge": "Fortgeschritten / Tracking"
+    },
+    "pro": {
+      "title": "Mirror Pro",
+      "desc": "Professionelle Bewertung mit Trendanalysen und Profilen.",
+      "badge": "Professional / Tiefe"
+    },
+    "enterprise": {
+      "title": "Mirror Enterprise",
+      "desc": "Organisationsebene: Team-Ausrichtung und Governance.",
+      "badge": "Organisation / Governance"
+    },
+    "cta": "Entdecken"
+  }
+}
+

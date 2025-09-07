@@ -1,0 +1,11 @@
+{
+  "title": "Gen-Cog Mirror",
+  "intro": "A lightweight assessment to reflect on your cognition and behavior patterns.",
+  "start": "Start Assessment",
+  "cta": "Try Now",
+  "steps": {
+    "one": "Answer 10 short questions",
+    "two": "Get your mirror report",
+    "three": "Receive next-step recommendations"
+  }
+}

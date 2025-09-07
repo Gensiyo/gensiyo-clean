@@ -1,0 +1,119 @@
+{
+  "hero": {
+    "title": "灵活透明的价格方案",
+    "subtitle": "从个人到团队，按需起步，随时扩展。",
+    "note": "所有价格仅为示例，实际结算以你的账单配置为准。"
+  },
+  "billing": {
+    "monthly": "/ 月",
+    "yearly": "/ 年（折后）",
+    "monthlyShort": "月付",
+    "yearlyShort": "年付",
+    "save20": "（省 20%）"
+  },
+  "labels": {
+    "mostPopular": "最受欢迎"
+  },
+  "plans": {
+    "starter": {
+      "name": "Starter",
+      "subtitle": "永久免费",
+      "price": "Free",
+      "cta": "开始使用",
+      "highlights": [
+        "基础 Mirror 测评",
+        "Gen-Learn 试用访问",
+        "个人空间与进度记录",
+        "社区只读浏览"
+      ],
+      "limits": ["每月 3 次测评", "基础 AI 助手"]
+    },
+    "pro": {
+      "name": "Pro",
+      "subtitle": "深度个人成长",
+      "cta": "升级到 Pro",
+      "highlights": [
+        "完整 Mirror + 趋势追踪",
+        "高级学习路径与推荐",
+        "自动构建个人知识图谱",
+        "AI 反思教练"
+      ],
+      "limits": ["每月 30 次测评/分析", "优先级邮件支持"]
+    },
+    "team": {
+      "name": "Team",
+      "subtitle": "团队认知对齐",
+      "cta": "联系销售",
+      "highlights": [
+        "团队镜像与偏好洞察",
+        "目标对齐与行动看板",
+        "共享图谱与权限控制",
+        "AI 协作教练"
+      ],
+      "limits": ["5 人及以上", "客户成功经理"]
+    },
+    "enterprise": {
+      "name": "Enterprise",
+      "subtitle": "治理与合规",
+      "price": "Custom",
+      "cta": "获取方案与报价",
+      "highlights": [
+        "私有化/VPC 部署",
+        "SSO/SCIM、审计日志",
+        "深度定制与 API",
+        "SLA 与白手套服务"
+      ],
+      "limits": ["专属技术支持", "定制合同与发票"]
+    }
+  },
+  "compare": {
+    "title": "功能对比",
+    "columns": { "feature": "功能", "starter": "Starter", "pro": "Pro", "team": "Team", "enterprise": "Enterprise" },
+    "included": "包含",
+    "basic": "基础",
+    "full": "完整",
+    "team": "团队",
+    "enterprise": "企业",
+    "optional": "可选",
+    "sla": "SLA",
+    "support": "支持",
+    "rows": [
+      { "feature": "Gen-Cog Mirror 测评", "starter": true, "pro": true, "team": true, "enterprise": true },
+      { "feature": "AI 反思教练", "starter": false, "pro": true, "team": true, "enterprise": true },
+      { "feature": "个人知识图谱", "starter": "基础", "pro": "完整", "team": "团队", "enterprise": "企业" },
+      { "feature": "团队协作与看板", "starter": false, "pro": false, "team": true, "enterprise": true },
+      { "feature": "私有化/VPC 部署", "starter": false, "pro": false, "team": false, "enterprise": "可选" },
+      { "feature": "SLA 与专属支持", "starter": false, "pro": false, "team": "支持", "enterprise": "SLA" }
+    ],
+    "fallback": [
+      "Mirror 测评",
+      "AI 教练",
+      "知识图谱",
+      "团队协作",
+      "VPC 部署",
+      "SLA 与支持"
+    ]
+  },
+  "faq": {
+    "title": "常见问题",
+    "items": [
+      {
+        "q": "年付如何计费？可以切回月付吗？",
+        "a": "年付一次性收取且含折扣；你可随时切换为月付，切换将在下个计费周期生效。"
+      },
+      {
+        "q": "可以随时取消订阅吗？",
+        "a": "可以。取消后，你可在当前周期结束前继续使用对应功能。"
+      },
+      {
+        "q": "Team 方案如何计算成员？",
+        "a": "按实际加入工作区并拥有权限的成员计费；访客或只读账号可协商。"
+      },
+      {
+        "q": "Enterprise 支持哪些集成？",
+        "a": "支持 SSO/SCIM、私有化部署、审计日志与 API 集成。详情可联系销售。"
+      }
+    ]
+  }
+}
+

@@ -1,0 +1,23 @@
+{
+  "title": "发布帖子",
+  "subtitle": "分享你的洞察、经验或模版，帮助更多人提升认知与协作。",
+  "fields": {
+    "title": { "label": "标题", "placeholder": "例如：用 Gen-Cog Mirror 识别我的决策偏好" },
+    "summary": {
+      "label": "摘要 / 正文",
+      "placeholder": "简要描述你的思路、步骤或关键发现…",
+      "hint": "可先写 3–5 句要点，后续再补充细节。"
+    },
+    "tag": { "label": "主题" }
+  },
+  "actions": {
+    "submit": "发布",
+    "submitting": "发布中…",
+    "cancel": "取消"
+  },
+  "errors": {
+    "required": "请填写标题与摘要后再提交。",
+    "generic": "提交失败，请稍后重试。"
+  }
+}
+

@@ -1,0 +1,59 @@
+{
+  "hero": {
+    "title": "Über uns",
+    "subtitle": "Gensiyo™ — General System of Intelligent Understanding & Orchestration"
+  },
+  "mission": {
+    "p1": "Wir leben in einer Zeit der Informationsflut. Daten strömen unablässig, doch echte Erkenntnisse bleiben rar. Gensiyo™ ermöglicht eine kognitive Ko-Evolution von Mensch und KI, um dieses Dilemma zu durchbrechen.",
+    "p2": "Durch strukturierte Informationen, reflektierende Analysen und kreative Praxis helfen wir Einzelnen und Organisationen, in komplexen Umgebungen hochwertige Kognition und umsetzbare Strategien zu gewinnen."
+  },
+  "philosophy": {
+    "title": "Unsere Leitprinzipien",
+    "coEvolution": {
+      "title": "Mensch-KI-Ko-Evolution",
+      "items": [
+        "KI liefert sofort Informationen und Analysen; Menschen schaffen mit First-Principles und Systems Thinking neuen Wert.",
+        "Eine bidirektionale Schleife reduziert Fehler und Bias – Upgrades der Kognition werden vorhersagbar, reproduzierbar und skalierbar."
+      ]
+    },
+    "dei": {
+      "title": "Dezentrales Innovations-Experiment",
+      "items": [
+        "Nicht abhängig von zentralen Institutionen; Nutzer, Teams und Ergebnisse sind Knoten im Netzwerk.",
+        "Innovation wird orchestriert, nicht kontrolliert."
+      ]
+    },
+    "ce": {
+      "title": "Vision der Kognitiven Ökonomie",
+      "items": [
+        "Jenseits der Informationsökonomie liegt die Kognitive Ökonomie; Kognition wird zur neuen Produktivkraft.",
+        "Mensch-KI-Zusammenarbeit entfesselt Potenziale und verstärkt Wertschöpfung."
+      ]
+    }
+  },
+  "how": {
+    "title": "Wie wir es umsetzen",
+    "intro": "Stell dir ein Dynamic Cognitive Economy Operating System (Gen-DCE-OS™) vor:",
+    "items": [
+      "Sofortiger Zugang zu strukturierten Informationen und Analysen",
+      "Tiefe Verarbeitung zu Wissensgraphen und Upgrade-Pfaden",
+      "Durchbrüche durch kritisches Denken und Kreativität",
+      "Kontinuierliche Evolution im KI ⇆ Mensch-Zyklus",
+      "Dezentrales Sharing, das kognitiven Wert verbreitet, akkumuliert und monetarisiert"
+    ],
+    "outro": "Wir verwandeln Diagnose in Handlung, Handlung in Wissen und Wissen in reproduzierbare Innovationsfähigkeit."
+  },
+  "vision": {
+    "title": "Unsere Vision",
+    "p1": "Jeden befähigen, ein einzigartiger Vordenker im eigenen Feld zu werden. Kreativität mit Rechenleistung verschmelzen – Denken und Arbeiten neu gestalten.",
+    "p2": "Den Wandel von Informationskonsum zur Wertschöpfung der Kognitiven Ökonomie beschleunigen."
+  },
+  "closing": {
+    "brand": "Gensiyo™",
+    "tagline": "Amplify Your Mind. Create Your Future.",
+    "ctaPricing": "Preise ansehen",
+    "ctaCommunity": "Community beitreten",
+    "ctaContact": "Kontakt"
+  }
+}
+

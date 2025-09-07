@@ -1,0 +1,21 @@
+{
+  "hero": {
+    "title": "账户管理",
+    "subtitle": "在这里更新个人信息、修改密码与设置偏好。"
+  },
+  "sections": {
+    "profile": {
+      "title": "个人信息",
+      "desc": "更新姓名、头像与联系方式。"
+    },
+    "security": {
+      "title": "安全设置",
+      "desc": "修改密码，启用两步验证。"
+    },
+    "preferences": {
+      "title": "偏好设置",
+      "desc": "选择语言、通知方式等。"
+    }
+  }
+}
+

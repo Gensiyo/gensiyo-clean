@@ -1,0 +1,33 @@
+{
+  "hero": {
+    "h1a": "释放你的认知潜能",
+    "h1b": "构建认知经济™",
+    "sub": "<strong>Gensiyo™</strong> — General System of Intelligent Understanding & Orchestration<br/><strong>Gen-DCE-OS™</strong> — Dynamic Cognitive Economic Operating System",
+    "primary": "开始使用",
+    "secondary": "了解更多"
+  },
+  "framework": {
+    "title": "认知能力全面提升",
+    "subtitle": "通过 Gensiyo，全面提升核心认知与软技能",
+    "ctaMirror": "进入 Mirror",
+    "ctaLearn": "进入 Learn"
+  },
+  "mirror": {
+    "title": "Gen-Cog Mirror™",
+    "subtitle": "发现你的认知边界和潜力",
+    "list": [
+      "映射你的思维模式和偏好",
+      "识别盲点和成长区域",
+      "获得个性化改进洞察"
+    ],
+    "cta": "开始测评"
+  },
+  "final": {
+    "title": "Cognition is Productivity™",
+    "subtitle": "加入认知经济的未来",
+    "primary": "免费试用",
+    "secondary": "立即注册",
+    "tertiary": "联系我们"
+  }
+}
+

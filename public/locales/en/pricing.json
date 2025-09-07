@@ -1,0 +1,119 @@
+{
+  "hero": {
+    "title": "Simple, transparent pricing",
+    "subtitle": "From individuals to teams. Start small, scale when you need.",
+    "note": "All prices are examples. Final charge depends on your billing settings."
+  },
+  "billing": {
+    "monthly": "/ month",
+    "yearly": "/ year (discounted)",
+    "monthlyShort": "Monthly",
+    "yearlyShort": "Yearly",
+    "save20": "(save 20%)"
+  },
+  "labels": {
+    "mostPopular": "Most popular"
+  },
+  "plans": {
+    "starter": {
+      "name": "Starter",
+      "subtitle": "Free forever",
+      "price": "Free",
+      "cta": "Get started",
+      "highlights": [
+        "Basic Mirror assessment",
+        "Gen-Learn trial access",
+        "Personal space & progress",
+        "Community read-only"
+      ],
+      "limits": ["3 assessments / month", "Basic AI assistant"]
+    },
+    "pro": {
+      "name": "Pro",
+      "subtitle": "Deep personal growth",
+      "cta": "Upgrade to Pro",
+      "highlights": [
+        "Full Mirror + tracking",
+        "Advanced learning paths",
+        "Auto-build personal knowledge graph",
+        "AI reflection coach"
+      ],
+      "limits": ["30 assessments/analyses per month", "Priority email support"]
+    },
+    "team": {
+      "name": "Team",
+      "subtitle": "Cognitive alignment for teams",
+      "cta": "Contact sales",
+      "highlights": [
+        "Team mirror & preference insights",
+        "Goal alignment & action board",
+        "Shared graph with access control",
+        "AI collaboration coach"
+      ],
+      "limits": ["5+ members", "Customer success manager"]
+    },
+    "enterprise": {
+      "name": "Enterprise",
+      "subtitle": "Governance & compliance",
+      "price": "Custom",
+      "cta": "Request quote",
+      "highlights": [
+        "Private/VPC deployment",
+        "SSO/SCIM, audit logs",
+        "Deep customization & API",
+        "SLA & white-glove support"
+      ],
+      "limits": ["Dedicated technical support", "Custom contracts & invoices"]
+    }
+  },
+  "compare": {
+    "title": "Feature comparison",
+    "columns": { "feature": "Feature", "starter": "Starter", "pro": "Pro", "team": "Team", "enterprise": "Enterprise" },
+    "included": "Included",
+    "basic": "Basic",
+    "full": "Full",
+    "team": "Team",
+    "enterprise": "Enterprise",
+    "optional": "Optional",
+    "sla": "SLA",
+    "support": "Support",
+    "rows": [
+      { "feature": "Gen-Cog Mirror assessment", "starter": true, "pro": true, "team": true, "enterprise": true },
+      { "feature": "AI reflection coach", "starter": false, "pro": true, "team": true, "enterprise": true },
+      { "feature": "Personal knowledge graph", "starter": "Basic", "pro": "Full", "team": "Team", "enterprise": "Enterprise" },
+      { "feature": "Team collaboration & board", "starter": false, "pro": false, "team": true, "enterprise": true },
+      { "feature": "Private/VPC deployment", "starter": false, "pro": false, "team": false, "enterprise": "Optional" },
+      { "feature": "SLA & dedicated support", "starter": false, "pro": false, "team": "Support", "enterprise": "SLA" }
+    ],
+    "fallback": [
+      "Mirror assessment",
+      "AI coach",
+      "Knowledge graph",
+      "Team collaboration",
+      "VPC deployment",
+      "SLA & support"
+    ]
+  },
+  "faq": {
+    "title": "FAQ",
+    "items": [
+      {
+        "q": "How is yearly billed? Can I switch back to monthly?",
+        "a": "Yearly is charged once with discount; you can switch to monthly and it takes effect next cycle."
+      },
+      {
+        "q": "Can I cancel anytime?",
+        "a": "Yes. You keep access until the end of current billing cycle."
+      },
+      {
+        "q": "How is team pricing calculated?",
+        "a": "Based on members in the workspace with permissions; viewers/read-only can be negotiated."
+      },
+      {
+        "q": "What integrations does Enterprise support?",
+        "a": "SSO/SCIM, private deployment, audit logs, and API integrations. Contact sales for details."
+      }
+    ]
+  }
+}
+

@@ -1,0 +1,119 @@
+{
+  "hero": {
+    "title": "Einfache, transparente Preise",
+    "subtitle": "Von Einzelpersonen bis Teams. Klein starten, bei Bedarf skalieren.",
+    "note": "Alle Preise sind Beispiele. Die tatsächliche Abrechnung hängt von deinen Einstellungen ab."
+  },
+  "billing": {
+    "monthly": "/ Monat",
+    "yearly": "/ Jahr (rabattiert)",
+    "monthlyShort": "Monatlich",
+    "yearlyShort": "Jährlich",
+    "save20": "(20% sparen)"
+  },
+  "labels": {
+    "mostPopular": "Am beliebtesten"
+  },
+  "plans": {
+    "starter": {
+      "name": "Starter",
+      "subtitle": "Für immer kostenlos",
+      "price": "Free",
+      "cta": "Loslegen",
+      "highlights": [
+        "Basis-Mirror-Bewertung",
+        "Gen-Learn Testzugang",
+        "Persönlicher Bereich & Fortschritt",
+        "Community nur lesend"
+      ],
+      "limits": ["3 Bewertungen/Monat", "Basis-AI-Assistent"]
+    },
+    "pro": {
+      "name": "Pro",
+      "subtitle": "Tiefe persönliche Entwicklung",
+      "cta": "Upgrade auf Pro",
+      "highlights": [
+        "Vollständiger Mirror + Tracking",
+        "Erweiterte Lernpfade & Empfehlungen",
+        "Automatischer persönlicher Wissensgraph",
+        "AI-Reflexionscoach"
+      ],
+      "limits": ["30 Bewertungen/Analysen pro Monat", "Priorisierter E-Mail-Support"]
+    },
+    "team": {
+      "name": "Team",
+      "subtitle": "Kognitive Ausrichtung für Teams",
+      "cta": "Vertrieb kontaktieren",
+      "highlights": [
+        "Team-Mirror & Präferenz-Insights",
+        "Zielabgleich & Aktionsboard",
+        "Geteilter Graph mit Zugriffskontrolle",
+        "AI-Kollaborationscoach"
+      ],
+      "limits": ["ab 5 Mitgliedern", "Customer Success Manager"]
+    },
+    "enterprise": {
+      "name": "Enterprise",
+      "subtitle": "Governance & Compliance",
+      "price": "Custom",
+      "cta": "Angebot anfordern",
+      "highlights": [
+        "Private/VPC-Bereitstellung",
+        "SSO/SCIM, Audit-Logs",
+        "Tiefgreifende Anpassung & API",
+        "SLA & White-Glove-Support"
+      ],
+      "limits": ["Dedizierter technischer Support", "Individuelle Verträge & Rechnungen"]
+    }
+  },
+  "compare": {
+    "title": "Funktionsvergleich",
+    "columns": { "feature": "Funktion", "starter": "Starter", "pro": "Pro", "team": "Team", "enterprise": "Enterprise" },
+    "included": "Enthalten",
+    "basic": "Basis",
+    "full": "Voll",
+    "team": "Team",
+    "enterprise": "Enterprise",
+    "optional": "Optional",
+    "sla": "SLA",
+    "support": "Support",
+    "rows": [
+      { "feature": "Gen-Cog Mirror Bewertung", "starter": true, "pro": true, "team": true, "enterprise": true },
+      { "feature": "AI-Reflexionscoach", "starter": false, "pro": true, "team": true, "enterprise": true },
+      { "feature": "Persönlicher Wissensgraph", "starter": "Basis", "pro": "Voll", "team": "Team", "enterprise": "Enterprise" },
+      { "feature": "Team-Kollaboration & Board", "starter": false, "pro": false, "team": true, "enterprise": true },
+      { "feature": "Private/VPC-Bereitstellung", "starter": false, "pro": false, "team": false, "enterprise": "Optional" },
+      { "feature": "SLA & dedizierter Support", "starter": false, "pro": false, "team": "Support", "enterprise": "SLA" }
+    ],
+    "fallback": [
+      "Mirror Bewertung",
+      "AI Coach",
+      "Wissensgraph",
+      "Teamkollaboration",
+      "VPC Bereitstellung",
+      "SLA & Support"
+    ]
+  },
+  "faq": {
+    "title": "FAQ",
+    "items": [
+      {
+        "q": "Wie wird jährlich abgerechnet? Kann ich auf monatlich wechseln?",
+        "a": "Jährlich wird einmalig mit Rabatt berechnet; du kannst auf monatlich wechseln, wirksam zum nächsten Abrechnungszyklus."
+      },
+      {
+        "q": "Kann ich jederzeit kündigen?",
+        "a": "Ja. Der Zugriff bleibt bis zum Ende des aktuellen Abrechnungszeitraums bestehen."
+      },
+      {
+        "q": "Wie wird der Team-Preis berechnet?",
+        "a": "Basierend auf Mitgliedern mit Berechtigungen im Workspace; Viewer/Read-only nach Absprache."
+      },
+      {
+        "q": "Welche Integrationen bietet Enterprise?",
+        "a": "SSO/SCIM, private Bereitstellung, Audit-Logs und API-Integrationen. Kontaktiere den Vertrieb für Details."
+      }
+    ]
+  }
+}
+

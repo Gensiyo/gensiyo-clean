@@ -1,0 +1,59 @@
+{
+  "hero": {
+    "title": "社区",
+    "subtitle": "分享镜像洞察、学习路径与协作模版；构建去中心化的认知网络。"
+  },
+  "tabs": {
+    "public": "公共社区",
+    "profile": "个人主页"
+  },
+  "search": {
+    "placeholder": "搜索帖子/关键词…"
+  },
+  "filter": {
+    "all": "全部主题",
+    "mirror": "Gen-Cog Mirror",
+    "learn": "Gen-Learn",
+    "connect": "Gen-Connect"
+  },
+  "actions": {
+    "newPost": "发布帖子",
+    "readMore": "阅读全文"
+  },
+  "announcement": {
+    "title": "社区公告",
+    "items": [
+      "新增：团队复盘模版合集",
+      "活动：Mirror 实战分享（周五 20:00）",
+      "守则：尊重、诚实、可复现"
+    ]
+  },
+  "topics": {
+    "title": "热门话题",
+    "tags": ["决策偏好", "学习路径", "知识图谱", "团队协同", "复盘工具"]
+  },
+  "posts": {
+    "items": [
+      {
+        "title": "用 Gen-Cog Mirror 识别我的决策偏好",
+        "summary": "第一次意识到自己在时间压力下会过度依赖直觉，记录了复盘方法与练习清单。",
+        "time": "2 小时前",
+        "timestamp": "2025-09-05T10:00:00Z"
+      },
+      {
+        "title": "把知识图谱接到我的学习路径",
+        "summary": "拆解了“系统性思维”的知识节点，并按难度与依赖关系排序。",
+        "time": "昨天",
+        "timestamp": "2025-09-04T15:30:00Z"
+      },
+      {
+        "title": "团队复盘模版（可复制）",
+        "summary": "从目标-行动-结果-洞察四步走，把会议变成知识资产。",
+        "time": "3 天前",
+        "timestamp": "2025-09-02T20:00:00Z"
+      }
+    ]
+  },
+  "empty": "没有匹配的内容，换个关键词或筛选试试？"
+}
+

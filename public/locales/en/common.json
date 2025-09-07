@@ -1,0 +1,26 @@
+{
+  "site": {
+    "title": "GENSIYO Platform",
+    "tagline": "Bridge Understanding and Action"
+  },
+  "hero": {
+    "cta": "Welcome to <bold>Gen-Cog Mirror</bold>, start your cognitive journey."
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "products": "Products",
+    "pricing": "Pricing",
+    "community": "Community",
+    "mirror": "Mirror",
+    "learn": "Learn",
+    "connect": "Connect",
+    "auth": "Log in / Register",
+    "lang": "Language"
+  },
+  "actions": {
+    "login": "Log in",
+    "signup": "Sign up"
+  }
+}
+
