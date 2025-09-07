@@ -1,33 +1,31 @@
 {
-  "hero": {
-    "h1a": "Entfalte dein kognitives Potenzial",
-    "h1b": "Baue die kognitive Ökonomie™",
-    "sub": "<strong>Gensiyo™</strong> — General System of Intelligent Understanding & Orchestration<br/><strong>Gen-DCE-OS™</strong> — Dynamic Cognitive Economic Operating System",
-    "primary": "Jetzt starten",
-    "secondary": "Mehr erfahren"
+  "hero": { "title": "Gen-Cog Mirror™" },
+  "manifest": {
+    "zh": {
+      "1": "在信息不再稀缺的时代，真正稀缺的是认知。",
+      "2": "从觉察到优化，从协同到战略，点亮智慧的未来。"
+    },
+    "en": {
+      "1": "In an age where information is abundant, the true scarcity lies in cognition.",
+      "2": "From awareness to refinement, from collaboration to strategy, illuminate the future of wisdom."
+    },
+    "de": {
+      "1": "In einem Zeitalter des Informationsüberflusses liegt die wahre Knappheit in der Kognition.",
+      "2": "Von Bewusstheit zu Verfeinerung, von Zusammenarbeit zu Strategie – erleuchte die Zukunft der Weisheit."
+    }
   },
-  "framework": {
-    "title": "Ganzheitliches kognitives Wachstum",
-    "subtitle": "Steigere mit Gensiyo deine kognitiven Kern- und Soft Skills",
-    "ctaMirror": "Mirror öffnen",
-    "ctaLearn": "Learn öffnen"
+  "tagline": {
+    "zh": "放大你的心智，创造你的未来。",
+    "en": "Amplify your mind. Create your future.",
+    "de": "Verstärke deinen Geist. Gestalte deine Zukunft."
   },
-  "mirror": {
-    "title": "Gen-Cog Mirror™",
-    "subtitle": "Erkenne deine kognitiven Grenzen und dein Potenzial",
-    "list": [
-      "Denk­muster und Präferenzen abbilden",
-      "Blinde Flecken und Wachstumsbereiche erkennen",
-      "Personalisierte Verbesserungsvorschläge erhalten"
-    ],
-    "cta": "Assessment starten"
-  },
-  "final": {
-    "title": "Cognition is Productivity™",
-    "subtitle": "Werde Teil der Zukunft der kognitiven Ökonomie",
-    "primary": "Kostenlos testen",
-    "secondary": "Jetzt registrieren",
-    "tertiary": "Kontakt"
+  "second": {
+    "title": "Warum Kognition?",
+    "desc": "Im Zeitalter der Informationsfülle ist Kognition die wahre Knappheit.",
+    "points": [
+      "Vorlieben und blinde Flecken erkennen",
+      "Umsetzbare Verbesserungswege entwickeln",
+      "Einsichten in Handlungen verwandeln"
+    ]
   }
 }
-

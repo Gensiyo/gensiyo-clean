@@ -2,31 +2,45 @@
   "mirror": {
     "overview": {
       "title": "Gen-Cog Mirror Übersicht",
-      "subtitle": "Starte mit der passenden Version: schneller Einstieg, tiefere Diagnostik, Pro-Funktionen oder Enterprise-Governance.",
-      "seePricing": "Preise ansehen",
-      "note": "Die Versionen unterscheiden sich in Fragenanzahl und Berichttiefe; ein Upgrade ist jederzeit möglich."
+      "subtitle": "Vergleiche die Versionen und starte mit der, die am besten zu dir passt."
     },
     "alpha": {
       "title": "Mirror Alpha",
-      "desc": "10 Fragen für schnelle Einblicke und erste Empfehlungen.",
-      "badge": "Einstieg / Schnell"
+      "desc": "10 Fragen, Einstiegsbewertung für schnelle Einsichten."
     },
     "beta": {
       "title": "Mirror Beta",
-      "desc": "Erweiterte Diagnostik mit Fortschritts-Tracking und iterativen Tipps.",
-      "badge": "Fortgeschritten / Tracking"
+      "desc": "Erweiterte Diagnostik mit adaptivem Feedback und Tracking."
     },
     "pro": {
       "title": "Mirror Pro",
-      "desc": "Professionelle Bewertung mit Trendanalysen und Profilen.",
-      "badge": "Professional / Tiefe"
+      "desc": "Professionelle kognitive Bewertung mit Trendanalyse."
     },
     "enterprise": {
       "title": "Mirror Enterprise",
-      "desc": "Organisationsebene: Team-Ausrichtung und Governance.",
-      "badge": "Organisation / Governance"
+      "desc": "Unternehmensweite Multi-User-Insights und Governance."
     },
     "cta": "Entdecken"
+  },
+  "learn": {
+    "overview": {
+      "title": "Gen-Learn Übersicht",
+      "subtitle": "Lerne und wachse mit adaptiven Trainingspfaden."
+    },
+    "alpha": { "title": "Learn Alpha", "desc": "Grundlagen des kognitiven Lernens." },
+    "beta": { "title": "Learn Beta", "desc": "Erweiterte Übungen mit personalisiertem Feedback." },
+    "pro": { "title": "Learn Pro", "desc": "Professionelle Lernpfade für nachhaltiges Wachstum." },
+    "enterprise": { "title": "Learn Enterprise", "desc": "Skalierbare Lernlösungen für Teams & Unternehmen." },
+    "cta": "Mehr erfahren"
+  },
+  "connect": {
+    "overview": {
+      "title": "Gen-Connect Übersicht",
+      "subtitle": "Verbinde dich mit Community, Markt und MyLab."
+    },
+    "community": { "title": "Community", "desc": "Austausch und Diskussion mit anderen." },
+    "market": { "title": "Markt", "desc": "Entdecke und teile Ressourcen & Projekte." },
+    "mylab": { "title": "MyLab", "desc": "Dein persönliches Labor für kognitive Experimente." },
+    "cta": "Beitreten"
   }
 }
-

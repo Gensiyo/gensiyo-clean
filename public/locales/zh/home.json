@@ -1,33 +1,32 @@
+
 {
-  "hero": {
-    "h1a": "释放你的认知潜能",
-    "h1b": "构建认知经济™",
-    "sub": "<strong>Gensiyo™</strong> — General System of Intelligent Understanding & Orchestration<br/><strong>Gen-DCE-OS™</strong> — Dynamic Cognitive Economic Operating System",
-    "primary": "开始使用",
-    "secondary": "了解更多"
+  "hero": { "title": "Gen-Cog Mirror™" },
+  "manifest": {
+    "zh": {
+      "1": "在信息不再稀缺的时代，真正稀缺的是认知。",
+      "2": "从觉察到优化，从协同到战略，点亮智慧的未来。"
+    },
+    "en": {
+      "1": "In an age where information is abundant, the true scarcity lies in cognition.",
+      "2": "From awareness to refinement, from collaboration to strategy, illuminate the future of wisdom."
+    },
+    "de": {
+      "1": "In einem Zeitalter des Informationsüberflusses liegt die wahre Knappheit in der Kognition.",
+      "2": "Von Bewusstheit zu Verfeinerung, von Zusammenarbeit zu Strategie – erleuchte die Zukunft der Weisheit."
+    }
   },
-  "framework": {
-    "title": "认知能力全面提升",
-    "subtitle": "通过 Gensiyo，全面提升核心认知与软技能",
-    "ctaMirror": "进入 Mirror",
-    "ctaLearn": "进入 Learn"
+  "tagline": {
+    "zh": "放大你的心智，创造你的未来。",
+    "en": "Amplify your mind. Create your future.",
+    "de": "Verstärke deinen Geist. Gestalte deine Zukunft."
   },
-  "mirror": {
-    "title": "Gen-Cog Mirror™",
-    "subtitle": "发现你的认知边界和潜力",
-    "list": [
-      "映射你的思维模式和偏好",
-      "识别盲点和成长区域",
-      "获得个性化改进洞察"
-    ],
-    "cta": "开始测评"
-  },
-  "final": {
-    "title": "Cognition is Productivity™",
-    "subtitle": "加入认知经济的未来",
-    "primary": "免费试用",
-    "secondary": "立即注册",
-    "tertiary": "联系我们"
+  "second": {
+    "title": "为什么是认知？",
+    "desc": "在信息充裕的时代，认知才是稀缺资源。",
+    "points": [
+      "识别偏好与盲区",
+      "形成可执行的改进路径",
+      "将洞察转化为行动"
+    ]
   }
 }
-

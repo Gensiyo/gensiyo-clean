@@ -1,0 +1,41 @@
+{
+  "pageTitle": "Recht & Compliance • Gensiyo",
+  "seo": { "description": "Nutzungsbedingungen, Datenschutz und Lizenzinformationen." },
+  "hero": {
+    "title": "Recht & Compliance",
+    "subtitle": "Bitte lesen Sie diese Bedingungen und Richtlinien vor der Nutzung."
+  },
+  "terms": {
+    "title": "Nutzungsbedingungen (Kurzfassung)",
+    "intro": "Zentrale Punkte; Volltext folgt zum Launch:",
+    "points": [
+      "Einhaltung geltender Gesetze; keine Misbnutzung, Angriffe oder Reverse Engineering.",
+      "Sie sind für die Kontosicherheit verantwortlich; melden Sie Auffälligkeiten sofort.",
+      "Wir können Bedingungen aktualisieren und im Produkt informieren."
+    ]
+  },
+  "privacy": {
+    "title": "Datenschutz (Kurzfassung)",
+    "intro": "Datenverarbeitung nach Minimal-, Transparenz- und Kontrollprinzip:",
+    "points": [
+      "Nur notwendige Datenerhebung zur Verbesserung von Erfahrung und Sicherheit.",
+      "Auskunft/Löschung auf Anfrage; Einhaltung geltender Gesetze (z. B. DSGVO).",
+      "Schutz sensibler Daten durch Verschlüsselung und rollenbasierte Zugriffe."
+    ]
+  },
+  "license": {
+    "title": "Lizenz & IP (Kurzfassung)",
+    "intro": "Inhalte und Software sind urheberrechtlich geschützt:",
+    "points": [
+      "Keine unautorisierte Kopie, Verteilung oder kommerzielle Nutzung.",
+      "Marken (z. B. Gensiyo™, Gen-Cog Mirror™) gehören dem Unternehmen/Partnern.",
+      "Drittbibliotheken gemäß jeweiliger OSS/kommerzieller Lizenzen."
+    ]
+  },
+  "contact": {
+    "title": "Compliance- & Rechtsanfragen",
+    "desc": "Bei Fragen zu Compliance, Datenschutz oder Recht kontaktieren Sie uns.",
+    "link": "Zur Kontaktseite"
+  }
+}
+

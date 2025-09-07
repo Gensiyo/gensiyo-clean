@@ -1,34 +1,41 @@
 {
-  "quickNav": "Quick Navigation",
-  "allRights": "All rights reserved.",
-  "contact": {
-    "title": "Contact Us",
-    "api": "API Docs"
+  "brand": {
+    "tagline": "Amplify your mind. Create your future."
   },
-  "products": {
-    "title": "Products",
-    "alpha": "Alpha Version",
-    "beta": "Beta Version",
-    "pro": "Pro Version",
-    "enterprise": "Enterprise"
-  },
-  "connect": {
-    "title": "Connect",
-    "community": "Community",
-    "market": "Market",
-    "mylab": "MyLab",
-    "profile": "Profile"
-  },
-  "account": {
-    "title": "Account",
-    "profile": "Profile",
-    "billing": "Billing"
-  },
-  "legal": {
-    "title": "Legal",
-    "privacy": "Privacy Policy",
-    "terms": "Terms of Service",
-    "license": "License"
-  }
+  "columns": [
+    {
+      "title": "Products",
+      "items": [
+        { "label": "Mirror", "href": "/products/mirror" },
+        { "label": "Learn", "href": "/products/learn" },
+        { "label": "Connect", "href": "/products/connect" }
+      ]
+    },
+    {
+      "title": "Company",
+      "items": [
+        { "label": "About", "href": "/about" },
+        { "label": "Contact", "href": "/contact" },
+        { "label": "Legal", "href": "/legal" }
+      ]
+    },
+    {
+      "title": "Account",
+      "items": [
+        { "label": "Profile", "href": "/account" },
+        { "label": "Billing & Subscription", "href": "/billing" },
+        { "label": "Sign in / Register", "href": "/auth" }
+      ]
+    },
+    {
+      "title": "Connect",
+      "items": [
+        { "label": "Community", "href": "/products/connect/community" },
+        { "label": "Market", "href": "/products/connect/market" },
+        { "label": "MyLab", "href": "/products/connect/mylab" }
+      ]
+    }
+  ],
+  "allRights": "All rights reserved."
 }
 

@@ -1,47 +1,41 @@
 {
-  "quickNav": "页脚快速导航",
-  "allRights": "保留所有权利。",
-  "quick": {
-    "home": "首页",
-    "about": "关于我们",
-    "products": "产品体系",
-    "pricing": "价格",
-    "community": "社区"
-  },
-  "products": {
-    "title": "产品",
-    "mirror": "Mirror",
-    "learn": "Learn",
-    "connect": "Connect"
-  },
-  "connect": {
-    "title": "Connect",
-    "community": "公共社区",
-    "market": "市场",
-    "mylab": "MyLab"
-  },
-  "support": {
-    "title": "支持",
-    "contact": "联系我们",
-    "api": "API 文档",
-    "help": "帮助中心",
-    "faq": "常见问题"
-  },
-  "account": {
-    "title": "账户",
-    "auth": "登录 / 注册",
-    "profile": "个人主页",
-    "billing": "账单"
-  },
-  "legal": {
-    "title": "法律",
-    "privacy": "隐私政策",
-    "terms": "服务条款",
-    "license": "许可协议"
-  },
   "brand": {
-    "title": "Gensiyo™",
-    "desc": "连接理解与行动，放大你的认知与创造力。"
-  }
+    "tagline": "放大你的心智，创造你的未来。"
+  },
+  "columns": [
+    {
+      "title": "产品",
+      "items": [
+        { "label": "Mirror", "href": "/products/mirror" },
+        { "label": "Learn", "href": "/products/learn" },
+        { "label": "Connect", "href": "/products/connect" }
+      ]
+    },
+    {
+      "title": "公司",
+      "items": [
+        { "label": "关于我们", "href": "/about" },
+        { "label": "联系我们", "href": "/contact" },
+        { "label": "法律与合规", "href": "/legal" }
+      ]
+    },
+    {
+      "title": "账户",
+      "items": [
+        { "label": "个人资料", "href": "/account" },
+        { "label": "账单与订阅", "href": "/billing" },
+        { "label": "登录 / 注册", "href": "/auth" }
+      ]
+    },
+    {
+      "title": "Connect",
+      "items": [
+        { "label": "公共社区", "href": "/products/connect/community" },
+        { "label": "市场", "href": "/products/connect/market" },
+        { "label": "MyLab", "href": "/products/connect/mylab" }
+      ]
+    }
+  ],
+  "allRights": "保留所有权利。"
 }
 

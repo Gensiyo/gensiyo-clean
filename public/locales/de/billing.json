@@ -1,0 +1,43 @@
+{
+  "pageTitle": "Abrechnung & Zahlungen • Gensiyo",
+  "seo": { "description": "Abo, Zahlungsmittel, Rechnungen und Rechnungsdaten verwalten." },
+  "hero": {
+    "title": "Abrechnung & Zahlungen",
+    "subtitle": "Verwalten Sie Plan, Zahlungsmittel und Rechnungen."
+  },
+  "plan": {
+    "title": "Abonnement",
+    "subtitle": "Aktueller Plan und Verlängerung.",
+    "current": "Aktueller Plan",
+    "nextBill": "Nächste Abbuchung",
+    "status": "Status",
+    "active": "Aktiv",
+    "change": "Plan ändern",
+    "cancel": "Abo kündigen"
+  },
+  "payment": {
+    "title": "Zahlungsmittel",
+    "subtitle": "Zahlungsmittel hinzufügen oder verwalten.",
+    "default": "Standard-Zahlungsmittel",
+    "setDefault": "Als Standard setzen",
+    "remove": "Entfernen",
+    "addMethod": "Zahlungsmittel hinzufügen"
+  },
+  "invoicing": {
+    "title": "Rechnungsdaten",
+    "subtitle": "Firma, Steuer-ID und Adresse für Rechnungen.",
+    "company": "Firma / Rechtsname",
+    "taxId": "Steuer-/USt-ID",
+    "address": "Adresse",
+    "city": "Stadt/Bundesland",
+    "country": "Land/Region",
+    "save": "Rechnungsdaten speichern"
+  },
+  "invoices": {
+    "title": "Rechnungen",
+    "subtitle": "Frühere Abrechnungen herunterladen.",
+    "th": { "date": "Datum", "desc": "Beschreibung", "amount": "Betrag", "action": "Aktion" },
+    "download": "PDF herunterladen"
+  }
+}
+

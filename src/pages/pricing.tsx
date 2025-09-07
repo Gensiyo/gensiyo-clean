@@ -4,8 +4,6 @@ import { useMemo, useState } from 'react';
 import type { GetStaticProps } from 'next';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import { useTranslation } from 'next-i18next';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
 
 export default function PricingPage() {
   const { t, i18n } = useTranslation(['pricing', 'common', 'footer']);
@@ -102,7 +100,7 @@ export default function PricingPage() {
         <meta name="description" content={t('hero.subtitle') as string} />
       </Head>
 
-      <Header />
+      
 
       {/* Hero */}
       <main className="max-w-6xl mx-auto px-6">
@@ -255,7 +253,7 @@ export default function PricingPage() {
         </section>
       </main>
 
-      <Footer />
+      
     </>
   );
 }

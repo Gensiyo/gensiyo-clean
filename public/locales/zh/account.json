@@ -1,21 +1,44 @@
 {
+  "pageTitle": "账户设置 • Gensiyo",
+  "seo": { "description": "管理个人资料、安全设置、语言与订阅信息。" },
   "hero": {
-    "title": "账户管理",
-    "subtitle": "在这里更新个人信息、修改密码与设置偏好。"
+    "title": "账户设置",
+    "subtitle": "管理你的个人信息、登录安全和订阅状态。"
   },
-  "sections": {
-    "profile": {
-      "title": "个人信息",
-      "desc": "更新姓名、头像与联系方式。"
-    },
-    "security": {
-      "title": "安全设置",
-      "desc": "修改密码，启用两步验证。"
-    },
-    "preferences": {
-      "title": "偏好设置",
-      "desc": "选择语言、通知方式等。"
-    }
+  "overview": {
+    "plan": { "label": "订阅", "title": "当前方案", "desc": "查看或更改你的订阅计划。", "cta": "前往账单" },
+    "usage": { "label": "用量", "title": "使用概览", "desc": "浏览近期使用情况与额度。", "cta": "查看产品" },
+    "security": { "label": "安全", "title": "安全中心", "desc": "更新密码、多因子验证等安全项。", "cta": "前往安全设置" }
+  },
+  "profile": {
+    "title": "个人资料",
+    "subtitle": "这些信息将用于个性化体验与沟通。",
+    "name": "姓名",
+    "email": "邮箱",
+    "bio": "个人简介",
+    "save": "保存更改"
+  },
+  "security": {
+    "title": "安全设置",
+    "subtitle": "提升账户安全，保护你的数据。",
+    "password": { "title": "密码", "desc": "定期更新密码，保持账户安全。", "cta": "更改密码" },
+    "mfa": { "title": "多因子验证 (MFA)", "desc": "启用 MFA 增强登录安全。", "cta": "启用 MFA" }
+  },
+  "language": {
+    "title": "语言与区域",
+    "subtitle": "选择显示语言与时区。",
+    "lang": "显示语言",
+    "timezone": "时区",
+    "save": "保存"
+  },
+  "subscription": {
+    "title": "订阅信息",
+    "subtitle": "查看当前方案、续费时间与状态。",
+    "plan": "方案",
+    "status": "状态",
+    "active": "已激活",
+    "renew": "续费日期",
+    "manage": "管理订阅（前往账单）"
   }
 }
 

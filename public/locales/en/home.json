@@ -1,33 +1,31 @@
 {
-  "hero": {
-    "h1a": "Maximize Cognitive Potential",
-    "h1b": "Build the Cognitive Economy™",
-    "sub": "<strong>Gensiyo™</strong> — General System of Intelligent Understanding & Orchestration<br/><strong>Gen-DCE-OS™</strong> — Dynamic Cognitive Economic Operating System",
-    "primary": "Get Started",
-    "secondary": "Learn More"
+  "hero": { "title": "Gen-Cog Mirror™" },
+  "manifest": {
+    "zh": {
+      "1": "在信息不再稀缺的时代，真正稀缺的是认知。",
+      "2": "从觉察到优化，从协同到战略，点亮智慧的未来。"
+    },
+    "en": {
+      "1": "In an age where information is abundant, the true scarcity lies in cognition.",
+      "2": "From awareness to refinement, from collaboration to strategy, illuminate the future of wisdom."
+    },
+    "de": {
+      "1": "In einem Zeitalter des Informationsüberflusses liegt die wahre Knappheit in der Kognition.",
+      "2": "Von Bewusstheit zu Verfeinerung, von Zusammenarbeit zu Strategie – erleuchte die Zukunft der Weisheit."
+    }
   },
-  "framework": {
-    "title": "Holistic Cognitive Growth",
-    "subtitle": "Elevate your core cognitive and soft skills with Gensiyo",
-    "ctaMirror": "Open Mirror",
-    "ctaLearn": "Open Learn"
+  "tagline": {
+    "zh": "放大你的心智，创造你的未来。",
+    "en": "Amplify your mind. Create your future.",
+    "de": "Verstärke deinen Geist. Gestalte deine Zukunft."
   },
-  "mirror": {
-    "title": "Gen-Cog Mirror™",
-    "subtitle": "Discover your cognitive boundaries and potential",
-    "list": [
-      "Map your thinking patterns and preferences",
-      "Spot blind spots and growth areas",
-      "Get personalized improvement insights"
-    ],
-    "cta": "Start Assessment"
-  },
-  "final": {
-    "title": "Cognition is Productivity™",
-    "subtitle": "Join the future of the cognitive economy",
-    "primary": "Free Trial",
-    "secondary": "Sign Up",
-    "tertiary": "Contact Us"
+  "second": {
+    "title": "Why cognition?",
+    "desc": "In an age of abundant information, cognition is the true scarcity.",
+    "points": [
+      "Identify biases and blind spots",
+      "Build actionable improvement paths",
+      "Turn insights into action"
+    ]
   }
 }
-

@@ -1,21 +1,31 @@
 {
+  "pageTitle": "联系我们 • Gensiyo",
+  "seo": { "description": "联系销售、支持、媒体合作或提交一般咨询。" },
   "hero": {
     "title": "联系我们",
-    "subtitle": "有问题或合作意向？请通过以下方式联系 Gensiyo 团队。"
+    "subtitle": "我们很乐意倾听你的想法和需求。"
   },
-  "sections": {
-    "email": {
-      "title": "电子邮箱",
-      "desc": "发送邮件至 support@gensiyo.com，我们将在 2 个工作日内回复。"
-    },
-    "form": {
-      "title": "在线表单",
-      "desc": "填写联系表单，我们的团队会尽快与您取得联系。"
-    },
-    "social": {
-      "title": "社交媒体",
-      "desc": "关注我们的社交平台，获取最新动态。"
-    }
+  "cards": {
+    "sales": { "label": "销售", "title": "商务合作 / 采购咨询", "desc": "试用、报价、团队版本与企业方案" },
+    "support": { "label": "支持", "title": "技术与产品支持", "desc": "账号、计费、故障与产品反馈" },
+    "press": { "label": "媒体", "title": "媒体与活动", "desc": "采访与品牌素材对接" }
+  },
+  "form": {
+    "title": "在线留言",
+    "subtitle": "告诉我们你的需求，我们会尽快回复。",
+    "name": "姓名",
+    "email": "邮箱",
+    "topic": "主题",
+    "message": "消息内容",
+    "submit": "发送",
+    "notice": "提交即表示你同意我们用于联系你的信息处理方式。"
+  },
+  "topics": {
+    "sales": "销售与方案",
+    "support": "技术支持",
+    "partnership": "合作伙伴",
+    "press": "媒体沟通",
+    "other": "其他"
   }
 }
 

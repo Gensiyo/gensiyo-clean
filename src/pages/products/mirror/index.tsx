@@ -1,6 +1,4 @@
 import Link from 'next/link';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
 
 export default function MirrorOverview() {
   const variants = [
@@ -12,7 +10,7 @@ export default function MirrorOverview() {
 
   return (
     <>
-      <Header />
+      
       <main className="max-w-5xl mx-auto p-6">
         <h1 className="text-3xl font-bold mb-6">Gen-Cog Mirror Overview</h1>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -30,7 +28,7 @@ export default function MirrorOverview() {
           ))}
         </div>
       </main>
-      <Footer />
+      
     </>
   );
 }

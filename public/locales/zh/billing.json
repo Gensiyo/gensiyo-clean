@@ -1,21 +1,43 @@
 {
+  "pageTitle": "账单与支付 • Gensiyo",
+  "seo": { "description": "管理订阅方案、支付方式、发票与抬头信息。" },
   "hero": {
-    "title": "订阅与账单",
-    "subtitle": "管理你的订阅计划和支付方式。"
+    "title": "账单与支付",
+    "subtitle": "在这里管理你的订阅、支付方式与发票。"
   },
-  "sections": {
-    "plan": {
-      "title": "订阅计划",
-      "desc": "查看或升级你的套餐。"
-    },
-    "invoices": {
-      "title": "发票记录",
-      "desc": "下载历史账单与支付凭证。"
-    },
-    "payment": {
-      "title": "支付方式",
-      "desc": "绑定或更新信用卡 / PayPal 信息。"
-    }
+  "plan": {
+    "title": "订阅方案",
+    "subtitle": "当前方案与续费信息。",
+    "current": "当前方案",
+    "nextBill": "下次扣款",
+    "status": "状态",
+    "active": "已激活",
+    "change": "更改方案",
+    "cancel": "取消订阅"
+  },
+  "payment": {
+    "title": "支付方式",
+    "subtitle": "绑定或管理支付方式。",
+    "default": "默认支付方式",
+    "setDefault": "设为默认",
+    "remove": "移除",
+    "addMethod": "新增支付方式"
+  },
+  "invoicing": {
+    "title": "发票信息",
+    "subtitle": "完善开票抬头、税号与地址。",
+    "company": "公司/抬头",
+    "taxId": "税号/增值税号",
+    "address": "地址",
+    "city": "城市/州",
+    "country": "国家/地区",
+    "save": "保存发票信息"
+  },
+  "invoices": {
+    "title": "历史发票",
+    "subtitle": "下载历史账单或发票 PDF。",
+    "th": { "date": "日期", "desc": "描述", "amount": "金额", "action": "操作" },
+    "download": "下载 PDF"
   }
 }
 

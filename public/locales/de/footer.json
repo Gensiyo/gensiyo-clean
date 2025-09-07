@@ -1,34 +1,40 @@
 {
-  "quickNav": "Schnellnavigation",
-  "allRights": "Alle Rechte vorbehalten.",
-  "contact": {
-    "title": "Kontakt",
-    "api": "API-Dokumentation"
+  "brand": {
+    "tagline": "Verstärke deinen Geist. Gestalte deine Zukunft."
   },
-  "products": {
-    "title": "Produkte",
-    "alpha": "Alpha-Version",
-    "beta": "Beta-Version",
-    "pro": "Pro-Version",
-    "enterprise": "Enterprise"
-  },
-  "connect": {
-    "title": "Connect",
-    "community": "Öffentliche Community",
-    "market": "Marktplatz",
-    "mylab": "MyLab",
-    "profile": "Profil"
-  },
-  "account": {
-    "title": "Konto",
-    "profile": "Profil",
-    "billing": "Abrechnung"
-  },
-  "legal": {
-    "title": "Rechtliches",
-    "privacy": "Datenschutz",
-    "terms": "Nutzungsbedingungen",
-    "license": "Lizenz"
-  }
+  "columns": [
+    {
+      "title": "Produkte",
+      "items": [
+        { "label": "Mirror", "href": "/products/mirror" },
+        { "label": "Learn", "href": "/products/learn" },
+        { "label": "Connect", "href": "/products/connect" }
+      ]
+    },
+    {
+      "title": "Unternehmen",
+      "items": [
+        { "label": "Über uns", "href": "/about" },
+        { "label": "Kontakt", "href": "/contact" },
+        { "label": "Rechtliches & Compliance", "href": "/legal" }
+      ]
+    },
+    {
+      "title": "Ressourcen",
+      "items": [
+        { "label": "Preise", "href": "/pricing" },
+        { "label": "Community", "href": "/community" },
+        { "label": "Dokumentation (API)", "href": "/docs" }
+      ]
+    },
+    {
+      "title": "Konto",
+      "items": [
+        { "label": "Profil", "href": "/account" },
+        { "label": "Abrechnung", "href": "/billing" },
+        { "label": "Anmelden", "href": "/auth" }
+      ]
+    }
+  ],
+  "legal": "Alle Rechte vorbehalten."
 }
-

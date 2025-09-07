@@ -1,0 +1,44 @@
+{
+  "pageTitle": "Kontoeinstellungen • Gensiyo",
+  "seo": { "description": "Profil, Sicherheit, Sprache und Abo verwalten." },
+  "hero": {
+    "title": "Kontoeinstellungen",
+    "subtitle": "Verwalten Sie persönliche Daten, Sicherheit und Ihr Abo."
+  },
+  "overview": {
+    "plan": { "label": "Abo", "title": "Aktueller Plan", "desc": "Abo ansehen oder ändern.", "cta": "Zur Abrechnung" },
+    "usage": { "label": "Nutzung", "title": "Nutzungsübersicht", "desc": "Jüngste Nutzung und Kontingente.", "cta": "Produkte ansehen" },
+    "security": { "label": "Sicherheit", "title": "Sicherheitscenter", "desc": "Passwort und MFA aktualisieren.", "cta": "Sicherheit öffnen" }
+  },
+  "profile": {
+    "title": "Profil",
+    "subtitle": "Für Personalisierung und Kommunikation.",
+    "name": "Name",
+    "email": "E-Mail",
+    "bio": "Bio",
+    "save": "Änderungen speichern"
+  },
+  "security": {
+    "title": "Sicherheit",
+    "subtitle": "Schützen Sie Ihr Konto.",
+    "password": { "title": "Passwort", "desc": "Regelmäßig aktualisieren.", "cta": "Passwort ändern" },
+    "mfa": { "title": "Multi-Faktor-Auth (MFA)", "desc": "Für sicheren Login aktivieren.", "cta": "MFA aktivieren" }
+  },
+  "language": {
+    "title": "Sprache & Region",
+    "subtitle": "Anzeige-Sprache und Zeitzone wählen.",
+    "lang": "Sprache",
+    "timezone": "Zeitzone",
+    "save": "Speichern"
+  },
+  "subscription": {
+    "title": "Abonnement",
+    "subtitle": "Plan, Verlängerung und Status.",
+    "plan": "Plan",
+    "status": "Status",
+    "active": "Aktiv",
+    "renew": "Verlängert am",
+    "manage": "In Abrechnung verwalten"
+  }
+}
+

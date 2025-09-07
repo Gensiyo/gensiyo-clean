@@ -1,0 +1,41 @@
+{
+  "pageTitle": "Legal & Compliance • Gensiyo",
+  "seo": { "description": "Terms of Service, Privacy Policy, and license information." },
+  "hero": {
+    "title": "Legal & Compliance",
+    "subtitle": "Please review these terms and policies before using the service."
+  },
+  "terms": {
+    "title": "Terms of Service (Summary)",
+    "intro": "Key points below; full text will be provided at launch:",
+    "points": [
+      "You must comply with applicable laws; do not abuse, attack, or reverse engineer the platform.",
+      "You are responsible for account security; report suspicious activity immediately.",
+      "We may update terms and notify you within the product."
+    ]
+  },
+  "privacy": {
+    "title": "Privacy Policy (Summary)",
+    "intro": "We process data under minimal, transparent, and controllable principles:",
+    "points": [
+      "We collect only what’s necessary to improve experience and safety.",
+      "You can request access/erasure; we follow applicable laws (e.g., GDPR).",
+      "Sensitive data is protected with encryption and role-based access."
+    ]
+  },
+  "license": {
+    "title": "License & IP (Summary)",
+    "intro": "Platform content and software are protected by copyright and related laws:",
+    "points": [
+      "No unauthorized copying, distribution, or commercial use.",
+      "Trademarks (e.g., Gensiyo™, Gen-Cog Mirror™) belong to the company or affiliates.",
+      "Third-party libraries follow their respective OSS/commercial licenses."
+    ]
+  },
+  "contact": {
+    "title": "Compliance & Legal Inquiries",
+    "desc": "For compliance, privacy, or legal matters, reach out to us.",
+    "link": "Go to Contact page"
+  }
+}
+

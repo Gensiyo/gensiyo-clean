@@ -4,8 +4,6 @@ import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import { useTranslation, Trans } from 'next-i18next';
 import { useRouter } from 'next/router';
 import { useState } from 'react';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
 
 export default function AuthPage() {
   const { t } = useTranslation(['common', 'auth']);
@@ -43,7 +41,7 @@ export default function AuthPage() {
   return (
     <>
       <Head><title>{t('auth:title')}</title></Head>
-      <Header />
+      
 
       <main className="min-h-[calc(100vh-8rem)] bg-gradient-to-br from-sky-100 to-slate-100">
         <section className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 p-6">
@@ -189,7 +187,7 @@ export default function AuthPage() {
         </section>
       </main>
 
-      <Footer />
+      
     </>
   );
 }

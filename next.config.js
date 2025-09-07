@@ -1,17 +1,26 @@
 // next.config.js
+/** @type {import('next').NextConfig} */
 const { i18n } = require('./next-i18next.config');
 
-/** @type {import('next').NextConfig} */
-module.exports = {
+const nextConfig = {
   reactStrictMode: true,
-  // 覆盖 i18n，确保 localeDetection 为 false
-  i18n: { ...i18n, localeDetection: false },
+  i18n, // ← 只从 next-i18next.config.js 引入
 
   async redirects() {
     return [
-      { source: '/mirror', destination: '/products/mirror/alpha', permanent: false },
-      { source: '/mirror/assessment', destination: '/products/mirror/alpha', permanent: false },
+      {
+        source: '/mirror',
+        destination: '/products/mirror/alpha',
+        permanent: false,
+      },
+      {
+        source: '/mirror/assessment',
+        destination: '/products/mirror/alpha',
+        permanent: false,
+      },
     ];
   },
 };
+
+module.exports = nextConfig;
 

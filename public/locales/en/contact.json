@@ -1,21 +1,31 @@
 {
+  "pageTitle": "Contact Us • Gensiyo",
+  "seo": { "description": "Reach out for sales, support, press, or general inquiries." },
   "hero": {
     "title": "Contact Us",
-    "subtitle": "Have questions or partnership ideas? Reach out to the Gensiyo team."
+    "subtitle": "We’d love to hear from you."
   },
-  "sections": {
-    "email": {
-      "title": "Email",
-      "desc": "Send us an email at support@gensiyo.com and we’ll reply within 2 business days."
-    },
-    "form": {
-      "title": "Online Form",
-      "desc": "Fill out the contact form and our team will get back to you shortly."
-    },
-    "social": {
-      "title": "Social Media",
-      "desc": "Follow us on social platforms for the latest updates."
-    }
+  "cards": {
+    "sales": { "label": "Sales", "title": "Business / Procurement", "desc": "Trials, quotes, team & enterprise plans" },
+    "support": { "label": "Support", "title": "Technical & Product Support", "desc": "Account, billing, incidents, feedback" },
+    "press": { "label": "Press", "title": "Media & Events", "desc": "Interviews and brand assets" }
+  },
+  "form": {
+    "title": "Send a Message",
+    "subtitle": "Tell us what you need—we’ll get back to you soon.",
+    "name": "Name",
+    "email": "Email",
+    "topic": "Topic",
+    "message": "Message",
+    "submit": "Send",
+    "notice": "By submitting, you agree we may use your info to contact you."
+  },
+  "topics": {
+    "sales": "Sales & Plans",
+    "support": "Technical Support",
+    "partnership": "Partnership",
+    "press": "Press",
+    "other": "Other"
   }
 }
 

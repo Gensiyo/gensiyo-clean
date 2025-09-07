@@ -1,7 +1,5 @@
 import { useEffect, useState } from 'react';
 import { MirrorAPI } from '@/lib/api';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
 
 export default function MirrorEnterprisePage() {
   const [qs, setQs] = useState<{ id: string; text: string }[]>([]);
@@ -20,7 +18,7 @@ export default function MirrorEnterprisePage() {
 
   return (
     <>
-      <Header />
+      
       <main className="max-w-3xl mx-auto p-6">
         <h1 className="text-2xl font-bold mb-6">Mirror Enterprise</h1>
         {qs.length === 0 ? (
@@ -56,7 +54,7 @@ export default function MirrorEnterprisePage() {
           </div>
         )}
       </main>
-      <Footer />
+      
     </>
   );
 }

@@ -1,105 +1,103 @@
 // src/pages/about.tsx
-import Head from 'next/head';
-import type { GetStaticProps } from 'next';
-import Link from 'next/link';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
-import { useTranslation } from 'next-i18next';
+import type { GetStaticProps } from "next";
+import { serverSideTranslations } from "next-i18next/serverSideTranslations";
+import { useTranslation } from "next-i18next";
+
+export const getStaticProps: GetStaticProps = async ({ locale }) => {
+  return {
+    props: {
+      ...(await serverSideTranslations(locale ?? "zh", ["about", "common", "footer"])),
+    },
+  };
+};
 
 export default function AboutPage() {
-  const { t } = useTranslation(['about', 'common', 'footer']);
+  const { t } = useTranslation(["about", "common", "footer"]);
 
   return (
     <>
+      <Head>
+        <title>{t("pageTitle")}</title>
+        <meta name="description" content={t("seo.description")!} />
+      </Head>
 
-      <main className="max-w-5xl mx-auto px-6">
+      <main className="max-w-4xl mx-auto px-6 py-12 space-y-12">
         {/* Hero */}
-        <section className="py-10 md:py-14">
+        <section>
           <h1 className="text-3xl md:text-4xl font-extrabold text-gray-900">
-            {t('about:hero.title')}
+            {t("hero.heading")}
           </h1>
-          <p className="mt-3 text-gray-700">{t('about:hero.subtitle')}</p>
-        </section>
-
-        {/* Problem & Mission */}
-        <section className="pb-10 space-y-4">
-          <p className="text-gray-800">{t('about:mission.p1')}</p>
-          <p className="text-gray-800">{t('about:mission.p2')}</p>
-        </section>
-
-        {/* Core Philosophy */}
-        <section className="pb-10">
-          <h2 className="text-xl font-bold text-gray-900 mb-4">
-            {t('about:philosophy.title')}
+          <h2 className="mt-2 text-xl md:text-2xl font-semibold text-gray-800">
+            {t("hero.subheading")}
           </h2>
+          <p className="mt-4 text-gray-700 leading-relaxed">{t("hero.tagline")}</p>
+          <p className="mt-3 text-gray-700 leading-relaxed">{t("hero.context1")}</p>
+          <p className="mt-3 text-gray-700 leading-relaxed">{t("hero.context2")}</p>
+        </section>
 
-          <h3 className="font-semibold text-gray-900">{t('about:philosophy.coEvolution.title')}</h3>
-          <ul className="list-disc pl-5 text-gray-800 space-y-1 mt-2">
-            {(t('about:philosophy.coEvolution.items', { returnObjects: true }) as string[]).map((s, i) => (
-              <li key={`co-${i}`}>{s}</li>
-            ))}
-          </ul>
+        {/* Philosophy */}
+        <section>
+          <h2 className="text-2xl font-bold text-gray-900">{t("philosophy.title")}</h2>
 
-          <h3 className="font-semibold text-gray-900 mt-6">{t('about:philosophy.dei.title')}</h3>
-          <ul className="list-disc pl-5 text-gray-800 space-y-1 mt-2">
-            {(t('about:philosophy.dei.items', { returnObjects: true }) as string[]).map((s, i) => (
-              <li key={`dei-${i}`}>{s}</li>
-            ))}
-          </ul>
+          {/* Human–AI Co-Evolution */}
+          <div className="mt-6">
+            <h3 className="text-lg font-semibold text-gray-900">{t("philosophy.coEvolution.title")}</h3>
+            <ul className="list-disc pl-5 mt-2 space-y-2 text-gray-800">
+              <li>{t("philosophy.coEvolution.points.0")}</li>
+              <li>{t("philosophy.coEvolution.points.1")}</li>
+              <li>{t("philosophy.coEvolution.points.2")}</li>
+            </ul>
+          </div>
 
-          <h3 className="font-semibold text-gray-900 mt-6">{t('about:philosophy.ce.title')}</h3>
-          <ul className="list-disc pl-5 text-gray-800 space-y-1 mt-2">
-            {(t('about:philosophy.ce.items', { returnObjects: true }) as string[]).map((s, i) => (
-              <li key={`ce-${i}`}>{s}</li>
-            ))}
-          </ul>
+          {/* Decentralized Innovation */}
+          <div className="mt-6">
+            <h3 className="text-lg font-semibold text-gray-900">{t("philosophy.decentralized.title")}</h3>
+            <ul className="list-disc pl-5 mt-2 space-y-2 text-gray-800">
+              <li>{t("philosophy.decentralized.points.0")}</li>
+              <li>{t("philosophy.decentralized.points.1")}</li>
+              <li>{t("philosophy.decentralized.points.2")}</li>
+            </ul>
+          </div>
+
+          {/* Vision of Cognitive Economy */}
+          <div className="mt-6">
+            <h3 className="text-lg font-semibold text-gray-900">{t("philosophy.cognitiveEconomy.title")}</h3>
+            <ul className="list-disc pl-5 mt-2 space-y-2 text-gray-800">
+              <li>{t("philosophy.cognitiveEconomy.points.0")}</li>
+              <li>{t("philosophy.cognitiveEconomy.points.1")}</li>
+              <li>{t("philosophy.cognitiveEconomy.points.2")}</li>
+              <li>{t("philosophy.cognitiveEconomy.points.3")}</li>
+            </ul>
+          </div>
         </section>
 
         {/* How We Realize */}
-        <section className="pb-10">
-          <h2 className="text-xl font-bold text-gray-900 mb-4">
-            {t('about:how.title')}
-          </h2>
-          <p className="text-gray-800">{t('about:how.intro')}</p>
-          <ul className="list-disc pl-5 text-gray-800 space-y-1 mt-2">
-            {(t('about:how.items', { returnObjects: true }) as string[]).map((s, i) => (
-              <li key={`how-${i}`}>{s}</li>
-            ))}
+        <section>
+          <h2 className="text-2xl font-bold text-gray-900">{t("realize.title")}</h2>
+          <p className="mt-3 text-gray-800">{t("realize.lead")}</p>
+          <ul className="list-disc pl-5 mt-2 space-y-2 text-gray-800">
+            <li>{t("realize.points.0")}</li>
+            <li>{t("realize.points.1")}</li>
+            <li>{t("realize.points.2")}</li>
+            <li>{t("realize.points.3")}</li>
+            <li>{t("realize.points.4")}</li>
           </ul>
-          <p className="text-gray-800 mt-4">{t('about:how.outro')}</p>
         </section>
 
         {/* Vision */}
-        <section className="pb-12">
-          <h2 className="text-xl font-bold text-gray-900 mb-4">
-            {t('about:vision.title')}
-          </h2>
-          <p className="text-gray-800">{t('about:vision.p1')}</p>
-          <p className="text-gray-800 mt-3">{t('about:vision.p2')}</p>
+        <section>
+          <h2 className="text-2xl font-bold text-gray-900">{t("vision.title")}</h2>
+          <p className="mt-3 text-gray-800">{t("vision.p1")}</p>
+          <p className="mt-3 text-gray-800">{t("vision.p2")}</p>
         </section>
 
-        {/* Closing CTA */}
-        <section className="pb-16 text-center">
-          <p className="text-lg font-semibold text-gray-900">{t('about:closing.brand')}</p>
-          <p className="text-gray-700">{t('about:closing.tagline')}</p>
-
-          <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
-            <Link href="/pricing" className="px-6 py-3 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700 text-center">
-              {t('about:closing.ctaPricing')}
-            </Link>
-            <Link href="/community" className="px-6 py-3 rounded-xl border border-blue-700 text-blue-700 font-semibold hover:bg-blue-50 text-center">
-              {t('about:closing.ctaCommunity')}
-            </Link>
-            <Link href="/contact" className="px-6 py-3 rounded-xl border border-gray-300 text-gray-700 font-semibold hover:bg-gray-50 text-center">
-              {t('about:closing.ctaContact')}
-            </Link>
-          </div>
+        {/* Closing */}
+        <section className="text-center">
+          <p className="text-lg font-semibold text-gray-900">Gensiyo™</p>
+          <p className="text-gray-700">{t("closing.slogan")}</p>
         </section>
       </main>
-
-
-export const getStaticProps: GetStaticProps = async ({ locale }) => ({
-  props: {
-    ...(await serverSideTranslations(locale ?? 'zh', ['about', 'common', 'footer'])),
-  },
-});
+    </>
+  );
+}
 

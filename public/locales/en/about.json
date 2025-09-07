@@ -1,59 +1,61 @@
 {
-  "hero": {
-    "title": "About Us",
-    "subtitle": "Gensiyo™ — General System of Intelligent Understanding & Orchestration"
+  "pageTitle": "About Us • Gensiyo",
+  "seo": {
+    "description": "Gensiyo™ — Enabling human–AI co-evolution in cognition to usher in the Cognitive Economy."
   },
-  "mission": {
-    "p1": "We live in an age of information overload. Data floods in every second, yet true insight remains scarce. Gensiyo™ aims to enable human–AI co-evolution in cognition to break this dilemma.",
-    "p2": "By structuring information, reflective analysis, and creative practice, we help individuals and organizations gain high-quality cognition and executable strategies in complex environments."
+  "hero": {
+    "heading": "About Us",
+    "subheading": "Gensiyo™ — General System of Intelligent Understanding & Orchestration",
+    "tagline": "Redefining the way we think. Unlocking the era of the Cognitive Economy.",
+    "context1": "We live in an age of information overload. Data floods in every second, yet true insight remains scarce.",
+    "context2": "Gensiyo™ was created to enable human–AI co-evolution in cognition, breaking free from this dilemma."
   },
   "philosophy": {
     "title": "Our Core Philosophy",
     "coEvolution": {
       "title": "Human–AI Co-Evolution",
-      "items": [
-        "AI provides instant information and analysis; humans apply first principles and systems thinking to create new value.",
-        "A bi-directional loop reduces errors and bias, making cognitive upgrades predictable, repeatable, and scalable."
+      "points": [
+        "AI, through a dual-engine approach (Data & Logic + Analyses & Reflection), delivers Is-Information and Is-Analyze — structured insights at speed.",
+        "Humans, applying first principles and systems thinking, leap beyond frames to transform structured insights into new value.",
+        "This bidirectional loop reduces the risks of misinformation and bias, making cognitive growth and innovation predictable, repeatable, and scalable."
       ]
     },
-    "dei": {
-      "title": "Decentralized Experiment in Innovation",
-      "items": [
-        "Not dependent on centralized institutions; users, teams, and outcomes are nodes in the network.",
-        "Innovation is orchestrated, not controlled."
+    "decentralized": {
+      "title": "Decentralized Innovation Experiment",
+      "points": [
+        "No longer driven by centralized labs or institutions.",
+        "Every user, every team, every breakthrough becomes a vital node in the cognitive economy.",
+        "Here, innovation is orchestrated, not controlled."
       ]
     },
-    "ce": {
+    "cognitiveEconomy": {
       "title": "Vision of the Cognitive Economy",
-      "items": [
-        "Beyond the information economy lies the cognitive economy; cognition becomes a new productive force.",
-        "Human–AI collaboration unlocks unprecedented potential and amplifies value."
+      "points": [
+        "Beyond the information economy lies the cognitive economy.",
+        "Cognition itself becomes a new form of productivity.",
+        "Human potential and value are amplified to unprecedented levels.",
+        "Human–AI co-evolution fuels an infinite advantage."
       ]
     }
   },
-  "how": {
+  "realize": {
     "title": "How We Realize This",
-    "intro": "Imagine a Dynamic Cognitive Economy Operating System (Gen-DCE-OS™):",
-    "items": [
+    "lead": "Imagine a Dynamic Cognitive Economy Operating System (Gen-DCE-OS™):",
+    "points": [
       "Instant access to structured information and analysis",
-      "Deep processing into knowledge graphs and upgrade paths",
-      "Breakthroughs via critical thinking and creativity",
-      "Continuous evolution in the AI ⇆ Human cycle",
-      "Decentralized sharing that spreads, accumulates, and monetizes cognitive value"
-    ],
-    "outro": "We turn diagnostics into action, action into knowledge, and knowledge into repeatable innovation capability."
+      "Deep processing into upgraded cognition and knowledge graphs",
+      "Innovative breakthroughs driven by human critical thinking and creativity",
+      "Continuous evolution in the AI ⇆ Human loop",
+      "Decentralized sharing, where cognitive value diffuses, accumulates, and transforms into impact"
+    ]
   },
   "vision": {
     "title": "Our Vision",
-    "p1": "Empower everyone to become a unique thought leader in their field. Fuse creativity with computation to transform how people think and work.",
-    "p2": "Accelerate society’s shift from information consumption to cognitive-economy creation."
+    "p1": "To empower every individual to become a unique thought leader in their field.",
+    "p2": "We believe that when human creativity meets AI computation, unprecedented innovation potential is unleashed. This shift will transform how individuals think and work, accelerating society’s leap from information consumption to cognitive economy creation. At Gensiyo™, you are not just using a platform — you are participating in a collective experiment for the future of human intelligence and civilization."
   },
   "closing": {
-    "brand": "Gensiyo™",
-    "tagline": "Amplify Your Mind. Create Your Future.",
-    "ctaPricing": "See Pricing",
-    "ctaCommunity": "Join Community",
-    "ctaContact": "Contact Us"
+    "slogan": "Amplify Your Mind. Create Your Future."
   }
 }
 

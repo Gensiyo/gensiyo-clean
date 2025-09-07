@@ -5,8 +5,6 @@ import type { GetStaticProps } from 'next';
 import Link from 'next/link';
 import { useTranslation } from 'next-i18next';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
 
 type Tag = 'mirror' | 'learn' | 'connect';
 
@@ -48,7 +46,7 @@ export default function NewPostPage() {
 
   return (
     <>
-      <Header />
+      
 
       <main className="max-w-3xl mx-auto p-6">
         <h1 className="text-2xl md:text-3xl font-extrabold text-gray-900">
@@ -140,7 +138,7 @@ export default function NewPostPage() {
         </form>
       </main>
 
-      <Footer />
+      
     </>
   );
 }

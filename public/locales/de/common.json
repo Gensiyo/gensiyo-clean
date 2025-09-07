@@ -1,23 +1,17 @@
 {
   "site": {
-    "title": "GENSIYO Plattform",
-    "tagline": "Brücke zwischen Verständnis und Handeln"
-  },
-  "hero": {
-    "cta": "Willkommen bei <bold>Gen-Cog Mirror</bold>, beginne deine kognitive Reise."
+    "title": "Gensiyo",
+    "tagline": "Erweitere deinen Geist. Gestalte deine Zukunft."
   },
   "nav": {
     "home": "Startseite",
     "about": "Über uns",
     "products": "Produkte",
-    "pricing": "Preise",
     "community": "Community",
-    "auth": "Anmelden / Registrieren",
-    "lang": "Sprache"
-  },
-  "actions": {
+    "pricing": "Preise",
+    "contact": "Kontakt",
     "login": "Anmelden",
-    "signup": "Registrieren"
+    "signup": "Registrieren",
+    "lang": "Sprache"
   }
 }
-

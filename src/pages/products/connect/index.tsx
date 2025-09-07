@@ -1,8 +1,6 @@
 import type { GetStaticProps } from 'next';
 import Head from 'next/head';
 import Link from 'next/link';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import { ConnectService } from '@/server/services/connect.service';
 
@@ -12,7 +10,7 @@ export default function ConnectOverview() {
   return (
     <>
       <Head><title>Gen-Connect • GENSIYO</title></Head>
-      <Header />
+      
       <main className="max-w-5xl mx-auto p-6">
         <section className="mb-8">
           <h1 className="text-3xl font-extrabold text-gray-900">Gen-Connect 概览</h1>
@@ -29,7 +27,7 @@ export default function ConnectOverview() {
           ))}
         </section>
       </main>
-      <Footer />
+      
     </>
   );
 }

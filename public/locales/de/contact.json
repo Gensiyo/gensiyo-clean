@@ -1,21 +1,31 @@
 {
+  "pageTitle": "Kontakt • Gensiyo",
+  "seo": { "description": "Kontakt für Vertrieb, Support, Presse oder allgemeine Anfragen." },
   "hero": {
     "title": "Kontakt",
-    "subtitle": "Fragen oder Kooperationsideen? Kontaktieren Sie das Gensiyo-Team."
+    "subtitle": "Wir freuen uns auf Ihre Nachricht."
   },
-  "sections": {
-    "email": {
-      "title": "E-Mail",
-      "desc": "Schreiben Sie uns an support@gensiyo.com. Wir antworten innerhalb von 2 Werktagen."
-    },
-    "form": {
-      "title": "Online-Formular",
-      "desc": "Füllen Sie das Kontaktformular aus, unser Team meldet sich zeitnah."
-    },
-    "social": {
-      "title": "Soziale Medien",
-      "desc": "Folgen Sie uns auf unseren Kanälen, um aktuelle Informationen zu erhalten."
-    }
+  "cards": {
+    "sales": { "label": "Vertrieb", "title": "Business / Einkauf", "desc": "Test, Angebot, Team- & Enterprise-Pläne" },
+    "support": { "label": "Support", "title": "Technischer & Produkt-Support", "desc": "Konto, Abrechnung, Störungen, Feedback" },
+    "press": { "label": "Presse", "title": "Medien & Events", "desc": "Interviews und Markenmaterial" }
+  },
+  "form": {
+    "title": "Nachricht senden",
+    "subtitle": "Teilen Sie uns Ihr Anliegen mit — wir melden uns bald.",
+    "name": "Name",
+    "email": "E-Mail",
+    "topic": "Thema",
+    "message": "Nachricht",
+    "submit": "Senden",
+    "notice": "Mit dem Absenden stimmen Sie der Kontaktaufnahme zu."
+  },
+  "topics": {
+    "sales": "Vertrieb & Pläne",
+    "support": "Technischer Support",
+    "partnership": "Partnerschaft",
+    "press": "Presse",
+    "other": "Sonstiges"
   }
 }
 

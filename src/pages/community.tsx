@@ -6,8 +6,6 @@ import { useRouter } from 'next/router';
 import type { GetStaticProps } from 'next';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import { useTranslation } from 'next-i18next';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
 import { formatRelativeTime } from '@/utils/time';
 
 /* ========= Types ========= */
@@ -84,7 +82,7 @@ export default function CommunityPageWrapper() {
         <meta name="description" content={String(t('meta.description'))} />
       </Head>
 
-      <Header />
+      
 
       <main className="max-w-5xl mx-auto p-6">
         {/* 顶部标题 + Tabs */}
@@ -129,7 +127,7 @@ export default function CommunityPageWrapper() {
         )}
       </main>
 
-      <Footer />
+      
     </>
   );
 }

@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { GetStaticProps } from 'next';
 import Head from 'next/head';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import { ConnectAPI } from '@/lib/connectApi';
 
@@ -16,7 +14,7 @@ export default function CommunityPage() {
   return (
     <>
       <Head><title>Connect · Community • GENSIYO</title></Head>
-      <Header />
+      
       <main className="max-w-5xl mx-auto p-6">
         <h1 className="text-2xl font-bold mb-4">公共社区（占位）</h1>
         <div className="space-y-3">
@@ -30,7 +28,7 @@ export default function CommunityPage() {
           {feed.length === 0 && <p className="text-gray-500">暂无内容</p>}
         </div>
       </main>
-      <Footer />
+      
     </>
   );
 }

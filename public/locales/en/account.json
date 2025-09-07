@@ -1,0 +1,44 @@
+{
+  "pageTitle": "Account Settings • Gensiyo",
+  "seo": { "description": "Manage profile, security, language, and subscription." },
+  "hero": {
+    "title": "Account Settings",
+    "subtitle": "Manage your personal info, login security, and subscription."
+  },
+  "overview": {
+    "plan": { "label": "Plan", "title": "Current Plan", "desc": "View or change your subscription.", "cta": "Go to Billing" },
+    "usage": { "label": "Usage", "title": "Usage Overview", "desc": "See recent usage and quotas.", "cta": "View Products" },
+    "security": { "label": "Security", "title": "Security Center", "desc": "Update password and MFA.", "cta": "Open Security" }
+  },
+  "profile": {
+    "title": "Profile",
+    "subtitle": "Used for personalization and communication.",
+    "name": "Name",
+    "email": "Email",
+    "bio": "Bio",
+    "save": "Save Changes"
+  },
+  "security": {
+    "title": "Security",
+    "subtitle": "Improve your account security.",
+    "password": { "title": "Password", "desc": "Update your password regularly.", "cta": "Change Password" },
+    "mfa": { "title": "Multi-Factor Auth (MFA)", "desc": "Enable MFA to secure sign-in.", "cta": "Enable MFA" }
+  },
+  "language": {
+    "title": "Language & Region",
+    "subtitle": "Choose display language and time zone.",
+    "lang": "Language",
+    "timezone": "Time Zone",
+    "save": "Save"
+  },
+  "subscription": {
+    "title": "Subscription",
+    "subtitle": "Current plan, renewal, and status.",
+    "plan": "Plan",
+    "status": "Status",
+    "active": "Active",
+    "renew": "Renews on",
+    "manage": "Manage in Billing"
+  }
+}
+

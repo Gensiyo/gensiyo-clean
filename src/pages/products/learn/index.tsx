@@ -1,8 +1,6 @@
 import type { GetStaticProps } from 'next';
 import Head from 'next/head';
 import Link from 'next/link';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import { LearnService } from '@/server/services/learn.service';
 
@@ -12,7 +10,7 @@ export default function LearnOverview() {
   return (
     <>
       <Head><title>Gen-Learn • GENSIYO</title></Head>
-      <Header />
+      
 
       <main className="max-w-5xl mx-auto p-6">
         <section className="mb-8">
@@ -32,7 +30,7 @@ export default function LearnOverview() {
         </section>
       </main>
 
-      <Footer />
+      
     </>
   );
 }

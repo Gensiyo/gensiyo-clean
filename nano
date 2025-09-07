@@ -1,0 +1,42 @@
+{
+  "nav": {
+    "menus": {
+      "products": {
+        "label": "Products",
+        "groups": [
+          {
+            "title": "Gen-Cog Mirror™",
+            "items": [
+              { "label": "Overview", "href": "/products/mirror" },
+              { "label": "Alpha · Awareness", "href": "/products/mirror/alpha" },
+              { "label": "Beta · Metacognition", "href": "/products/mirror/beta" },
+              { "label": "Pro · Professional Assessment", "href": "/products/mirror/pro" },
+              { "label": "Enterprise · Teams/Org", "href": "/products/mirror/enterprise" }
+            ]
+          },
+          {
+            "title": "Gen-Learn™",
+            "items": [
+              { "label": "Overview", "href": "/products/learn" },
+              { "label": "Alpha", "href": "/products/learn/alpha" },
+              { "label": "Beta", "href": "/products/learn/beta" },
+              { "label": "Pro", "href": "/products/learn/pro" },
+              { "label": "Enterprise", "href": "/products/learn/enterprise" }
+            ]
+          },
+          {
+            "title": "Gen-Connect™",
+            "items": [
+              { "label": "Overview", "href": "/products/connect" },
+              { "label": "Community", "href": "/products/connect/community" },
+              { "label": "Market", "href": "/products/connect/market" },
+              { "label": "MyLab", "href": "/products/connect/mylab" }
+            ]
+          }
+        ],
+        "cta": { "label": "Explore all products", "href": "/products" }
+      }
+    }
+  }
+}
+

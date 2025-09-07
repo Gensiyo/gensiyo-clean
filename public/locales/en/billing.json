@@ -1,0 +1,43 @@
+{
+  "pageTitle": "Billing & Payments • Gensiyo",
+  "seo": { "description": "Manage subscription, payment methods, invoices and billing details." },
+  "hero": {
+    "title": "Billing & Payments",
+    "subtitle": "Manage your plan, payment methods, and invoices here."
+  },
+  "plan": {
+    "title": "Subscription",
+    "subtitle": "Current plan and renewal details.",
+    "current": "Current Plan",
+    "nextBill": "Next Charge",
+    "status": "Status",
+    "active": "Active",
+    "change": "Change Plan",
+    "cancel": "Cancel Subscription"
+  },
+  "payment": {
+    "title": "Payment Methods",
+    "subtitle": "Add or manage payment methods.",
+    "default": "Default Method",
+    "setDefault": "Set Default",
+    "remove": "Remove",
+    "addMethod": "Add Payment Method"
+  },
+  "invoicing": {
+    "title": "Billing Details",
+    "subtitle": "Company name, tax ID, and address for invoices.",
+    "company": "Company / Legal Name",
+    "taxId": "Tax / VAT ID",
+    "address": "Address",
+    "city": "City/State",
+    "country": "Country/Region",
+    "save": "Save Billing Info"
+  },
+  "invoices": {
+    "title": "Invoices",
+    "subtitle": "Download previous statements.",
+    "th": { "date": "Date", "desc": "Description", "amount": "Amount", "action": "Action" },
+    "download": "Download PDF"
+  }
+}
+

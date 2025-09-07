@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { GetStaticProps } from 'next';
 import Head from 'next/head';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import { LearnAPI } from '@/lib/learnApi';
 
@@ -23,7 +21,7 @@ export default function LearnBetaPage() {
   return (
     <>
       <Head><title>Learn Beta • GENSIYO</title></Head>
-      <Header />
+      
       <main className="max-w-5xl mx-auto p-6">
         <h1 className="text-2xl font-bold mb-4">Learn Beta</h1>
         <p className="text-gray-600 mb-6">把 Mirror 的洞察转化为最小行动练习。</p>
@@ -74,7 +72,7 @@ export default function LearnBetaPage() {
           </div>
         )}
       </main>
-      <Footer />
+      
     </>
   );
 }

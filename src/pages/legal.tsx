@@ -1,65 +1,78 @@
 // src/pages/legal.tsx
-import Head from 'next/head';
-import type { GetStaticProps } from 'next';
-import Link from 'next/link';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
-import { useTranslation } from 'next-i18next';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
+import Head from "next/head";
+import type { GetStaticProps } from "next";
+import { serverSideTranslations } from "next-i18next/serverSideTranslations";
+import { useTranslation } from "next-i18next";
+
+export const getStaticProps: GetStaticProps = async ({ locale }) => {
+  return {
+    props: {
+      ...(await serverSideTranslations(locale ?? "zh", ["legal", "common", "footer"])),
+    },
+  };
+};
 
 export default function LegalPage() {
-  const { t } = useTranslation(['legal', 'common', 'footer']);
+  const { t } = useTranslation(["legal"]);
 
   return (
     <>
       <Head>
-        <title>{`${t('legal:hero.title')} • ${String(t('common:site.title'))}`}</title>
-        <meta name="description" content={t('legal:hero.subtitle') as string} />
+        <title>{t("pageTitle")}</title>
+        <meta name="description" content={t("seo.description")!} />
       </Head>
 
-      <Header />
-
-      <main className="max-w-5xl mx-auto px-6">
-        <section className="py-10 md:py-14">
-          <h1 className="text-3xl md:text-4xl font-extrabold text-gray-900">{t('legal:hero.title')}</h1>
-          <p className="mt-3 text-gray-700">{t('legal:hero.subtitle')}</p>
+      <main className="max-w-4xl mx-auto px-6 py-12 space-y-12">
+        <section>
+          <h1 className="text-3xl md:text-4xl font-extrabold text-gray-900">
+            {t("hero.title")}
+          </h1>
+          <p className="mt-3 text-gray-700">{t("hero.subtitle")}</p>
         </section>
 
-        <section className="pb-16 grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="rounded-2xl border border-gray-200 bg-white p-6">
-            <h3 className="text-lg font-bold text-gray-900">{t('legal:sections.terms.title')}</h3>
-            <p className="mt-2 text-gray-700">{t('legal:sections.terms.desc')}</p>
-            <Link href="/terms" className="mt-4 inline-block text-blue-600 hover:underline">
-              Terms →
-            </Link>
-          </div>
+        {/* Terms of Service */}
+        <section className="space-y-3">
+          <h2 className="text-2xl font-bold text-gray-900">{t("terms.title")}</h2>
+          <p className="text-gray-700">{t("terms.intro")}</p>
+          <ul className="list-disc pl-5 space-y-2 text-gray-800">
+            <li>{t("terms.points.0")}</li>
+            <li>{t("terms.points.1")}</li>
+            <li>{t("terms.points.2")}</li>
+          </ul>
+        </section>
 
-          <div className="rounded-2xl border border-gray-200 bg-white p-6">
-            <h3 className="text-lg font-bold text-gray-900">{t('legal:sections.privacy.title')}</h3>
-            <p className="mt-2 text-gray-700">{t('legal:sections.privacy.desc')}</p>
-            <Link href="/privacy" className="mt-4 inline-block text-blue-600 hover:underline">
-              Privacy →
-            </Link>
-          </div>
+        {/* Privacy Policy */}
+        <section className="space-y-3">
+          <h2 className="text-2xl font-bold text-gray-900">{t("privacy.title")}</h2>
+          <p className="text-gray-700">{t("privacy.intro")}</p>
+          <ul className="list-disc pl-5 space-y-2 text-gray-800">
+            <li>{t("privacy.points.0")}</li>
+            <li>{t("privacy.points.1")}</li>
+            <li>{t("privacy.points.2")}</li>
+          </ul>
+        </section>
 
-          <div className="rounded-2xl border border-gray-200 bg-white p-6">
-            <h3 className="text-lg font-bold text-gray-900">{t('legal:sections.compliance.title')}</h3>
-            <p className="mt-2 text-gray-700">{t('legal:sections.compliance.desc')}</p>
-            <Link href="/compliance" className="mt-4 inline-block text-blue-600 hover:underline">
-              Compliance →
-            </Link>
-          </div>
+        {/* License */}
+        <section className="space-y-3">
+          <h2 className="text-2xl font-bold text-gray-900">{t("license.title")}</h2>
+          <p className="text-gray-700">{t("license.intro")}</p>
+          <ul className="list-disc pl-5 space-y-2 text-gray-800">
+            <li>{t("license.points.0")}</li>
+            <li>{t("license.points.1")}</li>
+            <li>{t("license.points.2")}</li>
+          </ul>
+        </section>
+
+        {/* Contact */}
+        <section className="rounded-xl border border-gray-200 bg-white p-5">
+          <h3 className="text-lg font-semibold text-gray-900">{t("contact.title")}</h3>
+          <p className="mt-1 text-gray-700">{t("contact.desc")}</p>
+          <a href="/contact" className="mt-2 inline-block text-blue-600 hover:underline">
+            {t("contact.link")}
+          </a>
         </section>
       </main>
-
-      <Footer />
     </>
   );
 }
-
-export const getStaticProps: GetStaticProps = async ({ locale }) => ({
-  props: {
-    ...(await serverSideTranslations(locale ?? 'zh', ['legal', 'common', 'footer'])),
-  },
-});
 
