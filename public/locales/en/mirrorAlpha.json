@@ -2,10 +2,16 @@
   "title": "Gen-Cog Mirror · Alpha Assessment",
   "subtitle": "10 quick questions to sketch your cognition & preferences.",
   "progress": "Progress: {{answered}} / {{total}}",
-  "actions": { "submit": "Submit & View Result", "reset": "Reset" },
+  "actions": {
+    "submit": "Submit & View Result",
+    "reset": "Reset"
+  },
   "dimensions": {
-    "logic": "Logical Analysis", "verbal": "Verbal Comprehension", "pattern": "Pattern Recognition",
-    "reflection": "Reflective Thinking", "risk": "Risk Orientation"
+    "logic": "Logical Analysis",
+    "verbal": "Verbal Comprehension",
+    "pattern": "Pattern Recognition",
+    "reflection": "Reflective Thinking",
+    "risk": "Risk Orientation"
   },
   "result": {
     "title": "Your Basic Mirror Report (Alpha)",
@@ -17,36 +23,74 @@
     "learnMore": "Learn about Mirror",
     "contact": "Contact Team"
   },
-
-  "q1": { "text": "When facing a new complex problem, your first reaction is more likely to:",
-    "a": "Break it down and analyze step by step", "b": "Gather context and clarify definitions",
-    "c": "Recall similar experiences and reflect", "d": "Try a direction quickly and iterate" },
-  "q2": { "text": "Under time pressure, you tend to:",
-    "a": "Decide via rules/formulas", "b": "Spot key patterns or trends",
-    "c": "Rely on prior facts and statements", "d": "Pause to reflect, then decide" },
-  "q3": { "text": "Regarding risk, you prefer to:",
-    "a": "Act in uncertainty and adjust later", "b": "Evaluate consequences to avoid errors",
-    "c": "List pros/cons and constraints", "d": "Compare cases to find stable patterns" },
-  "q4": { "text": "When reading a complex report, you care more about:",
-    "a": "Logical relations among data", "b": "Narrative and intent behind info",
-    "c": "Extremes/outliers for risk/opportunity", "d": "Clarity and consistency of terms" },
-  "q5": { "text": "You more easily enter flow in tasks like:",
-    "a": "Finding trends, analogies and structures", "b": "Deriving, proving and deduction",
-    "c": "Reading, organizing and expression", "d": "Reviewing, summarizing and optimizing" },
-  "q6": { "text": "After finishing a task, you tend to:",
-    "a": "Write down lessons & next actions", "b": "Immediately try a new approach",
-    "c": "Review if reasoning chain is solid", "d": "Observe if overall pattern changes" },
-  "q7": { "text": "When explaining to others, you often:",
-    "a": "Use examples and stories", "b": "Summarize with formulas and structures",
-    "c": "Use sketches/diagrams to show patterns", "d": "Confirm their focus and risks first" },
-  "q8": { "text": "Entering a new domain, you usually:",
-    "a": "Start from charts/examples for common patterns", "b": "Start from vocabulary/definitions for a semantic frame",
-    "c": "Start from reflective questions to set goals/constraints", "d": "Start from rules/tools and practice" },
-  "q9": { "text": "Close to a deadline, you likely:",
-    "a": "Ship a workable version then iterate", "b": "Spend time on review to avoid repeats",
-    "c": "Ensure no gaps in the logic chain", "d": "Polish communication for clarity" },
-  "q10": { "text": "The learning path you agree with more:",
-    "a": "Theory + cases, steadily", "b": "Learn by doing with reflection",
-    "c": "Challenge uncertainty proactively", "d": "Build a knowledge tree from terms" }
+  "q1": {
+    "text": "When facing a new complex problem, your first reaction is more likely to:",
+    "a": "Break it down and analyze step by step",
+    "b": "Gather context and clarify definitions",
+    "c": "Recall similar experiences and reflect",
+    "d": "Try a direction quickly and iterate"
+  },
+  "q2": {
+    "text": "Under time pressure, you tend to:",
+    "a": "Decide via rules/formulas",
+    "b": "Spot key patterns or trends",
+    "c": "Rely on prior facts and statements",
+    "d": "Pause to reflect, then decide"
+  },
+  "q3": {
+    "text": "Regarding risk, you prefer to:",
+    "a": "Act in uncertainty and adjust later",
+    "b": "Evaluate consequences to avoid errors",
+    "c": "List pros/cons and constraints",
+    "d": "Compare cases to find stable patterns"
+  },
+  "q4": {
+    "text": "When reading a complex report, you care more about:",
+    "a": "Logical relations among data",
+    "b": "Narrative and intent behind info",
+    "c": "Extremes/outliers for risk/opportunity",
+    "d": "Clarity and consistency of terms"
+  },
+  "q5": {
+    "text": "You more easily enter flow in tasks like:",
+    "a": "Finding trends, analogies and structures",
+    "b": "Deriving, proving and deduction",
+    "c": "Reading, organizing and expression",
+    "d": "Reviewing, summarizing and optimizing"
+  },
+  "q6": {
+    "text": "After finishing a task, you tend to:",
+    "a": "Write down lessons & next actions",
+    "b": "Immediately try a new approach",
+    "c": "Review if reasoning chain is solid",
+    "d": "Observe if overall pattern changes"
+  },
+  "q7": {
+    "text": "When explaining to others, you often:",
+    "a": "Use examples and stories",
+    "b": "Summarize with formulas and structures",
+    "c": "Use sketches/diagrams to show patterns",
+    "d": "Confirm their focus and risks first"
+  },
+  "q8": {
+    "text": "Entering a new domain, you usually:",
+    "a": "Start from charts/examples for common patterns",
+    "b": "Start from vocabulary/definitions for a semantic frame",
+    "c": "Start from reflective questions to set goals/constraints",
+    "d": "Start from rules/tools and practice"
+  },
+  "q9": {
+    "text": "Close to a deadline, you likely:",
+    "a": "Ship a workable version then iterate",
+    "b": "Spend time on review to avoid repeats",
+    "c": "Ensure no gaps in the logic chain",
+    "d": "Polish communication for clarity"
+  },
+  "q10": {
+    "text": "The learning path you agree with more:",
+    "a": "Theory + cases, steadily",
+    "b": "Learn by doing with reflection",
+    "c": "Challenge uncertainty proactively",
+    "d": "Build a knowledge tree from terms"
+  }
 }
-

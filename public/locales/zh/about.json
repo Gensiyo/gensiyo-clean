@@ -1,61 +1,56 @@
 {
-  "pageTitle": "关于我们 • Gensiyo",
-  "seo": {
-    "description": "Gensiyo™ —— 让人类与 AI 在认知层面协同演化，迈向认知经济的新纪元。"
-  },
+  "title": "关于我们",
   "hero": {
-    "heading": "关于我们",
-    "subheading": "Gensiyo™ — General System of Intelligent Understanding & Orchestration",
-    "tagline": "重新定义思考的方式，开启认知经济的新纪元。",
-    "context1": "我们生活在一个信息爆炸的时代。每天的数据如洪水般涌来，真正的洞察却愈发稀缺。",
-    "context2": "Gensiyo™ 的使命，是让人类与 AI 在认知层面协同演化，共同突破这一困境。"
+    "heading": "Gensiyo™ — General System of Intelligent Understanding & Orchestration",
+    "tagline": "重新定义思考的方式，开启认知经济的新纪元。"
   },
-  "philosophy": {
+  "mission": {
+    "p1": "我们生活在一个信息爆炸的时代。每天的数据如洪水般涌来，真正的洞察却愈发稀缺。",
+    "p2": "Gensiyo™ 的使命，是让人类与 AI 在认知层面协同演化，共同突破这一困境。"
+  },
+  "core": {
     "title": "我们的核心理念",
-    "coEvolution": {
+    "humanAi": {
       "title": "人机协同演化",
       "points": [
-        "AI 通过“双引擎”（Data & Logic + Analyses & Reflection），快速提供即时信息（Is-Information）和即时分析（Is-Analyze）。",
+        "AI 通过“双引擎”（Data & Logic + Analyses & Reflection），快速提供 Is-Information 与 Is-Analyze。",
         "人类通过 第一性原理 与 系统性思维，跳脱框架，将结构化信息转化为全新价值。",
-        "这种双向循环不仅规避了虚假信息与偏见的单向风险，更让认知升级与创新成为一种可预测、可扩展的过程。"
+        "这种双向循环降低虚假信息与偏见风险，让认知升级与创新变得可预测、可扩展。"
       ]
     },
     "decentralized": {
       "title": "去中心化创新试验",
       "points": [
-        "不再依赖中心化的实验室或机构驱动。",
-        "每一个用户、团队、创新成果，都是认知经济网络中的节点。",
-        "创新在这里被 编排（orchestrated），而不是被控制。"
+        "不再依赖中心化实验室或机构驱动。",
+        "每个用户、团队、创新成果，都是认知经济网络中的节点。",
+        "创新在这里被「编排（orchestrated）」，而不是被控制。"
       ]
     },
-    "cognitiveEconomy": {
+    "vision": {
       "title": "认知经济愿景",
       "points": [
         "信息经济的尽头是认知经济。",
-        "认知本身将成为新的生产力。",
-        "每个人的潜力与价值将在这一过程中被前所未有地放大。",
-        "人机协同的循环，将释放无限优势。"
+        "认知将成为新的生产力，放大个体与组织价值。",
+        "人机协同循环，将释放前所未有的创新潜能。"
       ]
     }
   },
   "realize": {
     "title": "我们如何实现",
-    "lead": "想象一个 动态认知经济操作系统（Gen-DCE-OS™）：",
+    "intro": "想象一个动态认知经济操作系统（Gen-DCE-OS™）：",
     "points": [
       "即时获取结构化信息与分析",
       "深度加工，形成认知升级与知识图谱",
-      "创新突破，通过人类批判性思维与创造力完成跨越",
+      "创新突破，通过批判性思维与创造力完成跨越",
       "持续演化，在 AI ⇆ 人类的循环中不断进步",
-      "去中心化共享，让认知价值在网络中扩散、累积、变现"
+      "去中心化共享，让认知价值扩散、累积、变现"
     ]
   },
   "vision": {
     "title": "我们的愿景",
     "p1": "让每个人都能成为自己领域的独特思想领袖。",
-    "p2": "我们相信，当人类的创造力与 AI 的计算力真正融合时，将释放出前所未有的创新潜能。这不仅会改变个人的工作方式，更将推动社会从“信息消费”向“认知经济创造”的范式跃迁。在 Gensiyo™，您不仅是在使用一个平台，而是在参与一场 关于未来智慧文明的协同演化实验。"
-  },
-  "closing": {
-    "slogan": "Amplify Your Mind. Create Your Future."
+    "p2": "我们相信，当人类的创造力与 AI 的计算力真正融合时，将释放出前所未有的创新潜能。这不仅会改变个人的工作方式，更将推动社会从“信息消费”向“认知经济创造”跃迁。",
+    "p3": "在 Gensiyo™，您不仅是在使用一个平台，而是在参与一场 关于未来智慧文明的协同演化实验。",
+    "signature": "Amplify Your Mind. Create Your Future."
   }
 }
-

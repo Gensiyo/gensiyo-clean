@@ -1,0 +1,13 @@
+{
+  "title": "Gen-Learn · Pro",
+  "subtitle": "Advanced learning: Knowledge graph · Reflection loop · Transfer",
+  "options": [
+    "A (Reflection loop)",
+    "B (Knowledge graph)",
+    "C (Transfer)"
+  ],
+  "submit": "Submit",
+  "reset": "Reset",
+  "score": "Version: Pro | Score: {{score}} / {{total}}",
+  "historyTitle": "Pro Learning Profile"
+}

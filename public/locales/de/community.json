@@ -30,7 +30,13 @@
   },
   "topics": {
     "title": "Heiße Themen",
-    "tags": ["Entscheidungspräferenzen", "Lernpfad", "Wissensgraph", "Teamarbeit", "Retro-Tools"]
+    "tags": [
+      "Entscheidungspräferenzen",
+      "Lernpfad",
+      "Wissensgraph",
+      "Teamarbeit",
+      "Retro-Tools"
+    ]
   },
   "posts": {
     "items": [
@@ -56,4 +62,3 @@
   },
   "empty": "Keine passenden Inhalte. Versuche ein anderes Stichwort oder Filter."
 }
-

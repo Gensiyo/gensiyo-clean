@@ -1,0 +1,10 @@
+{
+  "title": "Gen-Cog Mirror · Pro 训练",
+  "subtitle": "高级认知：系统思维与战略敏感度",
+  "options": ["A 方案（系统优先）", "B 方案（战略优先）", "C 方案（协作优先）"],
+  "submit": "提交",
+  "reset": "重置",
+  "score": "版本：Pro | 得分：{{score}} / {{total}}",
+  "historyTitle": "Pro 训练画像"
+}
+

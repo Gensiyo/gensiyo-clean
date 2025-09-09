@@ -1,0 +1,13 @@
+{
+  "title": "Gen-Learn · Beta",
+  "subtitle": "Lernbasics: Fokus · Takt · Transfer",
+  "options": [
+    "A (Fokus-Boost)",
+    "B (Takt-Optimierung)",
+    "C (Transfer zuerst)"
+  ],
+  "submit": "Absenden",
+  "reset": "Zurücksetzen",
+  "score": "Version: Beta | Punktzahl: {{score}} / {{total}}",
+  "historyTitle": "Beta Lernprofil"
+}

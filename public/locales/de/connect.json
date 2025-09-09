@@ -1,0 +1,25 @@
+{
+  "title": "TODO(zh:title)",
+  "subtitle": "TODO(zh:subtitle)",
+  "overview": {
+    "desc": "TODO(zh:overview.desc)"
+  },
+  "sections": {
+    "community": {
+      "title": "TODO(zh:sections.community.title)",
+      "desc": "TODO(zh:sections.community.desc)"
+    },
+    "market": {
+      "title": "TODO(zh:sections.market.title)",
+      "desc": "TODO(zh:sections.market.desc)"
+    },
+    "mylab": {
+      "title": "TODO(zh:sections.mylab.title)",
+      "desc": "TODO(zh:sections.mylab.desc)"
+    }
+  },
+  "cta": {
+    "join": "TODO(zh:cta.join)",
+    "create": "TODO(zh:cta.create)"
+  }
+}

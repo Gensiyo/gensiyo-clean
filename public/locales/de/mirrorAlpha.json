@@ -1,0 +1,106 @@
+{
+  "title": "Mirror Alpha",
+  "intro": {
+    "heading": "Willkommen bei Gen-Cog Mirror™ Alpha",
+    "desc": "10 kurze Aufgaben für kognitive Selbsterkenntnis – mache Muster, Präferenzen und blinde Flecken sichtbar."
+  },
+  "questionsCta": "Test starten",
+  "report": {
+    "title": "Analysebericht",
+    "strengths": "Stärken",
+    "improve": "Entwicklungsfelder"
+  },
+  "subtitle": "TODO(zh:subtitle)",
+  "progress": "TODO(zh:progress)",
+  "actions": {
+    "submit": "TODO(zh:actions.submit)",
+    "reset": "TODO(zh:actions.reset)"
+  },
+  "dimensions": {
+    "logic": "TODO(zh:dimensions.logic)",
+    "verbal": "TODO(zh:dimensions.verbal)",
+    "pattern": "TODO(zh:dimensions.pattern)",
+    "reflection": "TODO(zh:dimensions.reflection)",
+    "risk": "TODO(zh:dimensions.risk)"
+  },
+  "result": {
+    "title": "TODO(zh:result.title)",
+    "subtitle": "TODO(zh:result.subtitle)",
+    "note": "TODO(zh:result.note)"
+  },
+  "cta": {
+    "beta": "TODO(zh:cta.beta)",
+    "learnMore": "TODO(zh:cta.learnMore)",
+    "contact": "TODO(zh:cta.contact)"
+  },
+  "q1": {
+    "text": "TODO(zh:q1.text)",
+    "a": "TODO(zh:q1.a)",
+    "b": "TODO(zh:q1.b)",
+    "c": "TODO(zh:q1.c)",
+    "d": "TODO(zh:q1.d)"
+  },
+  "q2": {
+    "text": "TODO(zh:q2.text)",
+    "a": "TODO(zh:q2.a)",
+    "b": "TODO(zh:q2.b)",
+    "c": "TODO(zh:q2.c)",
+    "d": "TODO(zh:q2.d)"
+  },
+  "q3": {
+    "text": "TODO(zh:q3.text)",
+    "a": "TODO(zh:q3.a)",
+    "b": "TODO(zh:q3.b)",
+    "c": "TODO(zh:q3.c)",
+    "d": "TODO(zh:q3.d)"
+  },
+  "q4": {
+    "text": "TODO(zh:q4.text)",
+    "a": "TODO(zh:q4.a)",
+    "b": "TODO(zh:q4.b)",
+    "c": "TODO(zh:q4.c)",
+    "d": "TODO(zh:q4.d)"
+  },
+  "q5": {
+    "text": "TODO(zh:q5.text)",
+    "a": "TODO(zh:q5.a)",
+    "b": "TODO(zh:q5.b)",
+    "c": "TODO(zh:q5.c)",
+    "d": "TODO(zh:q5.d)"
+  },
+  "q6": {
+    "text": "TODO(zh:q6.text)",
+    "a": "TODO(zh:q6.a)",
+    "b": "TODO(zh:q6.b)",
+    "c": "TODO(zh:q6.c)",
+    "d": "TODO(zh:q6.d)"
+  },
+  "q7": {
+    "text": "TODO(zh:q7.text)",
+    "a": "TODO(zh:q7.a)",
+    "b": "TODO(zh:q7.b)",
+    "c": "TODO(zh:q7.c)",
+    "d": "TODO(zh:q7.d)"
+  },
+  "q8": {
+    "text": "TODO(zh:q8.text)",
+    "a": "TODO(zh:q8.a)",
+    "b": "TODO(zh:q8.b)",
+    "c": "TODO(zh:q8.c)",
+    "d": "TODO(zh:q8.d)"
+  },
+  "q9": {
+    "text": "TODO(zh:q9.text)",
+    "a": "TODO(zh:q9.a)",
+    "b": "TODO(zh:q9.b)",
+    "c": "TODO(zh:q9.c)",
+    "d": "TODO(zh:q9.d)"
+  },
+  "q10": {
+    "text": "TODO(zh:q10.text)",
+    "a": "TODO(zh:q10.a)",
+    "b": "TODO(zh:q10.b)",
+    "c": "TODO(zh:q10.c)",
+    "d": "TODO(zh:q10.d)"
+  }
+}

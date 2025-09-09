@@ -6,35 +6,71 @@
     {
       "title": "Produkte",
       "items": [
-        { "label": "Mirror", "href": "/products/mirror" },
-        { "label": "Learn", "href": "/products/learn" },
-        { "label": "Connect", "href": "/products/connect" }
+        {
+          "label": "Mirror",
+          "href": "/products/mirror"
+        },
+        {
+          "label": "Learn",
+          "href": "/products/learn"
+        },
+        {
+          "label": "Connect",
+          "href": "/products/connect"
+        }
       ]
     },
     {
       "title": "Unternehmen",
       "items": [
-        { "label": "Über uns", "href": "/about" },
-        { "label": "Kontakt", "href": "/contact" },
-        { "label": "Rechtliches & Compliance", "href": "/legal" }
-      ]
-    },
-    {
-      "title": "Ressourcen",
-      "items": [
-        { "label": "Preise", "href": "/pricing" },
-        { "label": "Community", "href": "/community" },
-        { "label": "Dokumentation (API)", "href": "/docs" }
+        {
+          "label": "Über uns",
+          "href": "/about"
+        },
+        {
+          "label": "Kontakt",
+          "href": "/contact"
+        },
+        {
+          "label": "Rechtliches",
+          "href": "/legal"
+        }
       ]
     },
     {
       "title": "Konto",
       "items": [
-        { "label": "Profil", "href": "/account" },
-        { "label": "Abrechnung", "href": "/billing" },
-        { "label": "Anmelden", "href": "/auth" }
+        {
+          "label": "Profil",
+          "href": "/account"
+        },
+        {
+          "label": "Abrechnung",
+          "href": "/billing"
+        },
+        {
+          "label": "登录 / 注册",
+          "href": "/auth"
+        }
+      ]
+    },
+    {
+      "title": "Sprache",
+      "items": [
+        {
+          "label": "ZH / EN / DE",
+          "href": "#"
+        },
+        {
+          "label": "市场",
+          "href": "/products/connect/market"
+        },
+        {
+          "label": "MyLab",
+          "href": "/products/connect/mylab"
+        }
       ]
     }
   ],
-  "legal": "Alle Rechte vorbehalten."
+  "allRights": "Alle Rechte vorbehalten."
 }

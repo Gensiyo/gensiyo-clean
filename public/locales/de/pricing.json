@@ -26,7 +26,10 @@
         "Persönlicher Bereich & Fortschritt",
         "Community nur lesend"
       ],
-      "limits": ["3 Bewertungen/Monat", "Basis-AI-Assistent"]
+      "limits": [
+        "3 Bewertungen/Monat",
+        "Basis-AI-Assistent"
+      ]
     },
     "pro": {
       "name": "Pro",
@@ -38,7 +41,10 @@
         "Automatischer persönlicher Wissensgraph",
         "AI-Reflexionscoach"
       ],
-      "limits": ["30 Bewertungen/Analysen pro Monat", "Priorisierter E-Mail-Support"]
+      "limits": [
+        "30 Bewertungen/Analysen pro Monat",
+        "Priorisierter E-Mail-Support"
+      ]
     },
     "team": {
       "name": "Team",
@@ -50,7 +56,10 @@
         "Geteilter Graph mit Zugriffskontrolle",
         "AI-Kollaborationscoach"
       ],
-      "limits": ["ab 5 Mitgliedern", "Customer Success Manager"]
+      "limits": [
+        "ab 5 Mitgliedern",
+        "Customer Success Manager"
+      ]
     },
     "enterprise": {
       "name": "Enterprise",
@@ -63,12 +72,21 @@
         "Tiefgreifende Anpassung & API",
         "SLA & White-Glove-Support"
       ],
-      "limits": ["Dedizierter technischer Support", "Individuelle Verträge & Rechnungen"]
+      "limits": [
+        "Dedizierter technischer Support",
+        "Individuelle Verträge & Rechnungen"
+      ]
     }
   },
   "compare": {
     "title": "Funktionsvergleich",
-    "columns": { "feature": "Funktion", "starter": "Starter", "pro": "Pro", "team": "Team", "enterprise": "Enterprise" },
+    "columns": {
+      "feature": "Funktion",
+      "starter": "Starter",
+      "pro": "Pro",
+      "team": "Team",
+      "enterprise": "Enterprise"
+    },
     "included": "Enthalten",
     "basic": "Basis",
     "full": "Voll",
@@ -78,12 +96,48 @@
     "sla": "SLA",
     "support": "Support",
     "rows": [
-      { "feature": "Gen-Cog Mirror Bewertung", "starter": true, "pro": true, "team": true, "enterprise": true },
-      { "feature": "AI-Reflexionscoach", "starter": false, "pro": true, "team": true, "enterprise": true },
-      { "feature": "Persönlicher Wissensgraph", "starter": "Basis", "pro": "Voll", "team": "Team", "enterprise": "Enterprise" },
-      { "feature": "Team-Kollaboration & Board", "starter": false, "pro": false, "team": true, "enterprise": true },
-      { "feature": "Private/VPC-Bereitstellung", "starter": false, "pro": false, "team": false, "enterprise": "Optional" },
-      { "feature": "SLA & dedizierter Support", "starter": false, "pro": false, "team": "Support", "enterprise": "SLA" }
+      {
+        "feature": "Gen-Cog Mirror Bewertung",
+        "starter": true,
+        "pro": true,
+        "team": true,
+        "enterprise": true
+      },
+      {
+        "feature": "AI-Reflexionscoach",
+        "starter": false,
+        "pro": true,
+        "team": true,
+        "enterprise": true
+      },
+      {
+        "feature": "Persönlicher Wissensgraph",
+        "starter": "Basis",
+        "pro": "Voll",
+        "team": "Team",
+        "enterprise": "Enterprise"
+      },
+      {
+        "feature": "Team-Kollaboration & Board",
+        "starter": false,
+        "pro": false,
+        "team": true,
+        "enterprise": true
+      },
+      {
+        "feature": "Private/VPC-Bereitstellung",
+        "starter": false,
+        "pro": false,
+        "team": false,
+        "enterprise": "Optional"
+      },
+      {
+        "feature": "SLA & dedizierter Support",
+        "starter": false,
+        "pro": false,
+        "team": "Support",
+        "enterprise": "SLA"
+      }
     ],
     "fallback": [
       "Mirror Bewertung",
@@ -116,4 +170,3 @@
     ]
   }
 }
-

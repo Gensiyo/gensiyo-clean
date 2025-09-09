@@ -1,0 +1,10 @@
+{
+  "title": "Gen-Learn · Pro",
+  "subtitle": "认知进阶：知识图谱 · 反思循环 · 迁移应用",
+  "options": ["A（反思循环）", "B（知识图谱）", "C（迁移应用）"],
+  "submit": "提交",
+  "reset": "重置",
+  "score": "版本：Pro | 得分：{{score}} / {{total}}",
+  "historyTitle": "Pro 学习画像"
+}
+

@@ -41,3 +41,37 @@ export async function submitAssessment(answers: Answer[]) {
   };
 }
 
+// —— 你现有的导出里，补充一个评分函数 —— //
+export const mirrorProService = {
+  getAssessment() {
+    // 你的题库…
+    return {
+      version: 'pro',
+      questions: [
+        { id: 1, text: '…', options: ['A','B','C'], answer: 'B' },
+        // …
+      ],
+    };
+  },
+
+  score(answers: Record<number, string>) {
+    const { questions } = this.getAssessment();
+    let score = 0;
+    const correctIds: number[] = [];
+
+    for (const q of questions) {
+      const ans = answers[q.id];
+      if (ans && ans === q.answer) {
+        score++;
+        correctIds.push(q.id);
+      }
+    }
+    return {
+      score,
+      total: questions.length,
+      summary: `你答对了 ${score} / ${questions.length} 题`,
+      correctIds, // ★ 关键
+    };
+  },
+};
+

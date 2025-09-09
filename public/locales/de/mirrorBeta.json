@@ -1,0 +1,12 @@
+{
+  "title": "Gen-Cog Mirror · Beta Training",
+  "subtitle": "Fortgeschrittene Kognition: Systemdenken & Strategische Sensibilität",
+  "options": [
+    "A",
+    "B",
+    "C"
+  ],
+  "submit": "Absenden",
+  "reset": "Erneut versuchen",
+  "score": "Version: Beta | Punktzahl: {{score}} / {{total}}"
+}

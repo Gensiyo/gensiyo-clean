@@ -9,6 +9,8 @@ import { useTranslation } from "next-i18next";
 export default function Home() {
   const { t } = useTranslation(["common", "home", "footer"]);
 
+  const points = (t("home:second.points", { returnObjects: true }) as string[]) || [];
+
   return (
     <>
       <Head>
@@ -16,46 +18,34 @@ export default function Home() {
         <meta name="description" content={String(t("site.tagline"))} />
       </Head>
 
-      
-
       <main className="max-w-7xl mx-auto px-4">
         {/* Hero */}
         <section className="py-14 text-center">
-          <h1 className="text-4xl font-extrabold text-gray-900">
-            {t("home:hero.title")}
-          </h1>
+          <h1 className="text-4xl font-extrabold">{t("home:hero.title")}</h1>
           <p className="mt-3 text-gray-600">{t("home:hero.subtitle")}</p>
           <div className="mt-6">
-            <Link
-              href="/products/mirror/alpha"
-              className="inline-block px-6 py-3 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700"
-            >
+            <Link href="/products/mirror/alpha" className="btn-primary">
               {t("home:hero.cta")}
             </Link>
           </div>
         </section>
 
-        {/* 第二层（多语言文案） */}
+        {/* 第二层 */}
         <section className="py-12 grid md:grid-cols-2 gap-8 items-center">
           <div>
-            <h2 className="text-2xl font-bold text-gray-900">
-              {t("home:second.title")}
-            </h2>
+            <h2 className="text-2xl font-bold">{t("home:second.title")}</h2>
             <p className="mt-2 text-gray-700">{t("home:second.desc")}</p>
-
             <ul className="mt-4 space-y-2 text-gray-800">
-              {(
-                t("home:second.points", { returnObjects: true }) as string[]
-              ).map((p, idx) => (
-                <li key={idx} className="flex items-start gap-2">
-                  <span className="mt-1 inline-block h-2 w-2 rounded-full bg-blue-600" />
+              {points.map((p, i) => (
+                <li key={i} className="flex items-start gap-2">
+                  <span className="mt-1 inline-block h-2 w-2 rounded-full bg-[var(--color-brand-600)]" />
                   <span>{p}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="rounded-2xl overflow-hidden border">
+          <div className="rounded-2xl overflow-hidden border shadow-[var(--shadow-card)]">
             <Image
               src="/assets/sections/hero-section.jpg"
               alt="Gensiyo hero"
@@ -67,19 +57,13 @@ export default function Home() {
           </div>
         </section>
       </main>
-
-      
     </>
   );
 }
 
-// i18n props
 export const getStaticProps: GetStaticProps = async ({ locale }) => ({
   props: {
-    ...(await serverSideTranslations(locale ?? "zh", [
-      "common",
-      "home",
-      "footer",
-    ])),
+    ...(await serverSideTranslations(locale ?? "zh", ["common", "home", "footer"])),
   },
 });
+

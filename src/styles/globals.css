@@ -1,23 +1,31 @@
+/* src/styles/globals.css */
+/* 引入 Tailwind v4 */
 @import "tailwindcss";
 
+/* 设计令牌（品牌色 / 阴影） */
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  --color-brand-50:  #f5f9ff;
+  --color-brand-100: #e0efff;
+  --color-brand-200: #b8dbff;
+  --color-brand-300: #8ec6ff;
+  --color-brand-400: #5baaff;
+  --color-brand-500: #2a8fff;
+  --color-brand-600: #006ae6; /* 常用主色 */
+  --color-brand-700: #0052b4; /* 悬停色 */
+  --shadow-card: 0 6px 24px rgba(0,0,0,0.06);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
+/* 组件化工具类（用任意值语法，避免“未知工具类”） */
+.card {
+  @apply rounded-2xl border border-gray-100 bg-white shadow-[var(--shadow-card)];
 }
-
-body {
-  /* 全局 body 样式需要时写在这里 */
+.btn-primary {
+  @apply inline-flex items-center justify-center rounded-xl px-4 py-2 font-semibold text-white;
+  background-color: var(--color-brand-600);
 }
+.btn-primary:hover { background-color: var(--color-brand-700); }
 
-/* 小工具：隐藏横向滚动条（用于移动端导航横向滚动） */
-.no-scrollbar::-webkit-scrollbar { display: none; }
-.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+/* 页面基础 */
+html, body, #__next { height: 100%; }
+body { @apply bg-white text-gray-900 antialiased; }
+

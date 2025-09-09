@@ -2,13 +2,18 @@
   "title": "Beitrag erstellen",
   "subtitle": "Teile deine Einsichten, Erfahrungen oder Vorlagen, um anderen bei Kognition und Zusammenarbeit zu helfen.",
   "fields": {
-    "title": { "label": "Titel", "placeholder": "z. B. Entscheidungspräferenzen mit Gen-Cog Mirror erkennen" },
+    "title": {
+      "label": "Titel",
+      "placeholder": "z. B. Entscheidungspräferenzen mit Gen-Cog Mirror erkennen"
+    },
     "summary": {
       "label": "Zusammenfassung / Inhalt",
       "placeholder": "Beschreibe kurz deinen Ansatz, Schritte oder zentrale Erkenntnisse…",
       "hint": "Beginne mit 3–5 Stichpunkten; Details kannst du später ergänzen."
     },
-    "tag": { "label": "Thema" }
+    "tag": {
+      "label": "Thema"
+    }
   },
   "actions": {
     "submit": "Veröffentlichen",
@@ -20,4 +25,3 @@
     "generic": "Übermittlung fehlgeschlagen. Bitte später erneut versuchen."
   }
 }
-

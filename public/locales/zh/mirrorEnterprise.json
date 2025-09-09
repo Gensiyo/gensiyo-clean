@@ -1,0 +1,10 @@
+{
+  "title": "Gen-Cog Mirror · Enterprise",
+  "subtitle": "组织级：战略对齐 · 敏捷应变 · 协同效率",
+  "options": ["A 组织方案（韧性优先）", "B 组织方案（战略优先）", "C 组织方案（协作优先）"],
+  "submit": "提交",
+  "reset": "重置",
+  "score": "版本：Enterprise | 得分：{{score}} / {{total}}",
+  "historyTitle": "Enterprise 战略画像"
+}
+

@@ -1,26 +1,25 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
-import { z } from 'zod';
-import { getAssessment, submitAssessment } from '@/server/services/mirror.service';
+import { mirrorProService } from '@/server/services/mirror.service';
 
-const submitSchema = z.object({
-  answers: z.array(z.object({
-    id: z.string(),
-    value: z.number().int().min(1).max(5),
-  })).min(1),
-});
-
-export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+export default function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method === 'GET') {
-    const data = await getAssessment({ variant: 'pro' });
-    return res.status(200).json({ ok: true, data });
+    const data = mirrorProService.getAssessment();
+    // 注意不要把正确答案直接下发到前端（这里只发题干和选项）
+    const safe = {
+      version: data.version,
+      questions: data.questions.map(q => ({ id: q.id, text: q.text, options: q.options })),
+    };
+    return res.status(200).json(safe);
   }
+
   if (req.method === 'POST') {
-    const parsed = submitSchema.safeParse(req.body);
-    if (!parsed.success) return res.status(400).json({ ok: false, error: 'INVALID_PAYLOAD' });
-    const result = await submitAssessment(parsed.data.answers);
-    return res.status(200).json({ ok: true, result });
+    const answers = (req.body?.answers ?? {}) as Record<number, string>;
+    const result = mirrorProService.score(answers);
+    // ★ 返回 correctIds
+    return res.status(200).json(result);
   }
-  res.setHeader('Allow', 'GET, POST');
-  res.status(405).json({ ok: false, error: 'METHOD_NOT_ALLOWED' });
+
+  res.setHeader('Allow', ['GET', 'POST']);
+  return res.status(405).end('Method Not Allowed');
 }
 

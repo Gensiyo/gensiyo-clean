@@ -1,61 +1,56 @@
 {
-  "pageTitle": "Über uns • Gensiyo",
-  "seo": {
-    "description": "Gensiyo™ — Mensch–KI-Ko-Evolution im Denken, der nächste Schritt in die kognitive Ökonomie."
-  },
   "hero": {
     "heading": "Über uns",
-    "subheading": "Gensiyo™ — General System of Intelligent Understanding & Orchestration",
-    "tagline": "Wir definieren Denken neu und eröffnen das Zeitalter der kognitiven Ökonomie.",
-    "context1": "Wir leben in einer Zeit der Informationsüberflutung. Daten strömen sekündlich, doch echte Einsichten sind selten.",
-    "context2": "Gensiyo™ ermöglicht die Ko-Evolution von Mensch und KI auf kognitiver Ebene, um diesen Engpass zu überwinden."
+    "tagline": "Gensiyo™ — General System of Intelligent Understanding & Orchestration · Wir definieren das Denken neu und eröffnen das Zeitalter der kognitiven Ökonomie."
   },
-  "philosophy": {
-    "title": "Unsere Grundprinzipien",
-    "coEvolution": {
-      "title": "Mensch–KI-Ko-Evolution",
+  "mission": {
+    "p1": "Wir leben in einem Zeitalter der Informationsüberflutung. Daten strömen jede Sekunde, doch wahre Erkenntnisse bleiben selten.",
+    "p2": "Gensiyo™ wurde geschaffen, um die Mensch–KI-Koevolution auf kognitiver Ebene zu ermöglichen und dieses Dilemma zu durchbrechen."
+  },
+  "core": {
+    "title": "Unsere Kernphilosophie",
+    "humanAi": {
+      "title": "Mensch–KI-Koevolution",
       "points": [
-        "KI liefert mit einem Dual-Engine-Ansatz (Data & Logic + Analyses & Reflection) strukturierte Einsichten in Echtzeit.",
-        "Der Mensch verwandelt diese Einsichten mit first principles und Systemdenken in neuen Wert.",
-        "Diese bidirektionale Schleife macht kognitives Wachstum und Innovation vorhersehbar, wiederholbar und skalierbar."
+        "KI liefert durch den Doppel-Engine-Ansatz (Daten & Logik + Analysen & Reflexion) strukturierte Einsichten in hoher Geschwindigkeit.",
+        "Menschen wenden erste Prinzipien und Systemdenken an, um strukturierte Einsichten in neuen Wert zu verwandeln.",
+        "Dieser bidirektionale Kreislauf reduziert Verzerrungen und macht kognitives Wachstum und Innovation vorhersehbar und skalierbar."
       ]
     },
     "decentralized": {
-      "title": "Dezentralisiertes Innovationsexperiment",
+      "title": "Dezentralisiertes Innovations­experiment",
       "points": [
-        "Nicht länger von zentralen Laboren oder Institutionen getrieben.",
-        "Jeder Nutzer, jedes Team, jeder Durchbruch wird zu einem Knoten der kognitiven Ökonomie.",
-        "Innovation wird orchestriert, nicht kontrolliert."
+        "Nicht länger von zentralisierten Laboren oder Institutionen gesteuert.",
+        "Jeder Nutzer, jedes Team und jeder Durchbruch wird zu einem Knoten im Netzwerk der kognitiven Ökonomie.",
+        "Innovation wird hier orchestriert, nicht kontrolliert."
       ]
     },
-    "cognitiveEconomy": {
+    "vision": {
       "title": "Vision der kognitiven Ökonomie",
       "points": [
         "Jenseits der Informationsökonomie liegt die kognitive Ökonomie.",
-        "Kognition wird zur neuen Produktivkraft.",
-        "Menschliches Potenzial wird auf nie dagewesene Weise verstärkt.",
-        "Die Ko-Evolution von Mensch und KI erzeugt einen nachhaltigen Vorteil."
+        "Kognition selbst wird zu einer neuen Form der Produktivität.",
+        "Mensch–KI-Koevolution entfaltet ein unendliches Potenzial."
       ]
     }
   },
   "realize": {
-    "title": "So setzen wir es um",
-    "lead": "Stellen Sie sich ein Dynamisches Betriebssystem der kognitiven Ökonomie (Gen-DCE-OS™) vor:",
+    "title": "Wie wir es umsetzen",
+    "intro": "Stellen Sie sich ein Dynamisches Betriebssystem der kognitiven Ökonomie (Gen-DCE-OS™) vor:",
     "points": [
-      "Sofortiger Zugriff auf strukturierte Information und Analyse",
-      "Tiefenverarbeitung zu kognitivem Upgrade und Wissensgraphen",
-      "Durchbrüche durch kritisches Denken und Kreativität",
-      "Kontinuierliche Evolution im KI ⇆ Mensch-Kreislauf",
-      "Dezentrale Teilung und Wertschöpfung kognitiver Ergebnisse"
+      "Sofortiger Zugriff auf strukturierte Informationen und Analysen",
+      "Tiefe Verarbeitung zu aufgewerteter Kognition und Wissensgraphen",
+      "Innovative Durchbrüche durch menschliches kritisches Denken und Kreativität",
+      "Kontinuierliche Evolution im Kreislauf KI ⇆ Mensch",
+      "Dezentrale Verbreitung, bei der kognitiver Wert sich ausbreitet, akkumuliert und transformiert"
     ]
   },
   "vision": {
     "title": "Unsere Vision",
-    "p1": "Jeden Menschen befähigen, eine einzigartige Vordenker-Rolle im eigenen Feld einzunehmen.",
-    "p2": "Wenn menschliche Kreativität auf KI-Rechenleistung trifft, entsteht beispielloses Innovationspotenzial. Der Wandel treibt den Sprung von Informationskonsum zur Schaffung einer kognitiven Ökonomie voran. Bei Gensiyo™ nutzen Sie nicht nur eine Plattform — Sie nehmen an einem kollektiven Experiment für die Zukunft unserer Intelligenz und Zivilisation teil."
+    "p1": "Jeden Menschen befähigen, ein einzigartiger Vordenker in seinem Bereich zu werden.",
+    "p2": "Wenn menschliche Kreativität auf KI-Rechenleistung trifft, vollzieht die Gesellschaft den Sprung von Informationskonsum zur Schaffung einer kognitiven Ökonomie.",
+    "p3": "Bei Gensiyo™ nutzen Sie nicht nur eine Plattform — Sie nehmen an einem kollektiven Experiment teil, das die Zukunft der Weisheit gestaltet.",
+    "signature": "Gensiyo™ · Verstärke deinen Geist. Gestalte deine Zukunft."
   },
-  "closing": {
-    "slogan": "Amplify Your Mind. Create Your Future."
-  }
+  "title": "Über uns"
 }
-

@@ -1,17 +1,76 @@
 {
   "site": {
     "title": "Gensiyo",
-    "tagline": "Erweitere deinen Geist. Gestalte deine Zukunft."
+    "tagline": "Verstärke deinen Geist. Gestalte deine Zukunft."
   },
   "nav": {
-    "home": "Startseite",
-    "about": "Über uns",
-    "products": "Produkte",
-    "community": "Community",
-    "pricing": "Preise",
-    "contact": "Kontakt",
-    "login": "Anmelden",
-    "signup": "Registrieren",
-    "lang": "Sprache"
+    "primary": [
+      {
+        "label": "Startseite",
+        "href": "/"
+      },
+      {
+        "label": "Über uns",
+        "href": "/about"
+      },
+      {
+        "label": "Produkte",
+        "href": "/products"
+      },
+      {
+        "label": "Community",
+        "href": "/community"
+      },
+      {
+        "label": "Preise",
+        "href": "/pricing"
+      },
+      {
+        "label": "Kontakt",
+        "href": "/contact"
+      }
+    ],
+    "dropdown": [
+      {
+        "title": "Produkte",
+        "items": [
+          {
+            "label": "Mirror",
+            "href": "/products/mirror"
+          },
+          {
+            "label": "Learn",
+            "href": "/products/learn"
+          },
+          {
+            "label": "Connect",
+            "href": "/products/connect"
+          }
+        ]
+      },
+      {
+        "title": "Konto",
+        "items": [
+          {
+            "label": "Konto",
+            "href": "/account"
+          },
+          {
+            "label": "Abrechnung",
+            "href": "/billing"
+          }
+        ]
+      }
+    ],
+    "auth": [
+      {
+        "label": "Login",
+        "href": "/auth"
+      },
+      {
+        "label": "Registrieren",
+        "href": "/signup"
+      }
+    ]
   }
 }

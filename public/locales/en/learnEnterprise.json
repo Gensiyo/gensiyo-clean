@@ -1,0 +1,13 @@
+{
+  "title": "Gen-Learn · Enterprise",
+  "subtitle": "Org-level learning: Organizational learning · Knowledge retention · Cross-domain collaboration · Strategy alignment",
+  "options": [
+    "A (Organizational learning)",
+    "B (Cross-domain collaboration)",
+    "C (Knowledge retention)"
+  ],
+  "submit": "Submit",
+  "reset": "Reset",
+  "score": "Version: Enterprise | Score: {{score}} / {{total}}",
+  "historyTitle": "Enterprise Learning Profile"
+}

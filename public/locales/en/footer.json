@@ -6,36 +6,71 @@
     {
       "title": "Products",
       "items": [
-        { "label": "Mirror", "href": "/products/mirror" },
-        { "label": "Learn", "href": "/products/learn" },
-        { "label": "Connect", "href": "/products/connect" }
+        {
+          "label": "Mirror",
+          "href": "/products/mirror"
+        },
+        {
+          "label": "Learn",
+          "href": "/products/learn"
+        },
+        {
+          "label": "Connect",
+          "href": "/products/connect"
+        }
       ]
     },
     {
       "title": "Company",
       "items": [
-        { "label": "About", "href": "/about" },
-        { "label": "Contact", "href": "/contact" },
-        { "label": "Legal", "href": "/legal" }
+        {
+          "label": "About",
+          "href": "/about"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact"
+        },
+        {
+          "label": "Legal",
+          "href": "/legal"
+        }
       ]
     },
     {
       "title": "Account",
       "items": [
-        { "label": "Profile", "href": "/account" },
-        { "label": "Billing & Subscription", "href": "/billing" },
-        { "label": "Sign in / Register", "href": "/auth" }
+        {
+          "label": "Profile",
+          "href": "/account"
+        },
+        {
+          "label": "Billing",
+          "href": "/billing"
+        },
+        {
+          "label": "登录 / 注册",
+          "href": "/auth"
+        }
       ]
     },
     {
-      "title": "Connect",
+      "title": "Language",
       "items": [
-        { "label": "Community", "href": "/products/connect/community" },
-        { "label": "Market", "href": "/products/connect/market" },
-        { "label": "MyLab", "href": "/products/connect/mylab" }
+        {
+          "label": "ZH / EN / DE",
+          "href": "#"
+        },
+        {
+          "label": "市场",
+          "href": "/products/connect/market"
+        },
+        {
+          "label": "MyLab",
+          "href": "/products/connect/mylab"
+        }
       ]
     }
   ],
   "allRights": "All rights reserved."
 }
-

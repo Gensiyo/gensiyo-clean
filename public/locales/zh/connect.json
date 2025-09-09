@@ -1,0 +1,17 @@
+{
+  "title": "Gen-Connect™ · 认知协作网络",
+  "subtitle": "分享策略、匿名互评，构建集体智慧",
+  "overview": {
+    "desc": "面向个人与团队的认知协作场，提供经验沉淀、同行评审与创新实验。"
+  },
+  "sections": {
+    "community": { "title": "公共社区", "desc": "开放交流与主题讨论" },
+    "market": { "title": "市场", "desc": "模板、策略包与工具共享" },
+    "mylab": { "title": "我的实验室", "desc": "个人/团队的私有协作空间" }
+  },
+  "cta": {
+    "join": "加入协作",
+    "create": "创建空间"
+  }
+}
+

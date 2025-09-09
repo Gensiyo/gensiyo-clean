@@ -4,14 +4,34 @@
     "tagline": "放大你的心智，创造你的未来。"
   },
   "nav": {
-    "home": "首页",
-    "about": "关于我们",
-    "products": "产品",
-    "community": "社区",
-    "pricing": "价格",
-    "contact": "联系我们",
-    "login": "登录",
-    "signup": "注册",
-    "lang": "语言"
+    "primary": [
+      { "label": "首页", "href": "/" },
+      { "label": "关于我们", "href": "/about" },
+      { "label": "产品", "href": "/products" },
+      { "label": "社区", "href": "/community" },
+      { "label": "价格", "href": "/pricing" },
+      { "label": "联系我们", "href": "/contact" }
+    ],
+    "dropdown": [
+      {
+        "title": "产品",
+        "items": [
+          { "label": "Mirror", "href": "/products/mirror" },
+          { "label": "Learn", "href": "/products/learn" },
+          { "label": "Connect", "href": "/products/connect" }
+        ]
+      },
+      {
+        "title": "账户",
+        "items": [
+          { "label": "账户中心", "href": "/account" },
+          { "label": "账单与发票", "href": "/billing" }
+        ]
+      }
+    ],
+    "auth": [
+      { "label": "登录", "href": "/auth" },
+      { "label": "注册", "href": "/signup" }
+    ]
   }
 }

@@ -1,82 +1,125 @@
-import { useEffect, useState } from 'react';
-import type { GetStaticProps } from 'next';
-import Head from 'next/head';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
-import { LearnAPI } from '@/lib/learnApi';
+import { useMemo, useState } from "react";
+import Head from "next/head";
+import dynamic from "next/dynamic";
+import type { GetStaticProps } from "next";
+import { serverSideTranslations } from "next-i18next/serverSideTranslations";
+import { useTranslation } from "next-i18next";
+import { saveHistory } from "@/lib/history";
+
+const RadarChart = dynamic(() => import("@/components/RadarChart"), { ssr: false });
+const ResultActions = dynamic(() => import("@/components/ResultActions"), { ssr: false });
+const HistoryCard = dynamic(() => import("@/components/HistoryCard"), { ssr: false });
+
+type Dimensions = Record<string, number>;
+type Result = { score: number; total: number; dimensions: Dimensions; version: "learn-enterprise" };
 
 export default function LearnEnterprisePage() {
-  const [tasks, setTasks] = useState<any[]>([]);
-  const [answers, setAnswers] = useState<Record<string, any>>({});
-  const [result, setResult] = useState<any>(null);
+  const { t } = useTranslation(["learnEnterprise", "common", "footer"]);
 
-  useEffect(() => {
-    LearnAPI.enterprise.getTasks().then((r) => setTasks(r.tasks || []));
-  }, []);
+  const options = useMemo(() => {
+    const arr = t("learnEnterprise:options", { returnObjects: true }) as unknown;
+    return Array.isArray(arr) ? (arr as string[]) : ["A", "B", "C"];
+  }, [t]);
 
-  const submit = async () => {
-    const r = await LearnAPI.enterprise.submit({ answers });
-    setResult(r);
+  const [selected, setSelected] = useState<string>(options[0] ?? "A");
+  const [result, setResult] = useState<Result | null>(null);
+
+  const onSubmit = () => {
+    const mapping: Record<string, number> = { A: 3, B: 1, C: 2 };
+    const score = mapping[selected] ?? 1;
+    const total = 3;
+
+    const dims = ["组织学习", "知识沉淀", "跨域协作", "策略校准"];
+    const dimensions: Dimensions = {
+      [dims[0]]: selected === "A" ? 100 : 60,
+      [dims[1]]: selected === "C" ? 95 : 55,
+      [dims[2]]: selected === "B" ? 90 : 50,
+      [dims[3]]: 70,
+    };
+
+    const res: Result = { score, total, dimensions, version: "learn-enterprise" };
+    setResult(res);
+
+    saveHistory("learn-enterprise", {
+      title: t("learnEnterprise:historyTitle"),
+      score,
+      total,
+      dimensions,
+      meta: { version: "enterprise" },
+    });
+  };
+
+  const onReset = () => {
+    setResult(null);
+    setSelected(options[0] ?? "A");
   };
 
   return (
     <>
-      <Head><title>Learn Enterprise • GENSIYO</title></Head>
-      
-      <main className="max-w-5xl mx-auto p-6">
-        <h1 className="text-2xl font-bold mb-4">Learn Enterprise</h1>
-        <p className="text-gray-600 mb-6">把 Mirror 的洞察转化为最小行动练习。</p>
+      <Head>
+        <title>{t("learnEnterprise:title")}</title>
+      </Head>
 
-        <div className="space-y-4">
-          {tasks.map((t) => (
-            <div key={t.id} className="rounded-xl border bg-white p-4">
-              <p className="text-sm text-gray-500">{t.title}</p>
-              <p className="text-gray-800 mt-1">{t.prompt}</p>
+      <main className="mx-auto max-w-3xl px-6 py-10">
+        <h1 className="mb-2 text-2xl font-bold">{t("learnEnterprise:title")}</h1>
+        <p className="mb-6 text-gray-600">{t("learnEnterprise:subtitle")}</p>
 
-              {t.type === 'mcq' && (
-                <div className="mt-2 flex gap-2 flex-wrap">
-                  {t.options?.map((opt: string) => (
-                    <button
-                      key={opt}
-                      onClick={() => setAnswers((p) => ({ ...p, [t.id]: opt }))}
-                      className={`px-3 py-1 rounded border ${answers[t.id] === opt ? 'bg-blue-600 text-white' : 'bg-white'}`}
-                    >
-                      {opt}
-                    </button>
-                  ))}
-                </div>
-              )}
-
-              {t.type !== 'mcq' && (
-                <textarea
-                  className="mt-2 w-full rounded border p-2"
-                  rows={3}
-                  placeholder="在此记录你的想法 / 行动"
-                  value={answers[t.id] ?? ''}
-                  onChange={(e) => setAnswers((p) => ({ ...p, [t.id]: e.target.value }))}
-                />
-              )}
+        {!result && (
+          <div className="rounded-xl border bg-white p-5">
+            <div className="space-y-2">
+              {options.map((opt) => (
+                <label key={opt} className="block cursor-pointer">
+                  <input
+                    type="radio"
+                    name="learn-ent"
+                    value={opt}
+                    checked={selected === opt}
+                    onChange={() => setSelected(opt)}
+                    className="mr-2 align-middle"
+                  />
+                  <span className="align-middle">{opt}</span>
+                </label>
+              ))}
             </div>
-          ))}
-        </div>
 
-        <div className="mt-6">
-          <button onClick={submit} className="px-5 py-3 rounded-xl bg-blue-600 text-white hover:bg-blue-700">
-            提交
-          </button>
-        </div>
-
-        {result && (
-          <div className="mt-6 rounded-xl border bg-white p-4">
-            <p className="font-semibold">提交成功（占位）</p>
-            <pre className="text-xs text-gray-600 mt-2">{JSON.stringify(result, null, 2)}</pre>
+            <div className="mt-4 flex gap-3">
+              <button
+                onClick={onSubmit}
+                className="rounded-lg bg-blue-600 px-5 py-2 font-semibold text-white hover:bg-blue-700"
+              >
+                {t("learnEnterprise:submit")}
+              </button>
+              <button
+                onClick={onReset}
+                className="rounded-lg border px-5 py-2 font-semibold text-gray-700 hover:bg-gray-50"
+              >
+                {t("learnEnterprise:reset")}
+              </button>
+            </div>
           </div>
         )}
+
+        {result && (
+          <section id="result-learn-enterprise" className="mt-6 space-y-4 rounded-xl border bg-white p-5">
+            <p className="font-medium">
+              {t("learnEnterprise:score", { score: result.score, total: result.total })}
+            </p>
+            <RadarChart data={result.dimensions} />
+            <ResultActions rootId="result-learn-enterprise" filename="learn-enterprise-report" />
+          </section>
+        )}
+
+        <section className="mt-10">
+          <HistoryCard category="learn-enterprise" />
+        </section>
       </main>
-      
     </>
   );
 }
 
 export const getStaticProps: GetStaticProps = async ({ locale }) => ({
-  props: { ...(await serverSideTranslations(locale ?? 'zh', ['common', 'footer'])) },
+  props: {
+    ...(await serverSideTranslations(locale ?? "zh", ["learnEnterprise", "common", "footer"])),
+  },
 });
+

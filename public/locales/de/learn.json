@@ -1,0 +1,27 @@
+{
+  "title": "TODO(zh:title)",
+  "subtitle": "TODO(zh:subtitle)",
+  "overview": {
+    "desc": "TODO(zh:overview.desc)"
+  },
+  "alpha": {
+    "title": "TODO(zh:alpha.title)",
+    "desc": "TODO(zh:alpha.desc)"
+  },
+  "beta": {
+    "title": "TODO(zh:beta.title)",
+    "desc": "TODO(zh:beta.desc)"
+  },
+  "pro": {
+    "title": "TODO(zh:pro.title)",
+    "desc": "TODO(zh:pro.desc)"
+  },
+  "enterprise": {
+    "title": "TODO(zh:enterprise.title)",
+    "desc": "TODO(zh:enterprise.desc)"
+  },
+  "cta": {
+    "start": "TODO(zh:cta.start)",
+    "viewPlan": "TODO(zh:cta.viewPlan)"
+  }
+}

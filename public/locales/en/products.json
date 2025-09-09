@@ -2,31 +2,72 @@
   "mirror": {
     "overview": {
       "title": "Gen-Cog Mirror Overview",
-      "subtitle": "Start from the version that fits you: quick insights, deeper diagnostics, pro capabilities, or enterprise governance.",
+      "subtitle": "Compare versions and start with the one that fits you best.",
       "seePricing": "See Pricing",
-      "note": "Each version varies in number of questions and report depth; you can upgrade anytime."
+      "note": "Note: Features and availability may vary depending on the plan."
     },
     "alpha": {
       "title": "Mirror Alpha",
-      "desc": "10 questions for quick insights and initial guidance.",
-      "badge": "Starter / Quick"
+      "desc": "10 questions – entry-level assessment for quick insights.",
+      "badge": "Alpha"
     },
     "beta": {
       "title": "Mirror Beta",
-      "desc": "Expanded diagnostics with progress tracking and iterative tips.",
-      "badge": "Advanced / Tracking"
+      "desc": "Extended diagnostics with adaptive feedback and tracking.",
+      "badge": "Beta"
     },
     "pro": {
       "title": "Mirror Pro",
-      "desc": "Professional-grade assessment with trend analysis and profiles.",
-      "badge": "Professional / Depth"
+      "desc": "Professional cognitive assessment with trend analysis.",
+      "badge": "Pro"
     },
     "enterprise": {
       "title": "Mirror Enterprise",
-      "desc": "Organization-level insights, team alignment, and governance.",
-      "badge": "Organization / Governance"
+      "desc": "Scalable strategic assessment for teams and organizations.",
+      "badge": "Enterprise"
     },
-    "cta": "Explore"
+    "cta": "Discover"
+  },
+  "learn": {
+    "overview": {
+      "title": "Gen-Learn Overview",
+      "subtitle": "Learn and grow with adaptive training paths."
+    },
+    "alpha": {
+      "title": "Learn Alpha",
+      "desc": "Foundations of cognitive learning for beginners."
+    },
+    "beta": {
+      "title": "Learn Beta",
+      "desc": "Advanced exercises with personalized feedback."
+    },
+    "pro": {
+      "title": "Learn Pro",
+      "desc": "Professional learning paths for sustainable growth."
+    },
+    "enterprise": {
+      "title": "Learn Enterprise",
+      "desc": "Scalable learning solutions for teams and organizations."
+    },
+    "cta": "Learn More"
+  },
+  "connect": {
+    "overview": {
+      "title": "Gen-Connect Overview",
+      "subtitle": "Connect with community, market, and MyLab."
+    },
+    "community": {
+      "title": "Community",
+      "desc": "Exchange and discuss with others."
+    },
+    "market": {
+      "title": "Market",
+      "desc": "Discover and share resources & tools."
+    },
+    "mylab": {
+      "title": "MyLab",
+      "desc": "Your personal lab for cognitive experiments."
+    },
+    "cta": "Join"
   }
 }
-

@@ -2,31 +2,73 @@
   "mirror": {
     "overview": {
       "title": "Gen-Cog Mirror 概览",
-      "subtitle": "从适合你的版本开始：快速体验、深度诊断、专业能力、或企业治理。",
+      "subtitle": "比较各个版本，选择最适合你的开始。",
       "seePricing": "查看价格",
-      "note": "不同版本的题量与报告深度不同；可随时从低版本升级。"
+      "note": "提示：功能和可用性可能因方案不同而有所差异。"
     },
     "alpha": {
       "title": "Mirror Alpha",
-      "desc": "10 道题，快速得到基础洞察与初步建议。",
-      "badge": "入门 / 快速体验"
+      "desc": "10 个问题——入门级测评，快速获取洞察。",
+      "badge": "Alpha"
     },
     "beta": {
       "title": "Mirror Beta",
-      "desc": "更完整的诊断维度，带有追踪与建议迭代。",
-      "badge": "进阶 / 追踪"
+      "desc": "扩展诊断，带有自适应反馈和追踪。",
+      "badge": "Beta"
     },
     "pro": {
       "title": "Mirror Pro",
-      "desc": "专业级评估，含趋势分析与能力画像。",
-      "badge": "专业 / 深度"
+      "desc": "专业级认知测评，提供趋势分析。",
+      "badge": "Pro"
     },
     "enterprise": {
       "title": "Mirror Enterprise",
-      "desc": "面向组织的成员洞察、团队对齐与治理能力。",
-      "badge": "组织 / 治理"
+      "desc": "可扩展的战略测评，适用于团队和组织。",
+      "badge": "Enterprise"
     },
-    "cta": "立即体验"
+    "cta": "探索"
+  },
+  "learn": {
+    "overview": {
+      "title": "Gen-Learn 概览",
+      "subtitle": "通过自适应训练路径进行学习和成长。"
+    },
+    "alpha": {
+      "title": "Learn Alpha",
+      "desc": "认知学习基础，适合初学者。"
+    },
+    "beta": {
+      "title": "Learn Beta",
+      "desc": "进阶训练，带有个性化反馈。"
+    },
+    "pro": {
+      "title": "Learn Pro",
+      "desc": "专业化学习路径，支持长期成长。"
+    },
+    "enterprise": {
+      "title": "Learn Enterprise",
+      "desc": "可扩展的学习方案，适用于团队和组织。"
+    },
+    "cta": "了解更多"
+  },
+  "connect": {
+    "overview": {
+      "title": "Gen-Connect 概览",
+      "subtitle": "连接社区、市场和 MyLab。"
+    },
+    "community": {
+      "title": "社区",
+      "desc": "与他人交流和讨论。"
+    },
+    "market": {
+      "title": "市场",
+      "desc": "发现和分享资源与工具。"
+    },
+    "mylab": {
+      "title": "MyLab",
+      "desc": "你的个人实验室，用于认知实验。"
+    },
+    "cta": "加入"
   }
 }
 

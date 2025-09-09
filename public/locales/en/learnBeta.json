@@ -1,0 +1,13 @@
+{
+  "title": "Gen-Learn · Beta",
+  "subtitle": "Learning basics: Focus · Cadence · Transfer",
+  "options": [
+    "A (Focus boost)",
+    "B (Cadence optimization)",
+    "C (Transfer-first)"
+  ],
+  "submit": "Submit",
+  "reset": "Reset",
+  "score": "Version: Beta | Score: {{score}} / {{total}}",
+  "historyTitle": "Beta Learning Profile"
+}

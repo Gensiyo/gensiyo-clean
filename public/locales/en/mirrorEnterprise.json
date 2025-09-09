@@ -1,0 +1,13 @@
+{
+  "title": "Gen-Cog Mirror · Enterprise",
+  "subtitle": "Organization-level: Strategic alignment · Agility · Collaboration efficiency",
+  "options": [
+    "A Org Plan (Resilience-first)",
+    "B Org Plan (Strategy-first)",
+    "C Org Plan (Collaboration-first)"
+  ],
+  "submit": "Submit",
+  "reset": "Reset",
+  "score": "Version: Enterprise | Score: {{score}} / {{total}}",
+  "historyTitle": "Enterprise Strategy Profile"
+}

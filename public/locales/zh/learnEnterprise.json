@@ -1,0 +1,10 @@
+{
+  "title": "Gen-Learn · Enterprise",
+  "subtitle": "组织级学习：组织学习 · 知识沉淀 · 跨域协作 · 策略校准",
+  "options": ["A（组织学习）", "B（跨域协作）", "C（知识沉淀）"],
+  "submit": "提交",
+  "reset": "重置",
+  "score": "版本：Enterprise | 得分：{{score}} / {{total}}",
+  "historyTitle": "Enterprise 学习画像"
+}
+

@@ -1,5 +1,3 @@
- src/pages/_app.tsx                      
-
 // src/pages/_app.tsx
 import type { AppProps } from "next/app";
 import { appWithTranslation } from "next-i18next";
@@ -13,6 +11,5 @@ function MyApp({ Component, pageProps }: AppProps) {
     </Layout>
   );
 }
-
 export default appWithTranslation(MyApp);
 

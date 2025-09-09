@@ -1,6 +1,8 @@
 {
   "pageTitle": "Billing & Payments • Gensiyo",
-  "seo": { "description": "Manage subscription, payment methods, invoices and billing details." },
+  "seo": {
+    "description": "Manage subscription, payment methods, invoices and billing details."
+  },
   "hero": {
     "title": "Billing & Payments",
     "subtitle": "Manage your plan, payment methods, and invoices here."
@@ -36,8 +38,12 @@
   "invoices": {
     "title": "Invoices",
     "subtitle": "Download previous statements.",
-    "th": { "date": "Date", "desc": "Description", "amount": "Amount", "action": "Action" },
+    "th": {
+      "date": "Date",
+      "desc": "Description",
+      "amount": "Amount",
+      "action": "Action"
+    },
     "download": "Download PDF"
   }
 }
-

@@ -5,27 +5,40 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "i18n:check": "node scripts/check-i18n.js",
+    "i18n:check:strict": "node scripts/check-i18n.js --strict",
+    "i18n:fix": "node scripts/check-i18n.js --fix",
+    "prepare": "husky install"
   },
   "dependencies": {
     "next": "15.5.2",
     "react": "18.3.1",
     "react-dom": "18.3.1",
+
     "next-i18next": "15.4.2",
     "react-i18next": "15.7.3",
     "i18next": "25.4.1",
+
     "html2canvas": "1.4.1",
-    "jspdf": "2.5.1",
-    "lucide-react": "0.475.0"
+    "jspdf": "3.0.2",
+    "lucide-react": "0.475.0",
+
+    "tailwindcss": "4.1.13",
+    "@tailwindcss/postcss": "4.1.13",
+
+    "husky": "9.1.6"
   },
   "devDependencies": {
     "typescript": "5.6.3",
     "@types/react": "18.3.5",
     "@types/node": "22.7.4",
+
+    "eslint": "8.57.1",
+    "eslint-config-next": "15.5.2",
+
     "postcss": "8.4.47",
-    "autoprefixer": "10.4.20",
-    "tailwindcss": "4.1.13",
-    "@tailwindcss/postcss": "4.1.13"
+    "autoprefixer": "10.4.20"
   },
   "overrides": {
     "simple-swizzle": "0.2.2",

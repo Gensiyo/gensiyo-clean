@@ -1,0 +1,13 @@
+{
+  "title": "Gen-Learn · Enterprise",
+  "subtitle": "Lernen auf Organisationsebene: Organisationslernen · Wissensspeicherung · Domänenübergreifende Zusammenarbeit · Strategieabgleich",
+  "options": [
+    "A (Organisationslernen)",
+    "B (Domänenübergreifende Zusammenarbeit)",
+    "C (Wissensspeicherung)"
+  ],
+  "submit": "Absenden",
+  "reset": "Zurücksetzen",
+  "score": "Version: Enterprise | Punktzahl: {{score}} / {{total}}",
+  "historyTitle": "Enterprise Lernprofil"
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Gen-Learn · Beta",
+  "subtitle": "学习基础：专注 · 节奏 · 迁移",
+  "options": ["A（专注增强）", "B（节奏优化）", "C（迁移优先）"],
+  "submit": "提交",
+  "reset": "重置",
+  "score": "版本：Beta | 得分：{{score}} / {{total}}",
+  "historyTitle": "Beta 学习画像"
+}
+

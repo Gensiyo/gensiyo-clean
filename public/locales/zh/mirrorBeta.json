@@ -1,0 +1,9 @@
+{
+  "title": "Gen-Cog Mirror · Beta 训练",
+  "subtitle": "高级认知：系统思维与战略敏感度",
+  "options": ["A", "B", "C"],
+  "submit": "提交",
+  "reset": "再做一次",
+  "score": "版本：Beta | 得分：{{score}} / {{total}}"
+}
+

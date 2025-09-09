@@ -2,13 +2,18 @@
   "title": "Create a Post",
   "subtitle": "Share your insights, experience or templates to help others improve cognition and collaboration.",
   "fields": {
-    "title": { "label": "Title", "placeholder": "e.g., Identifying my decision preferences with Gen-Cog Mirror" },
+    "title": {
+      "label": "Title",
+      "placeholder": "e.g., Identifying my decision preferences with Gen-Cog Mirror"
+    },
     "summary": {
       "label": "Summary / Body",
       "placeholder": "Briefly describe your approach, steps, or key findings…",
       "hint": "Start with 3–5 bullet points; you can add more details later."
     },
-    "tag": { "label": "Topic" }
+    "tag": {
+      "label": "Topic"
+    }
   },
   "actions": {
     "submit": "Publish",
@@ -20,4 +25,3 @@
     "generic": "Submission failed. Please try again later."
   }
 }
-

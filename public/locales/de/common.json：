@@ -1,0 +1,37 @@
+{
+  "site": {
+    "title": "Gensiyo",
+    "tagline": "Verstärke deinen Geist. Gestalte deine Zukunft."
+  },
+  "nav": {
+    "primary": [
+      { "label": "Start", "href": "/" },
+      { "label": "Über uns", "href": "/about" },
+      { "label": "Produkte", "href": "/products" },
+      { "label": "Community", "href": "/community" },
+      { "label": "Preise", "href": "/pricing" },
+      { "label": "Kontakt", "href": "/contact" }
+    ],
+    "dropdown": [
+      {
+        "title": "Produkte",
+        "items": [
+          { "label": "Mirror", "href": "/products/mirror" },
+          { "label": "Learn", "href": "/products/learn" },
+          { "label": "Connect", "href": "/products/connect" }
+        ]
+      },
+      {
+        "title": "Konto",
+        "items": [
+          { "label": "Profil", "href": "/account" },
+          { "label": "Abrechnung", "href": "/billing" }
+        ]
+      }
+    ],
+    "auth": [
+      { "label": "Anmelden", "href": "/auth" },
+      { "label": "Registrieren", "href": "/signup" }
+    ]
+  }
+}

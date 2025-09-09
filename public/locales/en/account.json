@@ -1,14 +1,31 @@
 {
   "pageTitle": "Account Settings • Gensiyo",
-  "seo": { "description": "Manage profile, security, language, and subscription." },
+  "seo": {
+    "description": "Manage profile, security, language, and subscription."
+  },
   "hero": {
     "title": "Account Settings",
     "subtitle": "Manage your personal info, login security, and subscription."
   },
   "overview": {
-    "plan": { "label": "Plan", "title": "Current Plan", "desc": "View or change your subscription.", "cta": "Go to Billing" },
-    "usage": { "label": "Usage", "title": "Usage Overview", "desc": "See recent usage and quotas.", "cta": "View Products" },
-    "security": { "label": "Security", "title": "Security Center", "desc": "Update password and MFA.", "cta": "Open Security" }
+    "plan": {
+      "label": "Plan",
+      "title": "Current Plan",
+      "desc": "View or change your subscription.",
+      "cta": "Go to Billing"
+    },
+    "usage": {
+      "label": "Usage",
+      "title": "Usage Overview",
+      "desc": "See recent usage and quotas.",
+      "cta": "View Products"
+    },
+    "security": {
+      "label": "Security",
+      "title": "Security Center",
+      "desc": "Update password and MFA.",
+      "cta": "Open Security"
+    }
   },
   "profile": {
     "title": "Profile",
@@ -21,8 +38,16 @@
   "security": {
     "title": "Security",
     "subtitle": "Improve your account security.",
-    "password": { "title": "Password", "desc": "Update your password regularly.", "cta": "Change Password" },
-    "mfa": { "title": "Multi-Factor Auth (MFA)", "desc": "Enable MFA to secure sign-in.", "cta": "Enable MFA" }
+    "password": {
+      "title": "Password",
+      "desc": "Update your password regularly.",
+      "cta": "Change Password"
+    },
+    "mfa": {
+      "title": "Multi-Factor Auth (MFA)",
+      "desc": "Enable MFA to secure sign-in.",
+      "cta": "Enable MFA"
+    }
   },
   "language": {
     "title": "Language & Region",
@@ -41,4 +66,3 @@
     "manage": "Manage in Billing"
   }
 }
-

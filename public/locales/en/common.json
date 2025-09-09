@@ -1,17 +1,76 @@
 {
   "site": {
     "title": "Gensiyo",
-    "tagline": "Amplify Your Mind. Create Your Future."
+    "tagline": "Amplify your mind. Create your future."
   },
   "nav": {
-    "home": "Home",
-    "about": "About",
-    "products": "Products",
-    "community": "Community",
-    "pricing": "Pricing",
-    "contact": "Contact",
-    "login": "Log In",
-    "signup": "Sign Up",
-    "lang": "Language"
+    "primary": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "About",
+        "href": "/about"
+      },
+      {
+        "label": "Products",
+        "href": "/products"
+      },
+      {
+        "label": "Community",
+        "href": "/community"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact"
+      }
+    ],
+    "dropdown": [
+      {
+        "title": "Products",
+        "items": [
+          {
+            "label": "Mirror",
+            "href": "/products/mirror"
+          },
+          {
+            "label": "Learn",
+            "href": "/products/learn"
+          },
+          {
+            "label": "Connect",
+            "href": "/products/connect"
+          }
+        ]
+      },
+      {
+        "title": "Account",
+        "items": [
+          {
+            "label": "Account",
+            "href": "/account"
+          },
+          {
+            "label": "Billing",
+            "href": "/billing"
+          }
+        ]
+      }
+    ],
+    "auth": [
+      {
+        "label": "Login",
+        "href": "/auth"
+      },
+      {
+        "label": "Sign Up",
+        "href": "/signup"
+      }
+    ]
   }
 }

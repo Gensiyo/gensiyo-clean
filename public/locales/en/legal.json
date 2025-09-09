@@ -1,6 +1,8 @@
 {
   "pageTitle": "Legal & Compliance • Gensiyo",
-  "seo": { "description": "Terms of Service, Privacy Policy, and license information." },
+  "seo": {
+    "description": "Terms of Service, Privacy Policy, and license information."
+  },
   "hero": {
     "title": "Legal & Compliance",
     "subtitle": "Please review these terms and policies before using the service."
@@ -38,4 +40,3 @@
     "link": "Go to Contact page"
   }
 }
-

@@ -1,0 +1,13 @@
+{
+  "title": "Gen-Learn · Pro",
+  "subtitle": "Fortgeschrittenes Lernen: Wissensgraph · Reflexionsschleife · Transfer",
+  "options": [
+    "A (Reflexionsschleife)",
+    "B (Wissensgraph)",
+    "C (Transfer)"
+  ],
+  "submit": "Absenden",
+  "reset": "Zurücksetzen",
+  "score": "Version: Pro | Punktzahl: {{score}} / {{total}}",
+  "historyTitle": "Pro Lernprofil"
+}

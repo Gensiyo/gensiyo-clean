@@ -1,0 +1,13 @@
+{
+  "title": "Gen-Cog Mirror · Enterprise",
+  "subtitle": "Organisationsebene: Strategische Ausrichtung · Agilität · Kollaborationseffizienz",
+  "options": [
+    "A Org-Plan (Resilienz zuerst)",
+    "B Org-Plan (Strategie zuerst)",
+    "C Org-Plan (Zusammenarbeit zuerst)"
+  ],
+  "submit": "Absenden",
+  "reset": "Zurücksetzen",
+  "score": "Version: Enterprise | Punktzahl: {{score}} / {{total}}",
+  "historyTitle": "Enterprise Strategieprofil"
+}

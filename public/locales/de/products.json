@@ -2,23 +2,29 @@
   "mirror": {
     "overview": {
       "title": "Gen-Cog Mirror Übersicht",
-      "subtitle": "Vergleiche die Versionen und starte mit der, die am besten zu dir passt."
+      "subtitle": "Vergleiche die Versionen und starte mit der, die am besten zu dir passt.",
+      "seePricing": "Preise ansehen",
+      "note": "Hinweis: Funktionen und Verfügbarkeit können je nach Plan variieren."
     },
     "alpha": {
       "title": "Mirror Alpha",
-      "desc": "10 Fragen, Einstiegsbewertung für schnelle Einsichten."
+      "desc": "10 Fragen – Einstiegsbewertung für schnelle Einsichten.",
+      "badge": "Alpha"
     },
     "beta": {
       "title": "Mirror Beta",
-      "desc": "Erweiterte Diagnostik mit adaptivem Feedback und Tracking."
+      "desc": "Erweiterte Diagnostik mit adaptivem Feedback und Tracking.",
+      "badge": "Beta"
     },
     "pro": {
       "title": "Mirror Pro",
-      "desc": "Professionelle kognitive Bewertung mit Trendanalyse."
+      "desc": "Professionelle kognitive Bewertung mit Trendanalyse.",
+      "badge": "Pro"
     },
     "enterprise": {
       "title": "Mirror Enterprise",
-      "desc": "Unternehmensweite Multi-User-Insights und Governance."
+      "desc": "Skalierbare strategische Bewertung für Teams und Organisationen.",
+      "badge": "Enterprise"
     },
     "cta": "Entdecken"
   },
@@ -27,10 +33,22 @@
       "title": "Gen-Learn Übersicht",
       "subtitle": "Lerne und wachse mit adaptiven Trainingspfaden."
     },
-    "alpha": { "title": "Learn Alpha", "desc": "Grundlagen des kognitiven Lernens." },
-    "beta": { "title": "Learn Beta", "desc": "Erweiterte Übungen mit personalisiertem Feedback." },
-    "pro": { "title": "Learn Pro", "desc": "Professionelle Lernpfade für nachhaltiges Wachstum." },
-    "enterprise": { "title": "Learn Enterprise", "desc": "Skalierbare Lernlösungen für Teams & Unternehmen." },
+    "alpha": {
+      "title": "Learn Alpha",
+      "desc": "Grundlagen des kognitiven Lernens für Einsteiger."
+    },
+    "beta": {
+      "title": "Learn Beta",
+      "desc": "Fortgeschrittene Übungen mit personalisiertem Feedback."
+    },
+    "pro": {
+      "title": "Learn Pro",
+      "desc": "Professionelle Lernpfade für nachhaltiges Wachstum."
+    },
+    "enterprise": {
+      "title": "Learn Enterprise",
+      "desc": "Skalierbare Lernlösungen für Teams und Organisationen."
+    },
     "cta": "Mehr erfahren"
   },
   "connect": {
@@ -38,9 +56,18 @@
       "title": "Gen-Connect Übersicht",
       "subtitle": "Verbinde dich mit Community, Markt und MyLab."
     },
-    "community": { "title": "Community", "desc": "Austausch und Diskussion mit anderen." },
-    "market": { "title": "Markt", "desc": "Entdecke und teile Ressourcen & Projekte." },
-    "mylab": { "title": "MyLab", "desc": "Dein persönliches Labor für kognitive Experimente." },
+    "community": {
+      "title": "Community",
+      "desc": "Austausch und Diskussion mit anderen."
+    },
+    "market": {
+      "title": "Markt",
+      "desc": "Entdecke und teile Ressourcen & Tools."
+    },
+    "mylab": {
+      "title": "MyLab",
+      "desc": "Dein persönliches Labor für kognitive Experimente."
+    },
     "cta": "Beitreten"
   }
 }

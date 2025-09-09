@@ -1,6 +1,8 @@
 {
   "pageTitle": "Recht & Compliance • Gensiyo",
-  "seo": { "description": "Nutzungsbedingungen, Datenschutz und Lizenzinformationen." },
+  "seo": {
+    "description": "Nutzungsbedingungen, Datenschutz und Lizenzinformationen."
+  },
   "hero": {
     "title": "Recht & Compliance",
     "subtitle": "Bitte lesen Sie diese Bedingungen und Richtlinien vor der Nutzung."
@@ -38,4 +40,3 @@
     "link": "Zur Kontaktseite"
   }
 }
-

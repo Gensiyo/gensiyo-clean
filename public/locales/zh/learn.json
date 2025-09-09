@@ -1,0 +1,29 @@
+
+{
+  "title": "Gen-Learn™ · 认知学习",
+  "subtitle": "把测评结果转化为可执行的学习路径",
+  "overview": {
+    "desc": "基于你的认知画像，动态生成课程与训练清单，支持持续反馈与能力进阶。"
+  },
+  "alpha": {
+    "title": "Alpha",
+    "desc": "基础认知技能夯实与概念理解"
+  },
+  "beta": {
+    "title": "Beta",
+    "desc": "元认知训练与思维策略应用"
+  },
+  "pro": {
+    "title": "Pro",
+    "desc": "系统思维与跨域整合"
+  },
+  "enterprise": {
+    "title": "Enterprise",
+    "desc": "团队对齐与组织级知识编排"
+  },
+  "cta": {
+    "start": "开始学习",
+    "viewPlan": "查看学习计划"
+  }
+}
+

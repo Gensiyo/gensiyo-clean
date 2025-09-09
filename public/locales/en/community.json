@@ -7,7 +7,10 @@
     "title": "Community",
     "subtitle": "Share insights, connect people, orchestrate innovation."
   },
-  "tabs": { "public": "Public", "profile": "My Profile" },
+  "tabs": {
+    "public": "Public",
+    "profile": "My Profile"
+  },
   "actions": {
     "searchPlaceholder": "Search posts / keywords…",
     "newPost": "New Post",
@@ -46,6 +49,15 @@
       "title": "Team retrospective template (copyable)",
       "summary": "Turn meetings into knowledge assets with four steps: Goal–Action–Result–Insight."
     }
+  },
+  "search": {
+    "placeholder": "TODO(zh:search.placeholder)"
+  },
+  "topics": {
+    "title": "TODO(zh:topics.title)",
+    "tags": "TODO(zh:topics.tags)"
+  },
+  "posts": {
+    "items": "TODO(zh:posts.items)"
   }
 }
-

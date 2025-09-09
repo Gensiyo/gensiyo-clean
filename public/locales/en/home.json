@@ -1,5 +1,7 @@
 {
-  "hero": { "title": "Gen-Cog Mirror™" },
+  "hero": {
+    "title": "Gen-Cog Mirror™"
+  },
   "manifest": {
     "zh": {
       "1": "在信息不再稀缺的时代，真正稀缺的是认知。",

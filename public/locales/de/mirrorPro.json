@@ -1,0 +1,13 @@
+{
+  "title": "Gen-Cog Mirror · Pro Training",
+  "subtitle": "Fortgeschrittene Kognition: Systemdenken & strategische Sensibilität",
+  "options": [
+    "Option A (Systeme zuerst)",
+    "Option B (Strategie zuerst)",
+    "Option C (Zusammenarbeit zuerst)"
+  ],
+  "submit": "Absenden",
+  "reset": "Zurücksetzen",
+  "score": "Version: Pro | Punktzahl: {{score}} / {{total}}",
+  "historyTitle": "Pro Trainingsprofil"
+}

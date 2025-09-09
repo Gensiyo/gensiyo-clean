@@ -1,31 +1,10 @@
 {
-  "pageTitle": "Contact Us • Gensiyo",
-  "seo": { "description": "Reach out for sales, support, press, or general inquiries." },
-  "hero": {
-    "title": "Contact Us",
-    "subtitle": "We’d love to hear from you."
-  },
-  "cards": {
-    "sales": { "label": "Sales", "title": "Business / Procurement", "desc": "Trials, quotes, team & enterprise plans" },
-    "support": { "label": "Support", "title": "Technical & Product Support", "desc": "Account, billing, incidents, feedback" },
-    "press": { "label": "Press", "title": "Media & Events", "desc": "Interviews and brand assets" }
-  },
+  "title": "Contact Us",
+  "subtitle": "Please fill in the form below and we’ll get back to you soon.",
   "form": {
-    "title": "Send a Message",
-    "subtitle": "Tell us what you need—we’ll get back to you soon.",
     "name": "Name",
     "email": "Email",
-    "topic": "Topic",
     "message": "Message",
-    "submit": "Send",
-    "notice": "By submitting, you agree we may use your info to contact you."
-  },
-  "topics": {
-    "sales": "Sales & Plans",
-    "support": "Technical Support",
-    "partnership": "Partnership",
-    "press": "Press",
-    "other": "Other"
+    "submit": "Submit"
   }
 }
-
