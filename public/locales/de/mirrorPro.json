@@ -1,13 +1,36 @@
 {
-  "title": "Gen-Cog Mirror · Pro Training",
-  "subtitle": "Fortgeschrittene Kognition: Systemdenken & strategische Sensibilität",
-  "options": [
-    "Option A (Systeme zuerst)",
-    "Option B (Strategie zuerst)",
-    "Option C (Zusammenarbeit zuerst)"
-  ],
-  "submit": "Absenden",
-  "reset": "Zurücksetzen",
-  "score": "Version: Pro | Punktzahl: {{score}} / {{total}}",
-  "historyTitle": "Pro Trainingsprofil"
+  "tiers": {
+    "pro": {
+      "name": "Pro",
+      "badge": "Kernabo",
+      "desc": "KI-Coach für fortgeschrittenes Wachstum von Individuen und Teams",
+      "variants": {
+        "basic": "Basic → Individuelles Wachstum / kleine Teams",
+        "professional": "Professional → Wachsende Teams",
+        "premium": "Premium → Fortgeschrittene Teams / Abteilungsebene"
+      }
+    }
+  },
+  "pro": {
+    "badge": {
+      "recommended": "Empfohlen"
+    },
+    "features": {
+      "aiCoach": "KI-Coach · Grundlegende Begleitung",
+      "reportsBasic": "Basisprofil & Trendberichte",
+      "checkins": "Wöchentliche Check-ins & leichtes Training",
+      "aiCoachPlus": "KI-Coach · Tiefes Nachfragen & Retrospektiven",
+      "teamMap": "Team-Kognitionskarten & Kollaborations-Einblicke",
+      "kpis": "Ziele / Prozess / Retrospektive KPI-Dashboard",
+      "playbooks": "Strategie-Sandbox & Entscheidungs-Playbooks",
+      "security": "Compliance / Audit / Datenisolation",
+      "sla": "Priorisierter Support & SLA"
+    },
+    "cta": {
+      "start": "Starten",
+      "trial": "Test anfragen",
+      "contact": "Team kontaktieren"
+    }
+  }
 }
+

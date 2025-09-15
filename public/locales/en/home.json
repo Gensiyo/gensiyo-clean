@@ -1,33 +1,30 @@
 {
   "hero": {
-    "title": "Gen-Cog Mirror™"
-  },
-  "manifest": {
-    "zh": {
-      "1": "在信息不再稀缺的时代，真正稀缺的是认知。",
-      "2": "从觉察到优化，从协同到战略，点亮智慧的未来。"
+    "aria": "Homepage Hero",
+    "title": {
+      "line1": "Maximize Cognitive Potential",
+      "line2": "Build the Cognitive Economy™"
     },
-    "en": {
-      "1": "In an age where information is abundant, the true scarcity lies in cognition.",
-      "2": "From awareness to refinement, from collaboration to strategy, illuminate the future of wisdom."
-    },
-    "de": {
-      "1": "In einem Zeitalter des Informationsüberflusses liegt die wahre Knappheit in der Kognition.",
-      "2": "Von Bewusstheit zu Verfeinerung, von Zusammenarbeit zu Strategie – erleuchte die Zukunft der Weisheit."
+    "subtitle": "Gensiyo™ — General System of Intelligent Understanding and Orchestration. Gen–DCE–OS™: A Dynamic Cognitive Economic Operating System for Human-AI Co-Evolution and Decentralized Innovation.",
+    "cta": {
+      "primary": "Get Started",
+      "secondary": "Learn More"
     }
   },
-  "tagline": {
-    "zh": "放大你的心智，创造你的未来。",
-    "en": "Amplify your mind. Create your future.",
-    "de": "Verstärke deinen Geist. Gestalte deine Zukunft."
+  "features": {
+    "framework": {
+      "title": "Cognitive Framework",
+      "desc": "Structure your thinking, surface assumptions, and align actions with your goals.",
+      "alt": "Cognitive Framework Diagram"
+    },
+    "assessment": {
+      "title": "Mirror Assessment",
+      "desc": "Map preferences and blind spots — get personalized insights to grow with intention.",
+      "alt": "Mirror Assessment Preview"
+    }
   },
-  "second": {
-    "title": "Why cognition?",
-    "desc": "In an age of abundant information, cognition is the true scarcity.",
-    "points": [
-      "Identify biases and blind spots",
-      "Build actionable improvement paths",
-      "Turn insights into action"
-    ]
+  "banner": {
+    "cta": "Start Your Journey"
   }
 }
+

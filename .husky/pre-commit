@@ -1,5 +1,9 @@
+mkdir -p .husky
+cat > .husky/pre-commit <<'SH'
 #!/bin/sh
-. "$(dirname -- "$0")/_/husky.sh" 2>/dev/null || true
+. "$(dirname "$0")/_/husky.sh"
 
-npm run i18n:check
+npm run i18n:validate
+SH
+chmod +x .husky/pre-commit
 

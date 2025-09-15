@@ -18,7 +18,7 @@ export default function LegalPage() {
   return (
     <>
       <Head>
-        <title>{t("pageTitle")}</title>
+        <title>{String(t("pageTitle"))}</title>
         <meta name="description" content={t("seo.description")!} />
       </Head>
 

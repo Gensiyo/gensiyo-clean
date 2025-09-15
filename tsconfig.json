@@ -1,35 +1,46 @@
 {
   "compilerOptions": {
-    "target": "ES2020",
-    "module": "ESNext",
+    // --- Core Next ---
     "jsx": "preserve",
-    "moduleResolution": "Bundler",
-    "baseUrl": "src",
-    "paths": {
-      "@/*": [
-        "*"
-      ]
-    },
+    "module": "ESNext",
+    "moduleResolution": "Bundler", // Next 13+ 推荐
+    "isolatedModules": true,
+    "noEmit": true,
+    // --- Target / libs ---
+    "target": "ES2020",
+    "lib": [
+      "ES2020",
+      "DOM"
+    ],
+    // --- Ergonomics / interop ---
+    "allowJs": true,
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
-    "lib": [
-      "dom",
-      "dom.iterable",
-      "esnext"
-    ],
-    "allowJs": true,
-    "noEmit": true,
-    "incremental": true,
     "resolveJsonModule": true,
-    "isolatedModules": true
+    // --- Paths alias ---
+    "baseUrl": ".",
+    "paths": {
+      "@/*": [
+        "src/*"
+      ]
+    },
+    // --- Types for tests ---
+    "types": [
+      "jest",
+      "node"
+    ],
+    "incremental": true
   },
   "include": [
     "next-env.d.ts",
+    "src",
+    "test",
     "**/*.ts",
     "**/*.tsx"
   ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    ".next"
   ]
 }

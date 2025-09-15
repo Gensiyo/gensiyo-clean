@@ -56,7 +56,7 @@ export default function LearnProPage() {
   return (
     <>
       <Head>
-        <title>{t("learnPro:title")}</title>
+        <title>{String(t("learnPro:title"))}</title>
       </Head>
 
       <main className="mx-auto max-w-3xl px-6 py-10">

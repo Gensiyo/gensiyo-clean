@@ -59,7 +59,7 @@ export default function MirrorProPage() {
   return (
     <>
       <Head>
-        <title>{t("mirrorPro:title")}</title>
+        <title>{String(t("mirrorPro:title"))}</title>
       </Head>
 
       <main className="mx-auto max-w-3xl px-6 py-10">

@@ -1,0 +1,30 @@
+{
+  "title": "Mirror Alpha · 报告",
+  "subtitle": "你的 Alpha 认知画像（快速快照）。",
+  "backToAlpha": "返回 Alpha",
+  "noData": "没有找到该报告的 Alpha 作答记录，请重新进行自测。",
+  "retake": "重新测试 Alpha",
+  "chartTitle": "认知雷达图（Alpha）",
+  "detailTitle": "维度明细",
+  "exportPDF": "下载 PDF",
+  "pdfComing": "PDF 导出即将开放。",
+  "goBeta": "继续进入 Beta 训练",
+  "note": "Alpha 是认知觉察快照，不是诊断工具。它为你的下一步训练提供线索。",
+  "header": {
+    "id": "报告 ID：{{id}}",
+    "time": "生成时间：{{time}}"
+  },
+  "radar": { "title": "维度分布" },
+  "level": { "title": "综合等级" },
+  "scores": {
+    "title": "分数",
+    "logic": "逻辑分析",
+    "verbal": "语言理解",
+    "pattern": "模式识别",
+    "reflection": "反思能力",
+    "risk": "风险取向"
+  },
+  "advice": { "title": "建议" },
+  "back": { "cta": "返回 Mirror" }
+}
+

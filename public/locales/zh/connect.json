@@ -1,17 +1,26 @@
 {
-  "title": "Gen-Connect™ · 认知协作网络",
-  "subtitle": "分享策略、匿名互评，构建集体智慧",
-  "overview": {
-    "desc": "面向个人与团队的认知协作场，提供经验沉淀、同行评审与创新实验。"
+  "dashboard": {
+    "title": "Connect · Dashboard",
+    "subtitle": "认知经济实践区总览",
+    "cards": {
+      "sparks": "最近的 Sparks",
+      "sparksHint": "查看社区最新讨论与碰撞",
+      "labs": "我的实验室",
+      "labsHint": "草稿、进行中项目与复盘",
+      "profile": "个人画像",
+      "profileHint": "认知画像、成就与徽章"
+    },
+    "cta": { "viewAll": "全部查看", "open": "打开", "edit": "管理/编辑" }
   },
-  "sections": {
-    "community": { "title": "公共社区", "desc": "开放交流与主题讨论" },
-    "market": { "title": "市场", "desc": "模板、策略包与工具共享" },
-    "mylab": { "title": "我的实验室", "desc": "个人/团队的私有协作空间" }
-  },
-  "cta": {
-    "join": "加入协作",
-    "create": "创建空间"
+  "sparks": {
+    "title": "Sparks · 认知火花",
+    "subtitle": "不同视角的碰撞，催生创新火花",
+    "cta": { "newPost": "发布" },
+    "sort": {
+      "latest": "最新",
+      "active": "最活跃",
+      "top7d": "7 天热门"
+    }
   }
 }
 

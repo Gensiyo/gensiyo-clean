@@ -1,26 +1,48 @@
-// src/lib/withI18n.ts
+import { GetStaticProps, GetStaticPropsContext } from 'next';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
-import type { GetStaticProps, GetServerSideProps } from 'next';
 
-export function withI18nStatic(ns: string[] = []) {
-  const gsp: GetStaticProps = async ({ locale }) => {
-    return {
-      props: {
-        ...(await serverSideTranslations(locale ?? 'zh', ['common', 'footer', ...ns])),
-      },
-    };
-  };
-  return gsp;
+export async function withI18n(locale: string | undefined, extra: string[] = []) {
+  const base = ["common"]; 
+  return await serverSideTranslations(locale ?? "en", [...base, ...extra]);
 }
-
-export function withI18nServer(ns: string[] = []) {
-  const gssp: GetServerSideProps = async ({ locale }) => {
-    return {
-      props: {
-        ...(await serverSideTranslations(locale ?? 'zh', ['common', 'footer', ...ns])),
-      },
-    };
+export function withI18nGSP(
+  namespaces: string[] = ['common'],
+  additionalProps?: (context: GetStaticPropsContext) => Promise<Record<string, any>> | Record<string, any>
+): GetStaticProps {
+  return async (context: GetStaticPropsContext) => {
+    const locale = context.locale || 'en';
+    
+    try {
+      const translations = await serverSideTranslations(locale, namespaces);
+      
+      let extraProps = {};
+      if (additionalProps) {
+        extraProps = await additionalProps(context);
+      }
+      
+      return {
+        props: {
+          ...translations,
+          ...extraProps,
+          locale,
+        },
+        revalidate: 60 * 60 * 24, // 24小时
+      };
+    } catch (error) {
+      console.error('Error in withI18nGSP:', error);
+      
+      return {
+        props: {
+          _nextI18Next: {
+            initialI18nStore: {},
+            initialLocale: locale,
+            ns: namespaces,
+            userConfig: null,
+          },
+          locale,
+        },
+        revalidate: 60,
+      };
+    }
   };
-  return gssp;
 }
-

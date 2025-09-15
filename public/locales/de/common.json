@@ -1,76 +1,112 @@
 {
   "site": {
     "title": "Gensiyo",
-    "tagline": "Verstärke deinen Geist. Gestalte deine Zukunft."
+    "tagline": "Erweitere deinen Verstand, erschaffe deine Zukunft",
+    "description": "Kognitionswissenschaftsbasierte persönliche Entwicklungs- und Unternehmenslösungsplattform"
   },
+  
   "nav": {
-    "primary": [
-      {
-        "label": "Startseite",
-        "href": "/"
+    "primary": {
+      "home": "Startseite",
+      "about": "Über uns",
+      "mirror": "Mirror",
+      "learn": "Lernen",
+      "connect": "Verbinden",
+      "pricing": "Preise"
+    },
+    
+    "dropdown": {
+      "mirror": {
+        "alpha": {
+          "label": "Alpha",
+          "desc": "Kognitive Wahrnehmung · Einstiegsbewertung",
+          "badge": "Kostenlos"
+        },
+        "beta": {
+          "label": "Beta",
+          "desc": "Metakognitives Training · Tägliche Praxis",
+          "badge": "Starter"
+        },
+        "pro": {
+          "label": "Pro", 
+          "desc": "KI-Coach · Einzelpersonen/Teams Fortgeschritten",
+          "badge": "Kern"
+        },
+        "enterprise": {
+          "label": "Enterprise",
+          "desc": "Organisatorische Intelligenz · Compliance/Privat",
+          "badge": "Unternehmen"
+        }
       },
-      {
-        "label": "Über uns",
-        "href": "/about"
+      
+      "learn": {
+        "school": {
+          "label": "Kognitive Schule",
+          "desc": "Systematische Kurse & Lernpfade"
+        },
+        "creator": {
+          "label": "Creator Hub",
+          "desc": "Kognitive Inhalte erstellen & teilen"
+        }
       },
-      {
-        "label": "Produkte",
-        "href": "/products"
-      },
-      {
-        "label": "Community",
-        "href": "/community"
-      },
-      {
-        "label": "Preise",
-        "href": "/pricing"
-      },
-      {
-        "label": "Kontakt",
-        "href": "/contact"
+      
+      "connect": {
+        "sparks": {
+          "label": "Kognitive Funken",
+          "desc": "Kognitive Funken · Öffentliche Gemeinschaft"
+        },
+        "mylab": {
+          "label": "Mein Labor",
+          "desc": "Persönliches kognitives Labor"
+        },
+        "profile": {
+          "label": "Profil",
+          "desc": "Kognitive Fähigkeitsprofil"
+        },
+        "market": {
+          "label": "Marktplatz",
+          "desc": "Kognitive Tools & Ressourcen Marktplatz"
+        }
       }
-    ],
-    "dropdown": [
-      {
-        "title": "Produkte",
-        "items": [
-          {
-            "label": "Mirror",
-            "href": "/products/mirror"
-          },
-          {
-            "label": "Learn",
-            "href": "/products/learn"
-          },
-          {
-            "label": "Connect",
-            "href": "/products/connect"
-          }
-        ]
-      },
-      {
-        "title": "Konto",
-        "items": [
-          {
-            "label": "Konto",
-            "href": "/account"
-          },
-          {
-            "label": "Abrechnung",
-            "href": "/billing"
-          }
-        ]
-      }
-    ],
-    "auth": [
-      {
-        "label": "Login",
-        "href": "/auth"
-      },
-      {
-        "label": "Registrieren",
-        "href": "/signup"
-      }
-    ]
+    }
+  },
+  
+  "auth": {
+    "sign_in": "Anmelden",
+    "sign_up": "Registrieren",
+    "sign_out": "Abmelden"
+  },
+  
+  "footer": {
+    "company": {
+      "description": "Kognitionswissenschaftsbasierte persönliche Entwicklungs- und Unternehmenslösungsplattform, die Einzelpersonen und Organisationen hilft, kognitive Fähigkeiten und Entscheidungsqualität zu verbessern."
+    },
+    
+    "sections": {
+      "products": "Produkte",
+      "learn": "Lernen",
+      "connect": "Verbinden", 
+      "company": "Unternehmen",
+      "legal": "Rechtliches"
+    },
+    
+    "links": {
+      "about": "Über uns",
+      "careers": "Karriere",
+      "blog": "Blog",
+      "privacy": "Datenschutz",
+      "terms": "Nutzungsbedingungen",
+      "contact": "Kontakt"
+    },
+    
+    "legal": {
+      "copyright": "© 2024 Gensiyo. Alle Rechte vorbehalten."
+    }
+  },
+  
+  "common": {
+    "loading": "Wird geladen...",
+    "home": "Zur Startseite"
   }
 }
+

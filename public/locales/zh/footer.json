@@ -2,6 +2,7 @@
   "brand": {
     "tagline": "放大你的心智，创造你的未来。"
   },
+  "legal": "© 2025 Gensiyo. All rights reserved.",
   "columns": [
     {
       "title": "产品",
@@ -35,7 +36,6 @@
         { "label": "MyLab", "href": "/products/connect/mylab" }
       ]
     }
-  ],
-  "allRights": "保留所有权利。"
+  ]
 }
 

@@ -57,7 +57,7 @@ export default function LearnEnterprisePage() {
   return (
     <>
       <Head>
-        <title>{t("learnEnterprise:title")}</title>
+        <title>{String(t("learnEnterprise:title"))}</title>
       </Head>
 
       <main className="mx-auto max-w-3xl px-6 py-10">

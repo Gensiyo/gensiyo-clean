@@ -1,32 +1,30 @@
-
 {
-  "hero": { "title": "Gen-Cog Mirror™" },
-  "manifest": {
-    "zh": {
-      "1": "在信息不再稀缺的时代，真正稀缺的是认知。",
-      "2": "从觉察到优化，从协同到战略，点亮智慧的未来。"
+  "hero": {
+    "aria": "首页主视觉",
+    "title": {
+      "line1": "释放认知潜能",
+      "line2": "构建认知经济™"
     },
-    "en": {
-      "1": "In an age where information is abundant, the true scarcity lies in cognition.",
-      "2": "From awareness to refinement, from collaboration to strategy, illuminate the future of wisdom."
-    },
-    "de": {
-      "1": "In einem Zeitalter des Informationsüberflusses liegt die wahre Knappheit in der Kognition.",
-      "2": "Von Bewusstheit zu Verfeinerung, von Zusammenarbeit zu Strategie – erleuchte die Zukunft der Weisheit."
+    "subtitle": "Gensiyo™ —— 通用认知理解与编排系统。Gen–DCE–OS™：一个面向人机共生与去中心化创新的动态认知经济操作系统。",
+    "cta": {
+      "primary": "立即开始",
+      "secondary": "了解更多"
     }
   },
-  "tagline": {
-    "zh": "放大你的心智，创造你的未来。",
-    "en": "Amplify your mind. Create your future.",
-    "de": "Verstärke deinen Geist. Gestalte deine Zukunft."
+  "features": {
+    "framework": {
+      "title": "认知框架",
+      "desc": "结构化你的思维，揭示潜在假设，使行动与目标保持一致。",
+      "alt": "认知框架图"
+    },
+    "assessment": {
+      "title": "认知镜像测评",
+      "desc": "映射偏好与盲区，获得个性化洞察，助你有意识地成长。",
+      "alt": "认知镜像测评预览"
+    }
   },
-  "second": {
-    "title": "为什么是认知？",
-    "desc": "在信息充裕的时代，认知才是稀缺资源。",
-    "points": [
-      "识别偏好与盲区",
-      "形成可执行的改进路径",
-      "将洞察转化为行动"
-    ]
+  "banner": {
+    "cta": "开启你的旅程"
   }
 }
+

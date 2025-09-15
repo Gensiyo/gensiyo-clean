@@ -1,0 +1,86 @@
+{
+  "meta": { "title": "价格", "description": "为你的认知成长选择合适的方案。" },
+  "hero": {
+    "title": "覆盖认知各阶段的简洁定价",
+    "subtitle": "从觉察到团队智能——免费起步，用 Pro 加速，用 Enterprise 扩展。"
+  },
+  "plans": {
+    "alpha": {
+      "name": "Alpha",
+      "tagline": "认知觉察（免费）",
+      "price": "免费",
+      "period": "",
+      "cta": "免费开始",
+      "features": ["认知觉察问卷", "轻量任务与画像报告", "基础 PDF 导出"]
+    },
+    "beta": {
+      "name": "Beta",
+      "tagline": "入门",
+      "price": "¥29",
+      "period": "/月",
+      "cta": "获取入门版",
+      "features": ["每日元认知训练", "实时反馈仪表盘", "每周成长总结"]
+    },
+    "pro": {
+      "name": "Pro",
+      "tagline": "核心订阅",
+      "tiersLabel": "Pro 分级",
+      "tiers": {
+        "basic": {
+          "name": "Pro · 基础版",
+          "price": "¥99",
+          "period": "/月",
+          "cta": "开始基础版",
+          "tagline": "个体进阶 / 小团队",
+          "features": ["AI 教练（核心）", "个人认知地图", "个人高级报告"]
+        },
+        "professional": {
+          "name": "Pro · 专业版",
+          "price": "¥269",
+          "period": "/月",
+          "cta": "开始专业版",
+          "tagline": "成长型团队",
+          "features": ["含基础版全部功能", "团队空间与角色", "共享认知地图", "优先洞察"]
+        },
+        "premium": {
+          "name": "Pro · 旗舰版",
+          "price": "¥699",
+          "period": "/月",
+          "cta": "开始旗舰版",
+          "tagline": "高阶团队 / 部门级",
+          "features": ["含专业版全部功能", "治理与审计", "情景沙盘", "优先支持"]
+        }
+      }
+    },
+    "enterprise": {
+      "name": "Enterprise",
+      "tagline": "定制",
+      "price": "定制",
+      "period": "",
+      "cta": "联系销售",
+      "features": ["团队认知画像", "决策复盘", "战略沙盘", "SLA 与私有化部署"]
+    }
+  },
+  "compare": {
+    "title": "功能对比",
+    "alpha": "Alpha",
+    "beta": "Beta",
+    "pro": "Pro",
+    "enterprise": "Enterprise",
+    "rows": [
+      { "name": "认知觉察问卷", "alpha": "有", "beta": "有", "pro": "有", "enterprise": "有" },
+      { "name": "每日训练", "alpha": "—", "beta": "有", "pro": "有", "enterprise": "有" },
+      { "name": "实时反馈", "alpha": "—", "beta": "基础", "pro": "高级", "enterprise": "组织级" },
+      { "name": "AI 教练", "alpha": "—", "beta": "—", "pro": "有", "enterprise": "有" },
+      { "name": "认知地图", "alpha": "—", "beta": "—", "pro": "个人/团队", "enterprise": "组织/部门" },
+      { "name": "治理与审计", "alpha": "—", "beta": "—", "pro": "旗舰", "enterprise": "有" },
+      { "name": "私有化部署", "alpha": "—", "beta": "—", "pro": "—", "enterprise": "有" }
+    ]
+  },
+  "faq": {
+    "title": "常见问题",
+    "q1": { "q": "我可以后续切换方案吗？", "a": "可以，随时可升级或降级，数据将被安全保留。" },
+    "q2": { "q": "是否有免费试用？", "a": "Alpha 免费；Pro 各分级可申请试用。" }
+  }
+}
+

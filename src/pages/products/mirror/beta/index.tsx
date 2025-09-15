@@ -72,7 +72,7 @@ export default function MirrorBetaPage() {
   return (
     <>
       <Head>
-        <title>{t("mirrorBeta:title")}</title>
+        <title>{String(t("mirrorBeta:title"))}</title>
       </Head>
 
       <main className="mx-auto max-w-3xl px-6 py-10">

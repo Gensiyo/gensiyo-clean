@@ -1,11 +1,66 @@
 {
-  "title": "Gen-Cog Mirror",
-  "intro": "A lightweight assessment to reflect on your cognition and behavior patterns.",
-  "start": "Start Assessment",
-  "cta": "Try Now",
+  "hero": {
+    "title": "Gen-Cog Mirror™",
+    "subtitle": "More than a project — a cognitive infrastructure for the future. In an era of complexity and information overload, Gen-Cog Mirror™ helps you see clearly, adapt intelligently, and collaborate meaningfully.",
+    "welcome": "🧠 Welcome to Gen-Cog Mirror™. This is not just the start of a quiz, but the entry to cognitive awareness.",
+    "cta_start": "Start Awareness",
+    "cta_mission": "Learn Mission"
+  },
   "steps": {
-    "one": "Answer 10 short questions",
-    "two": "Get your mirror report",
-    "three": "Receive next-step recommendations"
+    "title": "From Awareness to Collaboration: Your Cognitive Growth Path",
+    "subtitle": "See how you think → Train better thinking → Build smarter decisions with your team",
+    "learn_more": "Learn More",
+    "alpha": { "icon": "🪞", "title": "Alpha · Awareness", "desc": "Identify thinking patterns and biases, generate your cognitive profile." },
+    "beta":  { "icon": "🎯", "title": "Beta · Metacognitive Training", "desc": "Plan–Monitor–Evaluate–Adjust with daily micro tasks and real-time feedback." },
+    "pro":   { "icon": "🤝", "title": "Pro/Enterprise · Collective Intelligence", "desc": "AI coach, cognitive maps, team profiles, and strategic reviews." }
+  },
+  "versions": {
+    "title": "Choose the Mirror Version That Fits You",
+    "subtitle": "From self-awareness to organizational intelligence, upgrade step by step",
+    "alpha":      { "name": "Alpha", "badge": "Free", "desc": "Awareness engine: questionnaire + light tasks + profile report", "cta": "Start" },
+    "beta":       { "name": "Beta", "badge": "New",  "desc": "Metacognitive training: daily tasks + feedback + weekly report", "cta": "Enter" },
+    "pro":        { "name": "Pro",  "badge": "Hot",  "desc": "AI coach + cognitive maps + advanced reports", "cta": "Request Trial" },
+    "enterprise": { "name": "Enterprise", "badge": "SLA", "desc": "Team profiles + decision review + strategy sandbox + SLA", "cta": "Enterprise Consulting" }
+  },
+  "roadmap": {
+    "title": "Join Us",
+    "desc": "The era where cognition is productivity is coming. Our vision is to build a trustworthy dynamic cognitive economy ecosystem, empowering your adaptive cognitive upgrade, maximizing your potential value, and enabling decentralized innovation experiments.",
+    "cta": "Try for Free"
+  },
+  "path": {
+    "title": "Mirror Growth Path",
+    "subtitle": "From Alpha awareness, to Beta training, to Pro and Enterprise collaboration.",
+    "cta": { "view": "View" }
+  },
+  "tiers": {
+    "alpha": {
+      "name": "Alpha",
+      "badge": "Free",
+      "desc": "Awareness — Questionnaire / Basic Assessment",
+      "path": "Cognitive Awareness"
+    },
+    "beta": {
+      "name": "Beta",
+      "badge": "Starter",
+      "desc": "Stability Test / Learning — Advanced tasks + Daily practice",
+      "path": "Stability Test / Learning"
+    },
+    "pro": {
+      "name": "Pro",
+      "badge": "Core Subscription",
+      "desc": "AI coach / Individual & Team Advancement",
+      "variants": {
+        "basic": "Basic → Individual growth / Small teams",
+        "professional": "Professional → Growing teams",
+        "premium": "Premium → Advanced teams / Departments"
+      }
+    },
+    "enterprise": {
+      "name": "Enterprise",
+      "badge": "Custom",
+      "desc": "Organizational intelligence / Compliance / Private deployment",
+      "path": "Org Intelligence / Compliance / Private deployment"
+    }
   }
 }
+

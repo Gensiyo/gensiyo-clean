@@ -1,25 +1,26 @@
 {
-  "title": "TODO(zh:title)",
-  "subtitle": "TODO(zh:subtitle)",
-  "overview": {
-    "desc": "TODO(zh:overview.desc)"
+  "dashboard": {
+    "title": "Connect · Dashboard",
+    "subtitle": "认知经济实践区总览",
+    "cards": {
+      "sparks": "最近的 Sparks",
+      "sparksHint": "查看社区最新讨论与碰撞",
+      "labs": "我的实验室",
+      "labsHint": "草稿、进行中项目与复盘",
+      "profile": "个人画像",
+      "profileHint": "认知画像、成就与徽章"
+    },
+    "cta": { "viewAll": "全部查看", "open": "打开", "edit": "管理/编辑" }
   },
-  "sections": {
-    "community": {
-      "title": "TODO(zh:sections.community.title)",
-      "desc": "TODO(zh:sections.community.desc)"
-    },
-    "market": {
-      "title": "TODO(zh:sections.market.title)",
-      "desc": "TODO(zh:sections.market.desc)"
-    },
-    "mylab": {
-      "title": "TODO(zh:sections.mylab.title)",
-      "desc": "TODO(zh:sections.mylab.desc)"
+  "sparks": {
+    "title": "Sparks · 认知火花",
+    "subtitle": "不同视角的碰撞，催生创新火花",
+    "cta": { "newPost": "发布" },
+    "sort": {
+      "latest": "最新",
+      "active": "最活跃",
+      "top7d": "7 天热门"
     }
-  },
-  "cta": {
-    "join": "TODO(zh:cta.join)",
-    "create": "TODO(zh:cta.create)"
   }
 }
+

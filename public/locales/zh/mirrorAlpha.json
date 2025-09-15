@@ -4,8 +4,11 @@
   "progress": "进度：{{answered}} / {{total}}",
   "actions": { "submit": "提交并查看结果", "reset": "重置" },
   "dimensions": {
-    "logic": "逻辑分析", "verbal": "语言理解", "pattern": "模式识别",
-    "reflection": "反思能力", "risk": "风险取向"
+    "logic": "逻辑分析",
+    "verbal": "语言理解",
+    "pattern": "模式识别",
+    "reflection": "反思能力",
+    "risk": "风险取向"
   },
   "result": {
     "title": "你的基础镜像报告（Alpha）",
@@ -17,7 +20,6 @@
     "learnMore": "了解 Mirror 产品",
     "contact": "联系团队"
   },
-
   "q1": { "text": "当你面对一个全新的复杂问题时，你最常见的第一反应是？",
     "a": "先拆解成子问题，逐一分析", "b": "先搜集背景与定义，理解语义边界",
     "c": "先回顾类似经历，进行自我反思", "d": "先快速尝试一个方向，边试边调" },

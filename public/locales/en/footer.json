@@ -2,75 +2,40 @@
   "brand": {
     "tagline": "Amplify your mind. Create your future."
   },
+  "legal": "© 2025 Gensiyo. All rights reserved.",
   "columns": [
     {
       "title": "Products",
       "items": [
-        {
-          "label": "Mirror",
-          "href": "/products/mirror"
-        },
-        {
-          "label": "Learn",
-          "href": "/products/learn"
-        },
-        {
-          "label": "Connect",
-          "href": "/products/connect"
-        }
+        { "label": "Mirror", "href": "/products/mirror" },
+        { "label": "Learn", "href": "/products/learn" },
+        { "label": "Connect", "href": "/products/connect" }
       ]
     },
     {
       "title": "Company",
       "items": [
-        {
-          "label": "About",
-          "href": "/about"
-        },
-        {
-          "label": "Contact",
-          "href": "/contact"
-        },
-        {
-          "label": "Legal",
-          "href": "/legal"
-        }
+        { "label": "About", "href": "/about" },
+        { "label": "Contact", "href": "/contact" },
+        { "label": "Legal & Compliance", "href": "/legal" }
       ]
     },
     {
       "title": "Account",
       "items": [
-        {
-          "label": "Profile",
-          "href": "/account"
-        },
-        {
-          "label": "Billing",
-          "href": "/billing"
-        },
-        {
-          "label": "登录 / 注册",
-          "href": "/auth"
-        }
+        { "label": "Profile", "href": "/account" },
+        { "label": "Billing & Subscription", "href": "/billing" },
+        { "label": "Sign in / Sign up", "href": "/auth" }
       ]
     },
     {
-      "title": "Language",
+      "title": "Connect",
       "items": [
-        {
-          "label": "ZH / EN / DE",
-          "href": "#"
-        },
-        {
-          "label": "市场",
-          "href": "/products/connect/market"
-        },
-        {
-          "label": "MyLab",
-          "href": "/products/connect/mylab"
-        }
+        { "label": "Community", "href": "/products/connect/community" },
+        { "label": "Market", "href": "/products/connect/market" },
+        { "label": "MyLab", "href": "/products/connect/mylab" }
       ]
     }
-  ],
-  "allRights": "All rights reserved."
+  ]
 }
+

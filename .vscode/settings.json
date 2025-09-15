@@ -1,0 +1,9 @@
+{
+  "files.associations": {
+    "**/public/locales/**/*.json": "jsonc"
+  },
+  "json.validate.enable": true,
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode"
+}
+

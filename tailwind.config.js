@@ -1,36 +1,28 @@
-// tailwind.config.js — Tailwind v4
+/** @type {import('tailwindcss').Config} */
 module.exports = {
+  darkMode: 'class',
   content: [
-    "./src/**/*.{js,jsx,ts,tsx}",
-    "./public/**/*.html",
+    './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/components/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/app/**/*.{js,ts,jsx,tsx,mdx}',   
+    './pages/**/*.{js,ts,jsx,tsx,mdx}',     
+    './components/**/*.{js,ts,jsx,tsx,mdx}'
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif']
+      },
       colors: {
-        brand: {
-          50:  "#f5f9ff",
-          100: "#e0efff",
-          200: "#b8dbff",
-          300: "#8ec6ff",
-          400: "#5baaff",
-          500: "#2a8fff",
-          600: "#006ae6",   // bg-brand-600
-          700: "#0052b4",   // hover:bg-brand-700
-          800: "#003b82",
-          900: "#002551",
-        },
-      },
-      boxShadow: {
-        card: "0 6px 24px rgba(0,0,0,0.06)",
-      },
-    },
+        primary: {
+          50:  '#eff6ff',
+          500: '#3b82f6',
+          600: '#2563eb',
+          700: '#1d4ed8'
+        }
+      }
+    }
   },
-  safelist: [
-    "bg-brand-600",
-    "hover:bg-brand-700",
-    "text-brand-600",
-    "border-brand-600",
-  ],
-  plugins: [],
+  plugins: []
 };
 

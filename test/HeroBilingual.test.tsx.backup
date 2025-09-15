@@ -1,0 +1,69 @@
+import React from 'react';
+import { render, screen } from '@testing-library/react';
+import '@testing-library/jest-dom';
+import { useTranslation } from 'next-i18next';
+import HeroBilingual from '../src/components/HeroBilingual';
+
+// Mock next-i18next
+jest.mock('next-i18next', () => ({
+  useTranslation: jest.fn(),
+}));
+
+// Mock next/image with proper prop handling
+jest.mock('next/image', () => {
+  return function MockedImage({ alt, src, priority, fill, ...props }: any) {
+    const imgProps = { ...props };
+    if (priority) imgProps['data-priority'] = 'true';
+    if (fill) imgProps['data-fill'] = 'true';
+    return <img alt={alt} src={src} {...imgProps} />;
+  };
+});
+
+// Mock next/link
+jest.mock('next/link', () => {
+  return function MockedLink({ children, href, ...props }: any) {
+    return <a href={href} {...props}>{children}</a>;
+  };
+});
+
+const mockUseTranslation = useTranslation as jest.MockedFunction<typeof useTranslation>;
+
+describe('HeroBilingual', () => {
+  beforeEach(() => {
+    mockUseTranslation.mockReturnValue({
+      t: (key: string) => key,
+      i18n: {
+        language: 'en',
+        changeLanguage: jest.fn(),
+      },
+    } as any);
+  });
+
+  it('renders without crashing', () => {
+    render(<HeroBilingual />);
+  });
+
+  it('renders with Chinese language', () => {
+    mockUseTranslation.mockReturnValue({
+      t: (key: string) => key,
+      i18n: {
+        language: 'zh',
+        changeLanguage: jest.fn(),
+      },
+    } as any);
+
+    render(<HeroBilingual />);
+  });
+
+  it('renders with German language', () => {
+    mockUseTranslation.mockReturnValue({
+      t: (key: string) => key,
+      i18n: {
+        language: 'de',
+        changeLanguage: jest.fn(),
+      },
+    } as any);
+
+    render(<HeroBilingual />);
+  });
+});

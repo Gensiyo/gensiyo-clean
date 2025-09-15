@@ -1,106 +1,54 @@
 {
-  "title": "Mirror Alpha",
-  "intro": {
-    "heading": "Willkommen bei Gen-Cog Mirror™ Alpha",
-    "desc": "10 kurze Aufgaben für kognitive Selbsterkenntnis – mache Muster, Präferenzen und blinde Flecken sichtbar."
-  },
-  "questionsCta": "Test starten",
-  "report": {
-    "title": "Analysebericht",
-    "strengths": "Stärken",
-    "improve": "Entwicklungsfelder"
-  },
-  "subtitle": "TODO(zh:subtitle)",
-  "progress": "TODO(zh:progress)",
-  "actions": {
-    "submit": "TODO(zh:actions.submit)",
-    "reset": "TODO(zh:actions.reset)"
-  },
+  "title": "Gen-Cog Mirror · Alpha-Test",
+  "subtitle": "10 kurze Fragen zur ersten Skizze deiner kognitiven Präferenzen.",
+  "progress": "Fortschritt: {{answered}} / {{total}}",
+  "actions": { "submit": "Absenden & Ergebnis anzeigen", "reset": "Zurücksetzen" },
   "dimensions": {
-    "logic": "TODO(zh:dimensions.logic)",
-    "verbal": "TODO(zh:dimensions.verbal)",
-    "pattern": "TODO(zh:dimensions.pattern)",
-    "reflection": "TODO(zh:dimensions.reflection)",
-    "risk": "TODO(zh:dimensions.risk)"
+    "logic": "Logische Analyse",
+    "verbal": "Sprachliches Verstehen",
+    "pattern": "Mustererkennung",
+    "reflection": "Reflexionsfähigkeit",
+    "risk": "Risikoorientierung"
   },
   "result": {
-    "title": "TODO(zh:result.title)",
-    "subtitle": "TODO(zh:result.subtitle)",
-    "note": "TODO(zh:result.note)"
+    "title": "Dein Basis-Mirror-Report (Alpha)",
+    "subtitle": "Werte auf einer relativen 0–100-Skala – nur zur Orientierung.",
+    "note": "Hinweis: Alpha zeigt ein Basisprofil. Für personalisierte Trainingspläne, Tracking und tiefere Einsichten auf Beta / Pro upgraden."
   },
   "cta": {
-    "beta": "TODO(zh:cta.beta)",
-    "learnMore": "TODO(zh:cta.learnMore)",
-    "contact": "TODO(zh:cta.contact)"
+    "beta": "Für Trainingspläne auf Beta upgraden",
+    "learnMore": "Mehr über Mirror",
+    "contact": "Team kontaktieren"
   },
-  "q1": {
-    "text": "TODO(zh:q1.text)",
-    "a": "TODO(zh:q1.a)",
-    "b": "TODO(zh:q1.b)",
-    "c": "TODO(zh:q1.c)",
-    "d": "TODO(zh:q1.d)"
-  },
-  "q2": {
-    "text": "TODO(zh:q2.text)",
-    "a": "TODO(zh:q2.a)",
-    "b": "TODO(zh:q2.b)",
-    "c": "TODO(zh:q2.c)",
-    "d": "TODO(zh:q2.d)"
-  },
-  "q3": {
-    "text": "TODO(zh:q3.text)",
-    "a": "TODO(zh:q3.a)",
-    "b": "TODO(zh:q3.b)",
-    "c": "TODO(zh:q3.c)",
-    "d": "TODO(zh:q3.d)"
-  },
-  "q4": {
-    "text": "TODO(zh:q4.text)",
-    "a": "TODO(zh:q4.a)",
-    "b": "TODO(zh:q4.b)",
-    "c": "TODO(zh:q4.c)",
-    "d": "TODO(zh:q4.d)"
-  },
-  "q5": {
-    "text": "TODO(zh:q5.text)",
-    "a": "TODO(zh:q5.a)",
-    "b": "TODO(zh:q5.b)",
-    "c": "TODO(zh:q5.c)",
-    "d": "TODO(zh:q5.d)"
-  },
-  "q6": {
-    "text": "TODO(zh:q6.text)",
-    "a": "TODO(zh:q6.a)",
-    "b": "TODO(zh:q6.b)",
-    "c": "TODO(zh:q6.c)",
-    "d": "TODO(zh:q6.d)"
-  },
-  "q7": {
-    "text": "TODO(zh:q7.text)",
-    "a": "TODO(zh:q7.a)",
-    "b": "TODO(zh:q7.b)",
-    "c": "TODO(zh:q7.c)",
-    "d": "TODO(zh:q7.d)"
-  },
-  "q8": {
-    "text": "TODO(zh:q8.text)",
-    "a": "TODO(zh:q8.a)",
-    "b": "TODO(zh:q8.b)",
-    "c": "TODO(zh:q8.c)",
-    "d": "TODO(zh:q8.d)"
-  },
-  "q9": {
-    "text": "TODO(zh:q9.text)",
-    "a": "TODO(zh:q9.a)",
-    "b": "TODO(zh:q9.b)",
-    "c": "TODO(zh:q9.c)",
-    "d": "TODO(zh:q9.d)"
-  },
-  "q10": {
-    "text": "TODO(zh:q10.text)",
-    "a": "TODO(zh:q10.a)",
-    "b": "TODO(zh:q10.b)",
-    "c": "TODO(zh:q10.c)",
-    "d": "TODO(zh:q10.d)"
-  }
+  "q1": { "text": "Bei einem völlig neuen komplexen Problem – was ist deine erste Reaktion?",
+    "a": "In Teilprobleme zerlegen und schrittweise analysieren", "b": "Hintergrund/Definitionen sammeln, semantische Grenzen setzen",
+    "c": "Ähnliche Erfahrungen abrufen und erst reflektieren", "d": "Schnell eine Richtung testen und iterieren" },
+  "q2": { "text": "Unter Zeitdruck tendierst du dazu:",
+    "a": "Regeln/Formeln für eine rationale Entscheidung anzuwenden", "b": "Mit Intuition Schlüssel-Muster/Trends zu erkennen",
+    "c": "Auf frühere Gespräche und Formulierungen zu stützen", "d": "Kurz innezuhalten, zu reflektieren, dann zu entscheiden" },
+  "q3": { "text": "Dein Umgang mit Risiko ist eher:",
+    "a": "Erst handeln, später justieren", "b": "Konsequenzen bewerten und Fehler vermeiden",
+    "c": "Vor-/Nachteile und Constraints sprachlich auflisten", "d": "Fälle vergleichen, um ein stabiles Muster zu finden" },
+  "q4": { "text": "Beim Lesen eines komplexen Reports ist dir am wichtigsten:",
+    "a": "Logische Beziehungen zwischen den Daten", "b": "Dahinterliegende Motive und Narrativ",
+    "c": "Chancen/Risiken durch Ausreißer oder Extreme", "d": "Klarheit/Konsistenz von Begriffen/Definitionen" },
+  "q5": { "text": "Du kommst am leichtesten in den Flow bei:",
+    "a": "Trends/Analogien/Strukturen erkennen", "b": "Ableiten, Beweisen und Deduktion",
+    "c": "Lesen, Ordnen und Kommunizieren", "d": "Review, Zusammenfassen und Optimieren" },
+  "q6": { "text": "Nach Abschluss einer Aufgabe wirst du eher:",
+    "a": "Learnings und nächste Schritte notieren", "b": "Sofort einen neuen Ansatz ausprobieren",
+    "c": "Die Strenge der Argumentationskette prüfen", "d": "Beobachten, ob sich das Gesamtmuster verändert hat" },
+  "q7": { "text": "Beim Erklären für andere nutzt du oft:",
+    "a": "Beispiele/Geschichten für das Verständnis", "b": "Formeln/Strukturen für die Quintessenz",
+    "c": "Skizzen/Diagramme, um Muster zu abstrahieren", "d": "Zuerst Fokus und Risiken des Gegenübers klären" },
+  "q8": { "text": "In einem neuen Feld startest du gewöhnlich mit:",
+    "a": "Charts/Beispielen, um Muster zu finden", "b": "Vokabular/Definitionen für einen semantischen Rahmen",
+    "c": "Reflexionsfragen zu Zielen/Constraints", "d": "Regeln/Tools für praxisnahes Lernen" },
+  "q9": { "text": "Kurz vor der Deadline tendierst du zu:",
+    "a": "Zuerst eine nutzbare Version liefern und iterieren", "b": "Zeit fürs Review nehmen, Wiederholungsfehler vermeiden",
+    "c": "Sicherstellen, dass die Logikkette lückenlos ist", "d": "Kommunikation polieren für Klarheit" },
+  "q10": { "text": "Dein bevorzugter Lernpfad ist:",
+    "a": "Theorie + Fälle, stetig voran", "b": "Learning-by-Doing mit Reflexion",
+    "c": "Sich herausfordern und Ungewissheit annehmen", "d": "Von Begriffen/Terminologie zur Wissensstruktur" }
 }
+

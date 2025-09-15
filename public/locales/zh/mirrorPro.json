@@ -1,10 +1,30 @@
 {
-  "title": "Gen-Cog Mirror · Pro 训练",
-  "subtitle": "高级认知：系统思维与战略敏感度",
-  "options": ["A 方案（系统优先）", "B 方案（战略优先）", "C 方案（协作优先）"],
-  "submit": "提交",
-  "reset": "重置",
-  "score": "版本：Pro | 得分：{{score}} / {{total}}",
-  "historyTitle": "Pro 训练画像"
+  "pro": {
+    "title": "Pro · 协同智能",
+    "description": "全面的协同智能方案 Basic ↔ Professional ↔ Premium",
+    "heading": "Pro Plan: 协同智能提升",
+    "subheading": "按个人 / 小团队 / 企业级需求选择适合方案",
+    "variants": {
+      "basic": "Basic",
+      "professional": "Professional",
+      "premium": "Premium"
+    },
+    "features": {
+      "aiCoachBasic": "AI 教练 · 基础对话",
+      "reportTrend": "基础画像与趋势报告",
+      "checkin": "每周 Check-in & 轻量任务",
+      "aiCoachPro": "AI 教练 · 深度追问和复盘",
+      "teamMap": "团队认知地图 & 协同洞察",
+      "kpiDashboard": "目标/过程/复盘 KPI 面板",
+      "playbooks": "策略沙盘与决策 Playbooks",
+      "securityCompliance": "合规 / 审计 / 数据隔离选项",
+      "prioritySupport": "优先支持 & SLA"
+    },
+    "cta": {
+      "basicStart": "开始体验 Basic",
+      "professionalStart": "申请 Professional 试用",
+      "premiumContact": "联系 Premium 团队"
+    }
+  }
 }
 

@@ -56,7 +56,7 @@ export default function LearnBetaPage() {
   return (
     <>
       <Head>
-        <title>{t("learnBeta:title")}</title>
+        <title>{String(t("learnBeta:title"))}</title>
       </Head>
 
       <main className="mx-auto max-w-3xl px-6 py-10">

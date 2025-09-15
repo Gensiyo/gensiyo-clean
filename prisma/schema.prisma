@@ -1,0 +1,43 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// 用户表
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  createdAt DateTime @default(now())
+
+  trainingProgress TrainingProgress[]
+}
+
+// 训练进度表
+model TrainingProgress {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  taskDate  DateTime
+  status    String   // "pending" | "completed"
+  data      Json?
+  createdAt DateTime @default(now())
+}
+
+// 报告表
+model Report {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  scores    Json
+  level     String
+  advice    String[]
+  createdAt DateTime @default(now())
+}
+

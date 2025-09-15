@@ -59,7 +59,7 @@ export default function MirrorEnterprisePage() {
   return (
     <>
       <Head>
-        <title>{t("mirrorEnterprise:title")}</title>
+        <title>{String(t("mirrorEnterprise:title"))}</title>
       </Head>
 
       <main className="mx-auto max-w-3xl px-6 py-10">

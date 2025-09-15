@@ -3,6 +3,11 @@
     "cta": "欢迎体验 <bold>Gen-Cog Mirror</bold>，开始你的认知之旅。"
   },
   "nav": {
-    "auth": "注册/登录"
+    "auth": {
+      "login": "登录",
+      "register": "注册", 
+      "logout": "退出"
+    }
   }
 }
+

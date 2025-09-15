@@ -1,0 +1,30 @@
+{
+  "title": "Mirror Alpha · Bericht",
+  "subtitle": "Dein Alpha-Kognitives Profil (Schnappschuss).",
+  "backToAlpha": "Zurück zu Alpha",
+  "noData": "Kein Alpha-Datensatz für diesen Bericht gefunden. Bitte wiederholen Sie den Test.",
+  "retake": "Alpha erneut durchführen",
+  "chartTitle": "Kognitives Radar-Diagramm (Alpha)",
+  "detailTitle": "Detailansicht der Dimensionen",
+  "exportPDF": "PDF herunterladen",
+  "pdfComing": "PDF-Export bald verfügbar.",
+  "goBeta": "Weiter zum Beta-Training",
+  "note": "Alpha ist ein Kognitions-Schnappschuss, kein Diagnosewerkzeug. Es liefert Hinweise für deine nächsten Trainingsschritte.",
+  "header": {
+    "id": "Bericht-ID: {{id}}",
+    "time": "Erstellt am: {{time}}"
+  },
+  "radar": { "title": "Dimensionsverteilung" },
+  "level": { "title": "Gesamtniveau" },
+  "scores": {
+    "title": "Punkte",
+    "logic": "Logische Analyse",
+    "verbal": "Sprachverständnis",
+    "pattern": "Mustererkennung",
+    "reflection": "Reflexionsfähigkeit",
+    "risk": "Risikoorientierung"
+  },
+  "advice": { "title": "Empfehlungen" },
+  "back": { "cta": "Zurück zu Mirror" }
+}
+

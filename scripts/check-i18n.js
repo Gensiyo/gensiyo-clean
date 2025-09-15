@@ -1,148 +1,73 @@
-// scripts/check-i18n.js
 const fs = require("fs");
 const path = require("path");
 
-const baseLang = "zh";
 const localesDir = path.join(__dirname, "../public/locales");
+const langs = ["zh", "en", "de"];
+const targetFile = "common.json";
 
-// 忽略规则：备份/临时文件或非 .json
-const ignoreFile = (filename) => {
-  if (!filename.endsWith(".json")) return true;
-  if (filename.endsWith(".json#")) return true;
-  if (filename.endsWith(".save")) return true;
-  if (filename.endsWith("~")) return true;
-  return false;
-};
-
-const isObject = (v) => v && typeof v === "object" && !Array.isArray(v);
-
-function readJsonSafe(file) {
+// 读取 JSON
+function loadJson(lang) {
+  const file = path.join(localesDir, lang, targetFile);
   try {
-    const raw = fs.readFileSync(file, "utf8");
-    return JSON.parse(raw);
-  } catch (e) {
-    return null;
-  }
-}
-
-function diffKeys(base, target, prefix = "", missing = [], extra = []) {
-  if (isObject(base)) {
-    const baseKeys = Object.keys(base);
-    const targetKeys = isObject(target) ? Object.keys(target) : [];
-
-    // 缺失
-    for (const k of baseKeys) {
-      const p = prefix ? `${prefix}.${k}` : k;
-      if (!(k in (target || {}))) {
-        missing.push(p);
-      } else {
-        diffKeys(base[k], target[k], p, missing, extra);
-      }
-    }
-
-    // 多余
-    for (const k of targetKeys) {
-      if (!(k in base)) {
-        const p = prefix ? `${prefix}.${k}` : k;
-        extra.push(p);
-      }
-    }
-  }
-  return { missing, extra };
-}
-
-function fillMissing(base, target) {
-  if (!isObject(target)) return base; // 直接用 base 覆盖（极端场景）
-  for (const k of Object.keys(base)) {
-    if (!(k in target)) {
-      target[k] = base[k];
-    } else if (isObject(base[k])) {
-      target[k] = fillMissing(base[k], target[k]);
-    }
-  }
-  return target;
-}
-
-const args = process.argv.slice(2);
-const doFix = args.includes("--fix");
-
-const langs = fs
-  .readdirSync(localesDir)
-  .filter((d) => fs.statSync(path.join(localesDir, d)).isDirectory());
-
-if (!langs.includes(baseLang)) {
-  console.error(`[ERROR] 基准语言目录缺失：${baseLang}`);
-  process.exit(1);
-}
-
-const baseDir = path.join(localesDir, baseLang);
-const baseFiles = fs
-  .readdirSync(baseDir)
-  .filter((f) => !ignoreFile(f))
-  .sort();
-
-let hasError = false;
-
-for (const lang of langs) {
-  if (lang === baseLang) continue;
-
-  const langDir = path.join(localesDir, lang);
-  // 确保目标语言目录存在
-  if (!fs.existsSync(langDir)) fs.mkdirSync(langDir, { recursive: true });
-
-  for (const f of baseFiles) {
-    const baseFile = path.join(baseDir, f);
-    const targetFile = path.join(langDir, f);
-
-    const baseJson = readJsonSafe(baseFile);
-    if (!isObject(baseJson)) {
-      console.warn(`[WARN] 基准语言无效 JSON: ${baseFile}`);
-      continue;
-    }
-
-    let targetJson = readJsonSafe(targetFile);
-    if (targetJson === null) {
-      if (doFix) {
-        // 不存在则直接复制
-        fs.writeFileSync(targetFile, JSON.stringify(baseJson, null, 2), "utf8");
-        console.warn(`⚠️  ${lang}/${f} 不存在，已创建`);
-      } else {
-        console.error(`❌ ${lang}/${f} 不存在或无效。`);
-        hasError = true;
-      }
-      continue;
-    }
-
-    const { missing, extra } = diffKeys(baseJson, targetJson);
-
-    if (missing.length) {
-      console.error(`❌ ${lang}/${f} 缺少 ${missing.length} 个 key:`);
-      missing.slice(0, 30).forEach((k) => console.error(`   - ${k}`));
-      if (missing.length > 30) console.error("   ...");
-
-      if (doFix) {
-        targetJson = fillMissing(baseJson, targetJson);
-        fs.writeFileSync(targetFile, JSON.stringify(targetJson, null, 2), "utf8");
-        console.log(`✅ 已补齐：${lang}/${f}`);
-      } else {
-        hasError = true;
-      }
-    }
-
-    if (extra.length) {
-      console.warn(`⚠️  ${lang}/${f} 多出 ${extra.length} 个 key（仅提示）`);
-    }
-  }
-}
-
-if (!doFix) {
-  if (hasError) {
-    console.error("\n❌ 检查发现缺失项。可运行：npm run i18n:fix 进行自动补齐。");
+    return JSON.parse(fs.readFileSync(file, "utf-8"));
+  } catch (err) {
+    console.error(`❌ Failed to load ${file}:`, err.message);
     process.exit(1);
-  } else {
-    console.log("\n✅ 所有语言文件与基准语言已对齐。");
   }
-} else {
-  console.log("\n✅ i18n 文件已补齐完成。");
 }
+
+// 提取 key 结构（递归）
+function extractKeys(obj, prefix = "") {
+  let keys = [];
+  for (const key in obj) {
+    const value = obj[key];
+    const pathKey = prefix ? `${prefix}.${key}` : key;
+    if (typeof value === "object" && !Array.isArray(value)) {
+      keys = keys.concat(extractKeys(value, pathKey));
+    } else if (Array.isArray(value)) {
+      value.forEach((v, i) => {
+        if (typeof v === "object") {
+          keys = keys.concat(extractKeys(v, `${pathKey}[${i}]`));
+        } else {
+          keys.push(`${pathKey}[${i}]`);
+        }
+      });
+    } else {
+      keys.push(pathKey);
+    }
+  }
+  return keys;
+}
+
+// 主函数
+function main() {
+  const allKeys = {};
+  langs.forEach((lang) => {
+    const json = loadJson(lang);
+    allKeys[lang] = extractKeys(json);
+  });
+
+  const baseLang = langs[0];
+  const baseKeys = allKeys[baseLang];
+  let ok = true;
+
+  langs.forEach((lang) => {
+    const missing = baseKeys.filter((k) => !allKeys[lang].includes(k));
+    const extra = allKeys[lang].filter((k) => !baseKeys.includes(k));
+    if (missing.length || extra.length) {
+      console.log(`⚠️  ${lang}/common.json 有差异:`);
+      if (missing.length) console.log("  缺失:", missing);
+      if (extra.length) console.log("  多余:", extra);
+      ok = false;
+    }
+  });
+
+  if (ok) {
+    console.log("✅ All i18n structures are consistent across zh/en/de.");
+  } else {
+    process.exit(1);
+  }
+}
+
+main();
 

@@ -1,76 +1,112 @@
 {
   "site": {
     "title": "Gensiyo",
-    "tagline": "Amplify your mind. Create your future."
+    "tagline": "Enhance Your Mind, Create Your Future",
+    "description": "Cognitive science-based personal development and enterprise solutions platform"
   },
+  
   "nav": {
-    "primary": [
-      {
-        "label": "Home",
-        "href": "/"
+    "primary": {
+      "home": "Home",
+      "about": "About",
+      "mirror": "Mirror",
+      "learn": "Learn",
+      "connect": "Connect",
+      "pricing": "Pricing"
+    },
+    
+    "dropdown": {
+      "mirror": {
+        "alpha": {
+          "label": "Alpha",
+          "desc": "Cognitive Awareness · Entry Assessment",
+          "badge": "Free"
+        },
+        "beta": {
+          "label": "Beta",
+          "desc": "Metacognitive Training · Daily Practice",
+          "badge": "Starter"
+        },
+        "pro": {
+          "label": "Pro", 
+          "desc": "AI Coach · Individual/Team Advanced",
+          "badge": "Core"
+        },
+        "enterprise": {
+          "label": "Enterprise",
+          "desc": "Organizational Intelligence · Compliance/Private",
+          "badge": "Enterprise"
+        }
       },
-      {
-        "label": "About",
-        "href": "/about"
+      
+      "learn": {
+        "school": {
+          "label": "Cognitive School",
+          "desc": "Systematic Courses & Learning Paths"
+        },
+        "creator": {
+          "label": "Creator Hub",
+          "desc": "Create & Share Cognitive Content"
+        }
       },
-      {
-        "label": "Products",
-        "href": "/products"
-      },
-      {
-        "label": "Community",
-        "href": "/community"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact"
+      
+      "connect": {
+        "sparks": {
+          "label": "Cognitive Sparks",
+          "desc": "Cognitive Sparks · Public Community"
+        },
+        "mylab": {
+          "label": "My Lab",
+          "desc": "Personal Cognitive Laboratory"
+        },
+        "profile": {
+          "label": "Profile",
+          "desc": "Cognitive Ability Profile"
+        },
+        "market": {
+          "label": "Market",
+          "desc": "Cognitive Tools & Resources Marketplace"
+        }
       }
-    ],
-    "dropdown": [
-      {
-        "title": "Products",
-        "items": [
-          {
-            "label": "Mirror",
-            "href": "/products/mirror"
-          },
-          {
-            "label": "Learn",
-            "href": "/products/learn"
-          },
-          {
-            "label": "Connect",
-            "href": "/products/connect"
-          }
-        ]
-      },
-      {
-        "title": "Account",
-        "items": [
-          {
-            "label": "Account",
-            "href": "/account"
-          },
-          {
-            "label": "Billing",
-            "href": "/billing"
-          }
-        ]
-      }
-    ],
-    "auth": [
-      {
-        "label": "Login",
-        "href": "/auth"
-      },
-      {
-        "label": "Sign Up",
-        "href": "/signup"
-      }
-    ]
+    }
+  },
+  
+  "auth": {
+    "sign_in": "Sign In",
+    "sign_up": "Sign Up",
+    "sign_out": "Sign Out"
+  },
+  
+  "footer": {
+    "company": {
+      "description": "Cognitive science-based personal development and enterprise solutions platform, helping individuals and organizations improve cognitive abilities and decision quality."
+    },
+    
+    "sections": {
+      "products": "Products",
+      "learn": "Learn",
+      "connect": "Connect", 
+      "company": "Company",
+      "legal": "Legal"
+    },
+    
+    "links": {
+      "about": "About Us",
+      "careers": "Careers",
+      "blog": "Blog",
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Service",
+      "contact": "Contact Us"
+    },
+    
+    "legal": {
+      "copyright": "© 2024 Gensiyo. All rights reserved."
+    }
+  },
+  
+  "common": {
+    "loading": "Loading...",
+    "home": "Go to Home"
   }
 }
+

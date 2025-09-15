@@ -1,0 +1,86 @@
+{
+  "meta": { "title": "Preise", "description": "Wähle den Plan, der zu deinem kognitiven Wachstum passt." },
+  "hero": {
+    "title": "Einfache Preise für jede kognitive Stufe",
+    "subtitle": "Von Bewusstsein bis Team-Intelligenz – starte kostenlos, wachse mit Pro, skaliere mit Enterprise."
+  },
+  "plans": {
+    "alpha": {
+      "name": "Alpha",
+      "tagline": "Bewusstsein (Kostenlos)",
+      "price": "Kostenlos",
+      "period": "",
+      "cta": "Kostenlos starten",
+      "features": ["Bewusstseins-Fragebogen", "Leichte Aufgaben & Profilbericht", "Basis-PDF-Export"]
+    },
+    "beta": {
+      "name": "Beta",
+      "tagline": "Starter",
+      "price": "€9",
+      "period": "/Monat",
+      "cta": "Starter holen",
+      "features": ["Tägliches metakognitives Training", "Echtzeit-Feedback-Dashboard", "Wöchentliche Zusammenfassung"]
+    },
+    "pro": {
+      "name": "Pro",
+      "tagline": "Kernabo",
+      "tiersLabel": "Pro-Stufen",
+      "tiers": {
+        "basic": {
+          "name": "Pro · Basic",
+          "price": "€29",
+          "period": "/Monat",
+          "cta": "Basic starten",
+          "tagline": "Fortgeschrittene Einzelne / Kleines Team",
+          "features": ["KI-Coach (Kern)", "Kognitive Karten (persönlich)", "Erweiterte Berichte (persönlich)"]
+        },
+        "professional": {
+          "name": "Pro · Professional",
+          "price": "€79",
+          "period": "/Monat",
+          "cta": "Professional starten",
+          "tagline": "Wachsende Teams",
+          "features": ["Alle Basic-Funktionen", "Team-Workspace & Rollen", "Geteilte kognitive Karten", "Priorisierte Insights"]
+        },
+        "premium": {
+          "name": "Pro · Premium",
+          "price": "€199",
+          "period": "/Monat",
+          "cta": "Premium starten",
+          "tagline": "Fortgeschrittene Teams / Abteilung",
+          "features": ["Alle Professional-Funktionen", "Governance & Audit", "Szenario-Sandbox", "Prioritäts-Support"]
+        }
+      }
+    },
+    "enterprise": {
+      "name": "Enterprise",
+      "tagline": "Individuell",
+      "price": "Individuell",
+      "period": "",
+      "cta": "Vertrieb kontaktieren",
+      "features": ["Org-Kognitionsprofile", "Entscheidungs-Reviews", "Strategische Sandbox", "SLA & Private Bereitstellung"]
+    }
+  },
+  "compare": {
+    "title": "Funktionsvergleich",
+    "alpha": "Alpha",
+    "beta": "Beta",
+    "pro": "Pro",
+    "enterprise": "Enterprise",
+    "rows": [
+      { "name": "Bewusstseins-Fragebogen", "alpha": "Ja", "beta": "Ja", "pro": "Ja", "enterprise": "Ja" },
+      { "name": "Tägliches Training", "alpha": "—", "beta": "Ja", "pro": "Ja", "enterprise": "Ja" },
+      { "name": "Echtzeit-Feedback", "alpha": "—", "beta": "Basis", "pro": "Erweitert", "enterprise": "Organisationsweit" },
+      { "name": "KI-Coach", "alpha": "—", "beta": "—", "pro": "Ja", "enterprise": "Ja" },
+      { "name": "Kognitive Karten", "alpha": "—", "beta": "—", "pro": "Persönlich/Team", "enterprise": "Org/Abt." },
+      { "name": "Governance & Audit", "alpha": "—", "beta": "—", "pro": "Premium", "enterprise": "Ja" },
+      { "name": "Private Bereitstellung", "alpha": "—", "beta": "—", "pro": "—", "enterprise": "Ja" }
+    ]
+  },
+  "faq": {
+    "title": "FAQ",
+    "q1": { "q": "Kann ich später wechseln?", "a": "Ja, Upgrade/Downgrade ist jederzeit möglich. Deine Daten bleiben sicher." },
+    "q2": { "q": "Gibt es eine kostenlose Testphase?", "a": "Alpha ist kostenlos. Pro-Stufen bieten Testzugang auf Anfrage." }
+  }
+}
+

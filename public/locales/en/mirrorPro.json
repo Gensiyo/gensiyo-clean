@@ -1,13 +1,36 @@
 {
-  "title": "Gen-Cog Mirror · Pro Training",
-  "subtitle": "Advanced cognition: Systems thinking & strategic sensitivity",
-  "options": [
-    "Option A (Systems-first)",
-    "Option B (Strategy-first)",
-    "Option C (Collaboration-first)"
-  ],
-  "submit": "Submit",
-  "reset": "Reset",
-  "score": "Version: Pro | Score: {{score}} / {{total}}",
-  "historyTitle": "Pro Training Profile"
+  "tiers": {
+    "pro": {
+      "name": "Pro",
+      "badge": "Core Subscription",
+      "desc": "AI coach for advanced growth across individuals and teams",
+      "variants": {
+        "basic": "Basic → Individual growth / small teams",
+        "professional": "Professional → Growing teams",
+        "premium": "Premium → Advanced teams / department-level"
+      }
+    }
+  },
+  "pro": {
+    "badge": {
+      "recommended": "Recommended"
+    },
+    "features": {
+      "aiCoach": "AI Coach · Core guidance",
+      "reportsBasic": "Foundational profile & trend reports",
+      "checkins": "Weekly check-ins & light training",
+      "aiCoachPlus": "AI Coach · Deep probing & retrospectives",
+      "teamMap": "Team cognitive maps & collaboration insights",
+      "kpis": "Goals / process / retrospective KPI dashboard",
+      "playbooks": "Strategy sandbox & decision playbooks",
+      "security": "Compliance / audit / data isolation options",
+      "sla": "Priority support & SLA"
+    },
+    "cta": {
+      "start": "Start",
+      "trial": "Request trial",
+      "contact": "Contact team"
+    }
+  }
 }
+

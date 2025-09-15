@@ -1,0 +1,30 @@
+{
+  "title": "Mirror Alpha · Report",
+  "subtitle": "Your Alpha cognitive snapshot (quick view).",
+  "backToAlpha": "Back to Alpha",
+  "noData": "No Alpha record found for this report. Please retake the assessment.",
+  "retake": "Retake Alpha",
+  "chartTitle": "Cognitive Radar Chart (Alpha)",
+  "detailTitle": "Dimension Details",
+  "exportPDF": "Download PDF",
+  "pdfComing": "PDF export coming soon.",
+  "goBeta": "Continue to Beta Training",
+  "note": "Alpha is a cognitive awareness snapshot, not a diagnostic tool. It provides hints for your next training steps.",
+  "header": {
+    "id": "Report ID: {{id}}",
+    "time": "Generated at: {{time}}"
+  },
+  "radar": { "title": "Dimension Distribution" },
+  "level": { "title": "Overall Level" },
+  "scores": {
+    "title": "Scores",
+    "logic": "Logical Analysis",
+    "verbal": "Verbal Comprehension",
+    "pattern": "Pattern Recognition",
+    "reflection": "Reflection Ability",
+    "risk": "Risk Orientation"
+  },
+  "advice": { "title": "Advice" },
+  "back": { "cta": "Back to Mirror" }
+}
+

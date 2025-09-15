@@ -1,11 +1,66 @@
 {
-  "title": "Gen-Cog Mirror",
-  "intro": "Ein leichtgewichtiger Check, um deine Kognitions- und Verhaltensmuster zu reflektieren.",
-  "start": "Assessment starten",
-  "cta": "Jetzt ausprobieren",
+  "hero": {
+    "title": "Gen-Cog Mirror™",
+    "subtitle": "Mehr als nur ein Projekt — eine kognitive Infrastruktur für die Zukunft. In einer Ära von Komplexität und Informationsüberflutung hilft dir Gen-Cog Mirror™, klar zu sehen, intelligent zu reagieren und sinnvoll zu kooperieren.",
+    "welcome": "🧠 Willkommen bei Gen-Cog Mirror™. Dies ist nicht nur der Start eines Tests, sondern der Einstieg in die kognitive Bewusstheit.",
+    "cta_start": "Bewusstsein starten",
+    "cta_mission": "Mission erfahren"
+  },
   "steps": {
-    "one": "Beantworte 10 kurze Fragen",
-    "two": "Erhalte deinen Spiegel-Report",
-    "three": "Konkrete nächste Schritte"
+    "title": "Von Bewusstsein zur Zusammenarbeit: Dein kognitiver Wachstumspfad",
+    "subtitle": "Erkenne, wie du denkst → Trainiere besseres Denken → Triff smartere Entscheidungen im Team",
+    "learn_more": "Mehr erfahren",
+    "alpha": { "icon": "🪞", "title": "Alpha · Bewusstsein", "desc": "Denkmuster und Verzerrungen erkennen, kognitives Profil erstellen." },
+    "beta":  { "icon": "🎯", "title": "Beta · Metakognitives Training", "desc": "Planen–Überwachen–Bewerten–Anpassen mit täglichen Mikroaufgaben und Feedback." },
+    "pro":   { "icon": "🤝", "title": "Pro/Enterprise · Kollektive Intelligenz", "desc": "KI-Coach, kognitive Karten, Teamprofile und strategische Reviews." }
+  },
+  "versions": {
+    "title": "Wähle die passende Mirror-Version",
+    "subtitle": "Von Selbsterkenntnis zur Organisationsintelligenz, Schritt für Schritt",
+    "alpha":      { "name": "Alpha", "badge": "Free", "desc": "Bewusstseins-Engine: Fragebogen + leichte Aufgaben + Profilbericht", "cta": "Starten" },
+    "beta":       { "name": "Beta", "badge": "Neu",  "desc": "Metakognitives Training: tägliche Aufgaben + Feedback + Wochenbericht", "cta": "Eintreten" },
+    "pro":        { "name": "Pro",  "badge": "Hot",  "desc": "KI-Coach + kognitive Karten + erweiterte Berichte", "cta": "Test anfragen" },
+    "enterprise": { "name": "Enterprise", "badge": "SLA", "desc": "Teamprofile + Entscheidungsreview + Strategie-Sandbox + SLA", "cta": "Unternehmensberatung" }
+  },
+  "roadmap": {
+    "title": "Mach mit",
+    "desc": "Die Ära, in der Kognition Produktivität ist, steht bevor. Unsere Vision ist ein vertrauenswürdiges dynamisches kognitives Ökosystem, das dein adaptives Upgrade unterstützt, dein Potenzial maximiert und dezentrale Innovationsexperimente ermöglicht.",
+    "cta": "Kostenlos testen"
+  },
+  "path": {
+    "title": "Mirror Entwicklungsroute",
+    "subtitle": "Von Alpha-Bewusstsein, über Beta-Training, bis hin zu Pro und Enterprise Zusammenarbeit.",
+    "cta": { "view": "Ansehen" }
+  },
+  "tiers": {
+    "alpha": {
+      "name": "Alpha",
+      "badge": "Free",
+      "desc": "Bewusstsein — Fragebogen / Basisbewertung",
+      "path": "Kognitives Bewusstsein"
+    },
+    "beta": {
+      "name": "Beta",
+      "badge": "Starter",
+      "desc": "Stabilitätstest / Lernen — Fortgeschrittene Aufgaben + tägliche Praxis",
+      "path": "Stabilitätstest / Lernen"
+    },
+    "pro": {
+      "name": "Pro",
+      "badge": "Kernabo",
+      "desc": "KI-Coach / Individuelle & Team-Entwicklung",
+      "variants": {
+        "basic": "Basic → Individuelles Wachstum / Kleine Teams",
+        "professional": "Professional → Wachsende Teams",
+        "premium": "Premium → Fortgeschrittene Teams / Abteilungen"
+      }
+    },
+    "enterprise": {
+      "name": "Enterprise",
+      "badge": "Maßgeschneidert",
+      "desc": "Organisationsintelligenz / Compliance / Private Bereitstellung",
+      "path": "Organisationsintelligenz / Compliance / Private Bereitstellung"
+    }
   }
 }
+

@@ -1,31 +1,28 @@
-/* src/styles/globals.css */
-/* 引入 Tailwind v4 */
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-/* 设计令牌（品牌色 / 阴影） */
-:root {
-  --color-brand-50:  #f5f9ff;
-  --color-brand-100: #e0efff;
-  --color-brand-200: #b8dbff;
-  --color-brand-300: #8ec6ff;
-  --color-brand-400: #5baaff;
-  --color-brand-500: #2a8fff;
-  --color-brand-600: #006ae6; /* 常用主色 */
-  --color-brand-700: #0052b4; /* 悬停色 */
-  --shadow-card: 0 6px 24px rgba(0,0,0,0.06);
+/* 确保浏览器在亮色和暗色模式下切换时使用正确配色 */
+:root { 
+  color-scheme: light dark; 
 }
 
-/* 组件化工具类（用任意值语法，避免“未知工具类”） */
-.card {
-  @apply rounded-2xl border border-gray-100 bg-white shadow-[var(--shadow-card)];
-}
-.btn-primary {
-  @apply inline-flex items-center justify-center rounded-xl px-4 py-2 font-semibold text-white;
-  background-color: var(--color-brand-600);
-}
-.btn-primary:hover { background-color: var(--color-brand-700); }
+/* 自定义全局基线样式 */
+@layer base {
+  body {
+    @apply bg-white text-gray-900 dark:bg-gray-950 dark:text-gray-100;
+  }
 
-/* 页面基础 */
-html, body, #__next { height: 100%; }
-body { @apply bg-white text-gray-900 antialiased; }
+  p, li, small {
+    @apply text-gray-700 dark:text-gray-300;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-gray-900 dark:text-gray-50;
+  }
+
+  a {
+    @apply text-blue-600 dark:text-blue-400 hover:underline;
+  }
+}
 

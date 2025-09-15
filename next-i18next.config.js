@@ -1,11 +1,13 @@
-// next-i18next.config.js
 module.exports = {
   i18n: {
-    locales: ['zh', 'en', 'de'],
-    defaultLocale: 'zh',
-    localeDetection: false
+    defaultLocale: 'en',
+    locales: ['en', 'zh', 'de'],
+    localeDetection: false,
   },
-  defaultNS: 'common',
-  ns: ['common', 'footer', 'home', 'about', 'products', 'pricing', 'community', 'auth', 'mirrorAlpha']
+  fallbackLng: 'en',
+
+  reloadOnPrerender: process.env.NODE_ENV === 'development',
+  localePath: 'public/locales',
 };
+
 
