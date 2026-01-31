@@ -1,4 +1,12 @@
-function Hero() {
+"use client";
+
+import Image from "next/image";
+import { useTranslation } from "react-i18next";
+
+
+
+
+export default function Hero() {
   const { t } = useTranslation("home");
   return (
     <section className="relative text-center py-16">

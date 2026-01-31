@@ -80,7 +80,7 @@ export default function Header({
 
         {/* 右：功能按钮 */}
         <div className="flex items-center gap-3">
-          {showThemeToggle && <ThemeToggle variant="icon" size="md" aria-label="Toggle theme" />}
+          {showThemeToggle && <ThemeToggle aria-label="Toggle theme" />}
 
           <AdvancedLanguageSwitcher
             variant="dropdown"

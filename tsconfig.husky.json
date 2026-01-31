@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "exclude": [
+    "backup",
+    "backup_pages",
+    "backup_mw",
+    ".next",
+    "node_modules"
+  ]
+}

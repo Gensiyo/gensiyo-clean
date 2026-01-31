@@ -1,4 +1,9 @@
-function FinalBanner() {
+"use client";
+
+import Image from "next/image";
+import { useTranslation } from "react-i18next";
+
+export default function FinalBanner() {
   const { t } = useTranslation("home");
   return (
     <section className="text-center py-16">

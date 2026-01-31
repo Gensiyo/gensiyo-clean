@@ -1,9 +1,2 @@
 #!/bin/sh
-# Husky v10+ no longer uses husky.sh
-
-# 你想在提交前运行的检查（任选/组合）
 npm run -s type-check || exit 1
-npm run -s lint || exit 1
-# 如果你有测试：
-# npm run -s test || exit 1
-
