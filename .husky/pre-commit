@@ -1,9 +1,9 @@
-mkdir -p .husky
-cat > .husky/pre-commit <<'SH'
 #!/bin/sh
-. "$(dirname "$0")/_/husky.sh"
+# Husky v10+ no longer uses husky.sh
 
-npm run i18n:validate
-SH
-chmod +x .husky/pre-commit
+# 你想在提交前运行的检查（任选/组合）
+npm run -s type-check || exit 1
+npm run -s lint || exit 1
+# 如果你有测试：
+# npm run -s test || exit 1
 

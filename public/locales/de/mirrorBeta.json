@@ -1,12 +1,37 @@
 {
-  "title": "Gen-Cog Mirror · Beta Training",
-  "subtitle": "Fortgeschrittene Kognition: Systemdenken & Strategische Sensibilität",
-  "options": [
-    "A",
-    "B",
-    "C"
-  ],
-  "submit": "Absenden",
-  "reset": "Erneut versuchen",
-  "score": "Version: Beta | Punktzahl: {{score}} / {{total}}"
+  "title": "Willkommen in deinem Raum für kognitives Wachstum",
+  "subtitle": "Du bist im Gen-Cog Mirror™ Beta – einer Plattform für kognitive Evolution.",
+  "hero": {
+    "heading": "Willkommen in deinem Raum für kognitives Wachstum",
+    "pitch": "Hier trainierst du Metakognition, machst Feedback klar und verwandelst Zusammenarbeit in Intelligenz.",
+    "experience": "Hier erlebst du:"
+  },
+  "features": {
+    "meta": {
+      "title": "Metakognitives Training",
+      "desc": "Tägliche Aufgaben zum Planen–Überwachen–Bewerten–Anpassen deines Denkens."
+    },
+    "dashboard": {
+      "title": "Kognitives Feedback-Dashboard",
+      "desc": "Verfolge dein Wachstum in Echtzeit und erkenne Denkmuster."
+    },
+    "path": {
+      "title": "Personalisierter Wachstumspfad",
+      "desc": "Empfehlungen passend zu deinem Profil für effektives Training."
+    },
+    "community": {
+      "title": "Community-Kollaboration",
+      "desc": "Erkenntnisse teilen, Peer-Review betreiben und gemeinsam wachsen."
+    }
+  },
+  "motivation": {
+    "title": "Dein kognitives Wachstum beginnt heute",
+    "body": "Jedes Training formt dein Denken neu.\nJede Reflexion weckt Bewusstheit.\nJede Feedback-Schleife ist der Start der Evolution."
+  },
+  "cta": {
+    "startToday": "Heutiges Training starten",
+    "learnMirror": "Mehr über Mirror",
+    "note": "Du erledigst keine Aufgabe – du gestaltest deine Denkweise neu."
+  }
 }
+

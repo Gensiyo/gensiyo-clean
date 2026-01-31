@@ -1,11 +1,11 @@
 {
   "hero": {
-    "aria": "Homepage Hero",
+    "aria": "Gensiyo hero banner",
     "title": {
       "line1": "Maximize Cognitive Potential",
-      "line2": "Build the Cognitive Economy™"
+      "line2": "Build the Cognitive Economy™ Together"
     },
-    "subtitle": "Gensiyo™ — General System of Intelligent Understanding and Orchestration. Gen–DCE–OS™: A Dynamic Cognitive Economic Operating System for Human-AI Co-Evolution and Decentralized Innovation.",
+    "desc": "Gensiyo™ — A Universal Intelligence Understanding & Collaboration System\nGen–DCE–OS™: a Dynamic Cognitive Economy Operating System for human–AI co-evolution and decentralized innovation.",
     "cta": {
       "primary": "Get Started",
       "secondary": "Learn More"
@@ -13,18 +13,58 @@
   },
   "features": {
     "framework": {
+      "alt": "Cognitive framework illustration",
       "title": "Cognitive Framework",
-      "desc": "Structure your thinking, surface assumptions, and align actions with your goals.",
-      "alt": "Cognitive Framework Diagram"
+      "desc": "A structured framework for thinking, learning, and collaboration.",
+      "points": {
+        "p1": "Systematic cognitive models and methodologies",
+        "p2": "Trackable learning and growth paths",
+        "p3": "AI-assisted cognition tools"
+      },
+      "cta": "Explore the Framework"
     },
     "assessment": {
+      "alt": "Assessment illustration",
       "title": "Mirror Assessment",
-      "desc": "Map preferences and blind spots — get personalized insights to grow with intention.",
-      "alt": "Mirror Assessment Preview"
+      "desc": "A quick entry test for cognitive awareness.",
+      "roadmapTitle": "Gen-Cog Mirror™ Product Roadmap",
+      "stages": {
+        "alpha": "ALPHA — Lightweight self-assessment MVP",
+        "beta": "BETA — Interactive metacognition training",
+        "pro": "PRO — AI cognitive coach & mapping",
+        "enterprise": "ENTERPRISE — Team cognition & strategy planning"
+      },
+      "cta": "Start Assessment"
+    }
+  },
+  "final": {
+    "title": "Cognition is Productivity™",
+    "subtitle": "Try for free and join the future of the Cognitive Economy",
+    "body": "Here, personal growth and creator monetization reinforce each other to co-build a decentralized cognitive economy.",
+    "cards": {
+      "learn": { "title": "Learn & Grow", "desc": "Personalized cognitive training, skill expansion, growth tracking" },
+      "publish": { "title": "Publish Courses & Reports", "desc": "Share expertise and turn it into value" },
+      "lab": { "title": "Run Innovation Experiments", "desc": "Design, test, and co-create new solutions" },
+      "brand": { "title": "Build Your Personal Brand", "desc": "Showcase achievements and shape your cognitive identity" }
+    },
+    "cta": {
+      "freeTrial": "Free Trial",
+      "signup": "Sign Up",
+      "contact": "Contact Us"
+    }
+  },
+  "eco": {
+    "title": "Gensiyo Cognitive Economy Operating System",
+    "desc": "A complete ecosystem for cognitive enhancement, learning growth, innovation experiments, and talent collaboration.",
+    "cards": {
+      "mirror": { "title": "GEN-COG MIRROR™", "subtitle": "Core Engine", "desc": "Cognitive mapping & self-awareness engine" },
+      "learn": { "title": "GEN-LEARN™", "subtitle": "Learning & Growth", "desc": "Platform for learning and growth" },
+      "lab": { "title": "GEN-LAB™", "subtitle": "Innovation Experiments", "desc": "Innovation laboratory" },
+      "connect": { "title": "GEN-CONNECT™", "subtitle": "Collaborate & Talent", "desc": "Collaboration and talent network" }
     }
   },
   "banner": {
-    "cta": "Start Your Journey"
+    "cta": "Free Trial"
   }
 }
 

@@ -1,12 +1,37 @@
 {
-  "title": "Gen-Cog Mirror · Beta Training",
-  "subtitle": "Advanced Cognition: Systems Thinking & Strategic Sensitivity",
-  "options": [
-    "A",
-    "B",
-    "C"
-  ],
-  "submit": "Submit",
-  "reset": "Try Again",
-  "score": "Version: Beta | Score: {{score}} / {{total}}"
+  "title": "Welcome to Your Cognitive Growth Space",
+  "subtitle": "You’ve entered Gen-Cog Mirror™ Beta — a platform designed for cognitive evolution.",
+  "hero": {
+    "heading": "Welcome to Your Cognitive Growth Space",
+    "pitch": "This is where metacognition is trained, feedback becomes clarity, and collaboration becomes intelligence.",
+    "experience": "Here you will experience:"
+  },
+  "features": {
+    "meta": {
+      "title": "Metacognitive Training",
+      "desc": "Daily tasks to plan–monitor–evaluate–adjust your thinking."
+    },
+    "dashboard": {
+      "title": "Cognitive Feedback Dashboard",
+      "desc": "Track your growth in real time and surface thinking patterns."
+    },
+    "path": {
+      "title": "Personalized Growth Path",
+      "desc": "Recommendations tailored to your profile for effective training."
+    },
+    "community": {
+      "title": "Community Collaboration",
+      "desc": "Share insights, do peer review, and evolve together."
+    }
+  },
+  "motivation": {
+    "title": "Your cognitive growth starts today",
+    "body": "Each training reshapes how you think.\nEach reflection awakens awareness.\nEach feedback loop is the start of evolution."
+  },
+  "cta": {
+    "startToday": "Start Today’s Training",
+    "learnMirror": "Learn About Mirror",
+    "note": "You’re not completing a task — you’re reshaping your way of thinking."
+  }
 }
+

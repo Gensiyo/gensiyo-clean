@@ -1,43 +1,41 @@
 // prisma/schema.prisma
-
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "sqlite"   // 现在用本地 SQLite，后续换 Postgres 也很容易
   url      = env("DATABASE_URL")
 }
 
-// 用户表
 model User {
-  id        String   @id @default(cuid())
-  email     String   @unique
-  name      String?
-  createdAt DateTime @default(now())
+  id         String   @id @default(cuid())
+  email      String   @unique
+  name       String?
+  avatar     String?
+  role       String   @default("user")        // user | pro | enterprise | admin
+  plan       String   @default("free")        // free | pro | enterprise
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
 
-  trainingProgress TrainingProgress[]
+  // 反向关系，修复第二个错误
+  reports    Report[]
 }
 
-// 训练进度表
-model TrainingProgress {
-  id        String   @id @default(cuid())
-  userId    String
-  user      User     @relation(fields: [userId], references: [id])
-  taskDate  DateTime
-  status    String   // "pending" | "completed"
-  data      Json?
-  createdAt DateTime @default(now())
-}
-
-// 报告表
 model Report {
-  id        String   @id @default(cuid())
-  userId    String
-  user      User     @relation(fields: [userId], references: [id])
-  scores    Json
-  level     String
-  advice    String[]
-  createdAt DateTime @default(now())
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id])
+
+  // 原来是 String[] —— SQLite 不支持标量数组
+  // 方案 A：用 Json 存数组（最简单）
+  advice     Json     // 例如 ["建议 1", "建议 2"]
+
+  // 你原来已有 Json，保留
+  scores     Json
+
+  level      String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
 }
 

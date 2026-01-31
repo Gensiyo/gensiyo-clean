@@ -1,112 +1,96 @@
 {
   "site": {
     "title": "Gensiyo",
-    "tagline": "Enhance Your Mind, Create Your Future",
-    "description": "Cognitive science-based personal development and enterprise solutions platform"
+    "tagline": "Enhance your thinking, create your future.",
+    "description_short": "Gensiyo builds tools for the cognitive economy — from self-assessment to real collaboration.",
+    "copyright": "© 2025 Gensiyo. All rights reserved."
   },
-  
+
+  "social": {
+    "x": "𝕏",
+    "github": "GH"
+  },
+
   "nav": {
-    "primary": {
-      "home": "Home",
-      "about": "About",
-      "mirror": "Mirror",
-      "learn": "Learn",
-      "connect": "Connect",
-      "pricing": "Pricing"
-    },
-    
+    "primary": [
+      { "label": "Home", "href": "/" },
+      { "label": "About", "href": "/about" },
+      { "label": "Mirror", "href": "/mirror" },
+      { "label": "Learn", "href": "/learn" },
+      { "label": "Connect", "href": "/connect" },
+      { "label": "Pricing", "href": "/pricing" }
+    ],
+    "auth": [
+      { "label": "Sign in", "href": "/auth/signin" },
+      { "label": "Sign up", "href": "/auth/signup" }
+    ],
     "dropdown": {
       "mirror": {
-        "alpha": {
-          "label": "Alpha",
-          "desc": "Cognitive Awareness · Entry Assessment",
-          "badge": "Free"
-        },
-        "beta": {
-          "label": "Beta",
-          "desc": "Metacognitive Training · Daily Practice",
-          "badge": "Starter"
-        },
-        "pro": {
-          "label": "Pro", 
-          "desc": "AI Coach · Individual/Team Advanced",
-          "badge": "Core"
-        },
-        "enterprise": {
-          "label": "Enterprise",
-          "desc": "Organizational Intelligence · Compliance/Private",
-          "badge": "Enterprise"
-        }
+        "alpha": { "label": "Alpha", "desc": "Cognitive awareness · Entry self-assessment" },
+        "beta": { "label": "Beta", "desc": "Metacognition training · Daily practice" },
+        "pro": { "label": "Pro", "desc": "AI coaching · Individual/Team" },
+        "enterprise": { "label": "Enterprise", "desc": "Organizational intelligence · Compliance/On-prem" }
       },
-      
       "learn": {
-        "school": {
-          "label": "Cognitive School",
-          "desc": "Systematic Courses & Learning Paths"
-        },
-        "creator": {
-          "label": "Creator Hub",
-          "desc": "Create & Share Cognitive Content"
-        }
+        "school": { "label": "Cognitive School", "desc": "Structured courses & paths" },
+        "creator": { "label": "Creator Hub", "desc": "Create & share cognitive content" }
       },
-      
       "connect": {
-        "sparks": {
-          "label": "Cognitive Sparks",
-          "desc": "Cognitive Sparks · Public Community"
-        },
-        "mylab": {
-          "label": "My Lab",
-          "desc": "Personal Cognitive Laboratory"
-        },
-        "profile": {
-          "label": "Profile",
-          "desc": "Cognitive Ability Profile"
-        },
-        "market": {
-          "label": "Market",
-          "desc": "Cognitive Tools & Resources Marketplace"
-        }
+        "sparks": { "label": "Cognitive Sparks", "desc": "Open community" },
+        "mylab": { "label": "My Lab", "desc": "Private workspace" },
+        "profile": { "label": "Profile", "desc": "Cognitive profile" },
+        "market": { "label": "Market", "desc": "Cognitive marketplace" }
       }
     }
   },
-  
-  "auth": {
-    "sign_in": "Sign In",
-    "sign_up": "Sign Up",
-    "sign_out": "Sign Out"
-  },
-  
+
   "footer": {
-    "company": {
-      "description": "Cognitive science-based personal development and enterprise solutions platform, helping individuals and organizations improve cognitive abilities and decision quality."
+    "brand": {
+      "tagline": "Enhance your thinking, create your future."
     },
-    
-    "sections": {
-      "products": "Products",
-      "learn": "Learn",
-      "connect": "Connect", 
-      "company": "Company",
-      "legal": "Legal"
-    },
-    
-    "links": {
-      "about": "About Us",
-      "careers": "Careers",
-      "blog": "Blog",
-      "privacy": "Privacy Policy",
-      "terms": "Terms of Service",
-      "contact": "Contact Us"
-    },
-    
-    "legal": {
-      "copyright": "© 2024 Gensiyo. All rights reserved."
+    "company_desc": "Gensiyo builds tools for the cognitive economy — from self-assessment to real collaboration.",
+    "legal": "© 2025 Gensiyo. All rights reserved.",
+    "columns": [
+      {
+        "title": "Products",
+        "items": [
+          { "label": "Mirror", "href": "/mirror" },
+          { "label": "Learn", "href": "/learn" },
+          { "label": "Connect", "href": "/connect" }
+        ]
+      },
+      {
+        "title": "Company",
+        "items": [
+          { "label": "About", "href": "/about" },
+          { "label": "Contact", "href": "/contact" },
+          { "label": "Pricing", "href": "/pricing" }
+        ]
+      },
+      {
+        "title": "Resources",
+        "items": [
+          { "label": "Blog", "href": "/blog" },
+          { "label": "Docs", "href": "/docs" },
+          { "label": "Sitemap", "href": "/sitemap" }
+        ]
+      },
+      {
+        "title": "Legal",
+        "items": [
+          { "label": "Privacy", "href": "/privacy" },
+          { "label": "Terms", "href": "/terms" },
+          { "label": "Cookies", "href": "/cookies" }
+        ]
+      }
+    ],
+    "newsletter": {
+      "title": "Newsletter",
+      "desc": "Get the latest cognitive insights and product updates",
+      "placeholder": "Enter your email",
+      "cta": "Subscribe",
+      "success": "Thanks for subscribing!"
     }
-  },
-  
-  "common": {
-    "loading": "Loading...",
-    "home": "Go to Home"
   }
 }
 

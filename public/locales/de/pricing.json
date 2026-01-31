@@ -1,172 +1,306 @@
 {
+  "meta": {
+    "title": "Preise",
+    "description": "Wählen Sie den richtigen Plan für Ihre kognitive Wachstumsreise."
+  },
   "hero": {
-    "title": "Einfache, transparente Preise",
-    "subtitle": "Von Einzelpersonen bis Teams. Klein starten, bei Bedarf skalieren.",
-    "note": "Alle Preise sind Beispiele. Die tatsächliche Abrechnung hängt von deinen Einstellungen ab."
+    "title": "Einfache Preise für jede Phase",
+    "subtitle": "Vom Bewusstsein zur organisatorischen Intelligenz — kostenlos starten, mit Pro beschleunigen, mit Enterprise skalieren.",
+    "note": "Alle Preise sind Beispiele. Die tatsächliche Abrechnung basiert auf Ihrer Kontokonfiguration."
   },
   "billing": {
     "monthly": "/ Monat",
-    "yearly": "/ Jahr (rabattiert)",
-    "monthlyShort": "Monatlich",
-    "yearlyShort": "Jährlich",
-    "save20": "(20% sparen)"
+    "yearly": "/ Jahr",
+    "monthlyLabel": "Monatlich",
+    "yearlyLabel": "Jährlich",
+    "save20": "20% sparen"
   },
   "labels": {
-    "mostPopular": "Am beliebtesten"
+    "free": "Kostenlos",
+    "mostPopular": "Am beliebtesten",
+    "custom": "Individuell",
+    "contactSales": "Vertrieb kontaktieren"
   },
-  "plans": {
-    "starter": {
-      "name": "Starter",
-      "subtitle": "Für immer kostenlos",
-      "price": "Free",
-      "cta": "Loslegen",
-      "highlights": [
-        "Basis-Mirror-Bewertung",
-        "Gen-Learn Testzugang",
-        "Persönlicher Bereich & Fortschritt",
-        "Community nur lesend"
-      ],
-      "limits": [
-        "3 Bewertungen/Monat",
-        "Basis-AI-Assistent"
-      ]
+
+  "products": {
+    "mirror": {
+      "name": "Spiegel",
+      "tagline": "Kognitive Verbesserungsreise",
+      "plans": {
+        "alpha": {
+          "name": "Alpha",
+          "tagline": "Kognitives Bewusstsein",
+          "badge": "Kostenlos",
+          "price": "Kostenlos",
+          "period": "",
+          "cta": "Kostenlos starten",
+          "description": "Einstiegs-Selbsteinschätzung für kognitives Bewusstsein",
+          "features": [
+            "Fragebogen zum kognitiven Bewusstsein",
+            "Basis-Aufgaben & Profilbericht",
+            "PDF-Export"
+          ],
+          "limits": ["3 Bewertungen/Monat", "Community nur lesen"]
+        },
+        "beta": {
+          "name": "Beta",
+          "tagline": "Metakognitives Training",
+          "badge": "Starter",
+          "price": "€9",
+          "priceYearly": "€86",
+          "period": "/Monat",
+          "cta": "Jetzt starten",
+          "description": "Tägliches metakognitives Training mit Echtzeit-Feedback",
+          "features": [
+            "Tägliches metakognitives Training",
+            "Echtzeit-Feedback-Dashboard",
+            "Wöchentliche Wachstumszusammenfassung",
+            "Basis-KI-Assistent"
+          ],
+          "limits": ["30 Bewertungen/Monat", "E-Mail-Support"]
+        },
+        "pro": {
+          "name": "Pro",
+          "tagline": "KI-gestütztes Wachstum",
+          "badge": "Am beliebtesten",
+          "description": "Erweiterte kognitive Verbesserung mit KI-Coach",
+          "tiersLabel": "Pro-Stufen",
+          "tiers": {
+            "basic": {
+              "name": "Pro · Basic",
+              "tagline": "Individuell / Kleine Teams",
+              "price": "€29",
+              "priceYearly": "€279",
+              "period": "/Monat",
+              "cta": "Basic starten",
+              "features": [
+                "Alle Beta-Funktionen",
+                "KI-Kognitiv-Coach (Kern)",
+                "Persönliche kognitive Karte",
+                "Erweiterte persönliche Berichte",
+                "Unbegrenzte Bewertungen"
+              ],
+              "idealFor": "1-3 Benutzer"
+            },
+            "professional": {
+              "name": "Pro · Professional",
+              "tagline": "Wachsende Teams",
+              "price": "€89",
+              "priceYearly": "€859",
+              "period": "/Monat",
+              "cta": "Professional starten",
+              "features": [
+                "Alle Basic-Funktionen",
+                "Team-Workspace & Rollen",
+                "Gemeinsame kognitive Karten",
+                "Prioritäts-Einblicke",
+                "Team-Analysen"
+              ],
+              "idealFor": "4-10 Benutzer"
+            },
+            "premium": {
+              "name": "Pro · Premium",
+              "tagline": "Fortgeschrittene Teams / Abteilungen",
+              "price": "€219",
+              "priceYearly": "€2,109",
+              "period": "/Monat",
+              "cta": "Premium starten",
+              "features": [
+                "Alle Professional-Funktionen",
+                "Governance & Audit-Protokolle",
+                "Szenario-Sandbox",
+                "Prioritäts-Support",
+                "Benutzerdefinierte Integrationen"
+              ],
+              "idealFor": "10-50 Benutzer"
+            }
+          }
+        },
+        "enterprise": {
+          "name": "Enterprise",
+          "tagline": "Organisatorische Intelligenz",
+          "badge": "Individuell",
+          "price": "Individuell",
+          "period": "",
+          "cta": "Vertrieb kontaktieren",
+          "description": "Maßgeschneiderte Lösungen für große Organisationen",
+          "features": [
+            "Team-Kognitive Profilerstellung",
+            "Strategische Entscheidungswiederholung",
+            "Strategie-Sandbox-System",
+            "SLA & Private Bereitstellung",
+            "SSO/SCIM-Integration",
+            "Dedizierter Success Manager"
+          ],
+          "scaleGuide": {
+            "small": {
+              "range": "50-200 Benutzer",
+              "priceRange": "€5.000-10.000/Monat",
+              "description": "Abteilungsbereitstellung"
+            },
+            "medium": {
+              "range": "200-1.000 Benutzer",
+              "priceRange": "€15.000-50.000/Monat",
+              "description": "Mehrere Abteilungen oder mittelgroße Organisation"
+            },
+            "large": {
+              "range": "1.000+ Benutzer",
+              "priceRange": "Individuelle Preisgestaltung",
+              "description": "Unternehmensweite Bereitstellung mit vollständiger Anpassung"
+            }
+          }
+        }
+      }
     },
-    "pro": {
-      "name": "Pro",
-      "subtitle": "Tiefe persönliche Entwicklung",
-      "cta": "Upgrade auf Pro",
-      "highlights": [
-        "Vollständiger Mirror + Tracking",
-        "Erweiterte Lernpfade & Empfehlungen",
-        "Automatischer persönlicher Wissensgraph",
-        "AI-Reflexionscoach"
-      ],
-      "limits": [
-        "30 Bewertungen/Analysen pro Monat",
-        "Priorisierter E-Mail-Support"
-      ]
+    
+    "learn": {
+      "name": "Lernen",
+      "tagline": "Kognitive Lernplattform",
+      "plans": {
+        "school": {
+          "name": "Schule",
+          "tagline": "Strukturierte Lernpfade",
+          "badge": "Kostenlose Testversion",
+          "price": "€19",
+          "priceYearly": "€182",
+          "period": "/Jahr",
+          "cta": "Lernen beginnen",
+          "description": "Zugang zu strukturierten kognitiven Kursen und Lernpfaden",
+          "features": [
+            "Vollständiger Kursbibliothekszugang",
+            "Lernfortschrittsverfolgung",
+            "Zertifikate",
+            "Community-Foren"
+          ]
+        },
+        "creator": {
+          "name": "Creator Center",
+          "tagline": "Inhaltserstellungs-Suite",
+          "badge": "Professionell",
+          "price": "€129",
+          "priceYearly": "€1,239",
+          "period": "/Monat",
+          "cta": "Creator werden",
+          "description": "Erstellen und monetarisieren Sie kognitive Inhalte",
+          "features": [
+            "Alle School-Funktionen",
+            "Kurserstellungstools",
+            "Inhaltsanalysen",
+            "Umsatzbeteiligung (70/30)",
+            "Creator-Community-Zugang",
+            "Prioritäts-Review & Veröffentlichung"
+          ],
+          "idealFor": "Content-Ersteller, Pädagogen, Trainer"
+        }
+      }
     },
-    "team": {
-      "name": "Team",
-      "subtitle": "Kognitive Ausrichtung für Teams",
-      "cta": "Vertrieb kontaktieren",
-      "highlights": [
-        "Team-Mirror & Präferenz-Insights",
-        "Zielabgleich & Aktionsboard",
-        "Geteilter Graph mit Zugriffskontrolle",
-        "AI-Kollaborationscoach"
-      ],
-      "limits": [
-        "ab 5 Mitgliedern",
-        "Customer Success Manager"
-      ]
-    },
-    "enterprise": {
-      "name": "Enterprise",
-      "subtitle": "Governance & Compliance",
-      "price": "Custom",
-      "cta": "Angebot anfordern",
-      "highlights": [
-        "Private/VPC-Bereitstellung",
-        "SSO/SCIM, Audit-Logs",
-        "Tiefgreifende Anpassung & API",
-        "SLA & White-Glove-Support"
-      ],
-      "limits": [
-        "Dedizierter technischer Support",
-        "Individuelle Verträge & Rechnungen"
-      ]
+
+    "connect": {
+      "name": "Verbinden",
+      "tagline": "Kognitive Kollaborationsplattform",
+      "plans": {
+        "free": {
+          "name": "Funken",
+          "tagline": "Community-Zugang",
+          "badge": "Kostenlos",
+          "price": "Kostenlos",
+          "period": "",
+          "cta": "Community beitreten",
+          "description": "Öffentliche kognitive Community",
+          "features": [
+            "Öffentliches Funken-Durchsuchen",
+            "Basis-Kommentierung",
+            "Profil-Showcase"
+          ]
+        },
+        "pro": {
+          "name": "Mein Labor Pro",
+          "tagline": "Privater Workspace",
+          "badge": "Add-on",
+          "price": "€29",
+          "period": "/Monat",
+          "cta": "Labor upgraden",
+          "description": "Erweiterte private Workspace-Funktionen",
+          "features": [
+            "Privater Labor-Workspace",
+            "Erweiterte Kollaborationstools",
+            "Projektmanagement",
+            "Dateifreigabe & Versionierung"
+          ],
+          "note": "Enthalten in Pro Professional und höher"
+        }
+      }
     }
   },
-  "compare": {
+
+  "comparison": {
     "title": "Funktionsvergleich",
-    "columns": {
-      "feature": "Funktion",
-      "starter": "Starter",
-      "pro": "Pro",
-      "team": "Team",
-      "enterprise": "Enterprise"
-    },
-    "included": "Enthalten",
-    "basic": "Basis",
-    "full": "Voll",
-    "team": "Team",
-    "enterprise": "Enterprise",
-    "optional": "Optional",
-    "sla": "SLA",
-    "support": "Support",
-    "rows": [
+    "subtitle": "Vergleichen Sie alle Pläne über Mirror, Learn und Connect hinweg",
+    "columns": ["Funktion", "Alpha", "Beta", "Pro Basic", "Pro Pro", "Pro Premium", "Enterprise"],
+    "categories": [
       {
-        "feature": "Gen-Cog Mirror Bewertung",
-        "starter": true,
-        "pro": true,
-        "team": true,
-        "enterprise": true
+        "name": "Mirror - Kognitive Bewertung",
+        "rows": [
+          {"feature": "Fragebogen zum kognitiven Bewusstsein", "alpha": true, "beta": true, "proBasic": true, "proPro": true, "proPremium": true, "enterprise": true},
+          {"feature": "Tägliches Training", "alpha": false, "beta": true, "proBasic": true, "proPro": true, "proPremium": true, "enterprise": true},
+          {"feature": "Echtzeit-Feedback", "alpha": false, "beta": "Basis", "proBasic": "Erweitert", "proPro": "Erweitert", "proPremium": "Erweitert", "enterprise": "Org-Ebene"},
+          {"feature": "KI-Kognitiv-Coach", "alpha": false, "beta": false, "proBasic": true, "proPro": true, "proPremium": true, "enterprise": true},
+          {"feature": "Kognitive Karten", "alpha": false, "beta": false, "proBasic": "Persönlich", "proPro": "Team", "proPremium": "Abteilung", "enterprise": "Org-weit"}
+        ]
       },
       {
-        "feature": "AI-Reflexionscoach",
-        "starter": false,
-        "pro": true,
-        "team": true,
-        "enterprise": true
+        "name": "Learn - Bildung",
+        "rows": [
+          {"feature": "Kursbibliothekszugang", "alpha": "Durchsuchen", "beta": "Durchsuchen", "proBasic": "Schule", "proPro": "Schule", "proPremium": "Schule", "enterprise": "Individuell"},
+          {"feature": "Creator-Tools", "alpha": false, "beta": false, "proBasic": "Add-on", "proPro": "Add-on", "proPremium": "Add-on", "enterprise": "Enthalten"}
+        ]
       },
       {
-        "feature": "Persönlicher Wissensgraph",
-        "starter": "Basis",
-        "pro": "Voll",
-        "team": "Team",
-        "enterprise": "Enterprise"
+        "name": "Connect - Zusammenarbeit",
+        "rows": [
+          {"feature": "Funken-Community", "alpha": "Lesen", "beta": "Teilnehmen", "proBasic": "Vollständig", "proPro": "Vollständig", "proPremium": "Vollständig", "enterprise": "Privat"},
+          {"feature": "Labor-Workspace", "alpha": false, "beta": false, "proBasic": "Basis", "proPro": "Erweitert", "proPremium": "Erweitert", "enterprise": "Individuell"}
+        ]
       },
       {
-        "feature": "Team-Kollaboration & Board",
-        "starter": false,
-        "pro": false,
-        "team": true,
-        "enterprise": true
-      },
-      {
-        "feature": "Private/VPC-Bereitstellung",
-        "starter": false,
-        "pro": false,
-        "team": false,
-        "enterprise": "Optional"
-      },
-      {
-        "feature": "SLA & dedizierter Support",
-        "starter": false,
-        "pro": false,
-        "team": "Support",
-        "enterprise": "SLA"
+        "name": "Support & Bereitstellung",
+        "rows": [
+          {"feature": "Governance & Audit", "alpha": false, "beta": false, "proBasic": false, "proPro": false, "proPremium": true, "enterprise": true},
+          {"feature": "Private Bereitstellung", "alpha": false, "beta": false, "proBasic": false, "proPro": false, "proPremium": false, "enterprise": true},
+          {"feature": "SLA", "alpha": false, "beta": false, "proBasic": false, "proPro": false, "proPremium": false, "enterprise": true}
+        ]
       }
-    ],
-    "fallback": [
-      "Mirror Bewertung",
-      "AI Coach",
-      "Wissensgraph",
-      "Teamkollaboration",
-      "VPC Bereitstellung",
-      "SLA & Support"
     ]
   },
+
   "faq": {
-    "title": "FAQ",
+    "title": "Häufig gestellte Fragen",
     "items": [
       {
-        "q": "Wie wird jährlich abgerechnet? Kann ich auf monatlich wechseln?",
-        "a": "Jährlich wird einmalig mit Rabatt berechnet; du kannst auf monatlich wechseln, wirksam zum nächsten Abrechnungszyklus."
+        "q": "Kann ich später den Plan wechseln?",
+        "a": "Ja, Sie können jederzeit upgraden oder downgraden. Ihre Daten werden sicher aufbewahrt."
       },
       {
-        "q": "Kann ich jederzeit kündigen?",
-        "a": "Ja. Der Zugriff bleibt bis zum Ende des aktuellen Abrechnungszeitraums bestehen."
+        "q": "Gibt es eine kostenlose Testversion?",
+        "a": "Alpha ist immer kostenlos. Pro-Pläne bieten eine 14-tägige Testversion. Kontaktieren Sie den Vertrieb für Enterprise-Tests."
       },
       {
-        "q": "Wie wird der Team-Preis berechnet?",
-        "a": "Basierend auf Mitgliedern mit Berechtigungen im Workspace; Viewer/Read-only nach Absprache."
+        "q": "Wie wird die jährliche Abrechnung berechnet?",
+        "a": "Jährliche Pläne werden im Voraus mit einem 20%-Rabatt abgerechnet. Sie können jederzeit zur monatlichen Abrechnung wechseln, wirksam im nächsten Abrechnungszeitraum."
       },
       {
-        "q": "Welche Integrationen bietet Enterprise?",
-        "a": "SSO/SCIM, private Bereitstellung, Audit-Logs und API-Integrationen. Kontaktiere den Vertrieb für Details."
+        "q": "Kann ich mein Abonnement kündigen?",
+        "a": "Ja. Nach der Kündigung können Sie die Funktionen bis zum Ende des aktuellen Abrechnungszeitraums weiterhin nutzen."
+      },
+      {
+        "q": "Wie werden Teammitglieder gezählt?",
+        "a": "Wir zählen aktive Mitglieder mit Workspace-Berechtigungen. Nur-Lese-Gäste können ausgehandelt werden."
+      },
+      {
+        "q": "Welche Integrationen unterstützt Enterprise?",
+        "a": "SSO/SCIM, private Bereitstellung, Audit-Protokolle und API-Integrationen. Kontaktieren Sie den Vertrieb für Details."
       }
     ]
   }
 }
+

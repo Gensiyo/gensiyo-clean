@@ -1,9 +1,37 @@
 {
-  "title": "Gen-Cog Mirror · Beta 训练",
-  "subtitle": "高级认知：系统思维与战略敏感度",
-  "options": ["A", "B", "C"],
-  "submit": "提交",
-  "reset": "再做一次",
-  "score": "版本：Beta | 得分：{{score}} / {{total}}"
+  "title": "欢迎来到你的认知成长空间",
+  "subtitle": "你已进入 Gen-Cog Mirror™ Beta，这是一个专为认知进化而设计的平台。",
+  "hero": {
+    "heading": "欢迎来到你的认知成长空间",
+    "pitch": "在这里，你将进行元认知训练，让反馈变得清晰，让协作沉淀为智能。",
+    "experience": "在这里，你将体验："
+  },
+  "features": {
+    "meta": {
+      "title": "元认知训练",
+      "desc": "每天一组任务，帮助你规划-监控-评估-调整你的思维方式。"
+    },
+    "dashboard": {
+      "title": "认知反馈仪表盘",
+      "desc": "实时追踪成长轨迹，洞察你的思维模式。"
+    },
+    "path": {
+      "title": "个性化成长路径",
+      "desc": "根据你的认知画像，推荐更适合你的训练策略。"
+    },
+    "community": {
+      "title": "社群协作机制",
+      "desc": "分享认知经验，参与同行评审，共同进化。"
+    }
+  },
+  "motivation": {
+    "title": "你的认知成长，从今天开始",
+    "body": "每一次训练，都是一次思维的重塑；\n每一次反思，都是一次认知的觉醒；\n每一次反馈，都是一次进化的起点。"
+  },
+  "cta": {
+    "startToday": "开始今日训练",
+    "learnMirror": "了解 Mirror",
+    "note": "你不是在完成任务，你是在重塑你的思维方式。"
+  }
 }
 

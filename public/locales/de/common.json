@@ -1,112 +1,96 @@
 {
   "site": {
     "title": "Gensiyo",
-    "tagline": "Erweitere deinen Verstand, erschaffe deine Zukunft",
-    "description": "Kognitionswissenschaftsbasierte persönliche Entwicklungs- und Unternehmenslösungsplattform"
+    "tagline": "Stärke dein Denken, gestalte deine Zukunft.",
+    "description_short": "Gensiyo entwickelt Tools für die kognitive Ökonomie – von Selbsttests bis zur echten Zusammenarbeit.",
+    "copyright": "© 2025 Gensiyo. Alle Rechte vorbehalten."
   },
-  
+
+  "social": {
+    "x": "𝕏",
+    "github": "GH"
+  },
+
   "nav": {
-    "primary": {
-      "home": "Startseite",
-      "about": "Über uns",
-      "mirror": "Mirror",
-      "learn": "Lernen",
-      "connect": "Verbinden",
-      "pricing": "Preise"
-    },
-    
+    "primary": [
+      { "label": "Start", "href": "/" },
+      { "label": "Über uns", "href": "/about" },
+      { "label": "Mirror", "href": "/mirror" },
+      { "label": "Learn", "href": "/learn" },
+      { "label": "Connect", "href": "/connect" },
+      { "label": "Preise", "href": "/pricing" }
+    ],
+    "auth": [
+      { "label": "Anmelden", "href": "/auth/signin" },
+      { "label": "Registrieren", "href": "/auth/signup" }
+    ],
     "dropdown": {
       "mirror": {
-        "alpha": {
-          "label": "Alpha",
-          "desc": "Kognitive Wahrnehmung · Einstiegsbewertung",
-          "badge": "Kostenlos"
-        },
-        "beta": {
-          "label": "Beta",
-          "desc": "Metakognitives Training · Tägliche Praxis",
-          "badge": "Starter"
-        },
-        "pro": {
-          "label": "Pro", 
-          "desc": "KI-Coach · Einzelpersonen/Teams Fortgeschritten",
-          "badge": "Kern"
-        },
-        "enterprise": {
-          "label": "Enterprise",
-          "desc": "Organisatorische Intelligenz · Compliance/Privat",
-          "badge": "Unternehmen"
-        }
+        "alpha": { "label": "Alpha", "desc": "Kognitives Bewusstsein · Einstiegstest" },
+        "beta": { "label": "Beta", "desc": "Metakognitives Training · Alltag" },
+        "pro": { "label": "Pro", "desc": "KI-Coaching · Individuum/Team" },
+        "enterprise": { "label": "Enterprise", "desc": "Organisationsintelligenz · Compliance/On-Prem" }
       },
-      
       "learn": {
-        "school": {
-          "label": "Kognitive Schule",
-          "desc": "Systematische Kurse & Lernpfade"
-        },
-        "creator": {
-          "label": "Creator Hub",
-          "desc": "Kognitive Inhalte erstellen & teilen"
-        }
+        "school": { "label": "Cognitive School", "desc": "Strukturierte Kurse & Pfade" },
+        "creator": { "label": "Creator Hub", "desc": "Inhalte erstellen & teilen" }
       },
-      
       "connect": {
-        "sparks": {
-          "label": "Kognitive Funken",
-          "desc": "Kognitive Funken · Öffentliche Gemeinschaft"
-        },
-        "mylab": {
-          "label": "Mein Labor",
-          "desc": "Persönliches kognitives Labor"
-        },
-        "profile": {
-          "label": "Profil",
-          "desc": "Kognitive Fähigkeitsprofil"
-        },
-        "market": {
-          "label": "Marktplatz",
-          "desc": "Kognitive Tools & Ressourcen Marktplatz"
-        }
+        "sparks": { "label": "Cognitive Sparks", "desc": "Offene Community" },
+        "mylab": { "label": "My Lab", "desc": "Privater Arbeitsbereich" },
+        "profile": { "label": "Profil", "desc": "Kognitives Profil" },
+        "market": { "label": "Markt", "desc": "Vorlagen & Tools" }
       }
     }
   },
-  
-  "auth": {
-    "sign_in": "Anmelden",
-    "sign_up": "Registrieren",
-    "sign_out": "Abmelden"
-  },
-  
+
   "footer": {
-    "company": {
-      "description": "Kognitionswissenschaftsbasierte persönliche Entwicklungs- und Unternehmenslösungsplattform, die Einzelpersonen und Organisationen hilft, kognitive Fähigkeiten und Entscheidungsqualität zu verbessern."
+    "brand": {
+      "tagline": "Stärke dein Denken, gestalte deine Zukunft."
     },
-    
-    "sections": {
-      "products": "Produkte",
-      "learn": "Lernen",
-      "connect": "Verbinden", 
-      "company": "Unternehmen",
-      "legal": "Rechtliches"
-    },
-    
-    "links": {
-      "about": "Über uns",
-      "careers": "Karriere",
-      "blog": "Blog",
-      "privacy": "Datenschutz",
-      "terms": "Nutzungsbedingungen",
-      "contact": "Kontakt"
-    },
-    
-    "legal": {
-      "copyright": "© 2024 Gensiyo. Alle Rechte vorbehalten."
+    "company_desc": "Gensiyo entwickelt Tools für die kognitive Ökonomie – von Selbsttests bis zur echten Zusammenarbeit.",
+    "legal": "© 2025 Gensiyo. Alle Rechte vorbehalten.",
+    "columns": [
+      {
+        "title": "Produkte",
+        "items": [
+          { "label": "Mirror", "href": "/mirror" },
+          { "label": "Learn", "href": "/learn" },
+          { "label": "Connect", "href": "/connect" }
+        ]
+      },
+      {
+        "title": "Unternehmen",
+        "items": [
+          { "label": "Über uns", "href": "/about" },
+          { "label": "Kontakt", "href": "/contact" },
+          { "label": "Preise", "href": "/pricing" }
+        ]
+      },
+      {
+        "title": "Ressourcen",
+        "items": [
+          { "label": "Blog", "href": "/blog" },
+          { "label": "Dokumente", "href": "/docs" },
+          { "label": "Sitemap", "href": "/sitemap" }
+        ]
+      },
+      {
+        "title": "Rechtliches",
+        "items": [
+          { "label": "Datenschutz", "href": "/privacy" },
+          { "label": "Nutzungsbedingungen", "href": "/terms" },
+          { "label": "Cookies", "href": "/cookies" }
+        ]
+      }
+    ],
+    "newsletter": {
+      "title": "Newsletter",
+      "desc": "Erhalte kognitive Insights und Produkt-Updates",
+      "placeholder": "E-Mail eingeben",
+      "cta": "Abonnieren",
+      "success": "Danke für dein Abo!"
     }
-  },
-  
-  "common": {
-    "loading": "Wird geladen...",
-    "home": "Zur Startseite"
   }
 }
 

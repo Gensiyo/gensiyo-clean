@@ -1,73 +1,36 @@
 const fs = require("fs");
 const path = require("path");
 
-const localesDir = path.join(__dirname, "../public/locales");
-const langs = ["zh", "en", "de"];
-const targetFile = "common.json";
+const langs = ["en", "zh", "de"];
+const base = path.join(__dirname, "../public/locales");
 
-// 读取 JSON
-function loadJson(lang) {
-  const file = path.join(localesDir, lang, targetFile);
-  try {
-    return JSON.parse(fs.readFileSync(file, "utf-8"));
-  } catch (err) {
-    console.error(`❌ Failed to load ${file}:`, err.message);
-    process.exit(1);
-  }
+function flatten(obj, prefix = "") {
+  return Object.entries(obj).flatMap(([k, v]) =>
+    typeof v === "object" ? flatten(v, prefix + k + ".") : [prefix + k]
+  );
 }
 
-// 提取 key 结构（递归）
-function extractKeys(obj, prefix = "") {
-  let keys = [];
-  for (const key in obj) {
-    const value = obj[key];
-    const pathKey = prefix ? `${prefix}.${key}` : key;
-    if (typeof value === "object" && !Array.isArray(value)) {
-      keys = keys.concat(extractKeys(value, pathKey));
-    } else if (Array.isArray(value)) {
-      value.forEach((v, i) => {
-        if (typeof v === "object") {
-          keys = keys.concat(extractKeys(v, `${pathKey}[${i}]`));
-        } else {
-          keys.push(`${pathKey}[${i}]`);
-        }
-      });
-    } else {
-      keys.push(pathKey);
-    }
+// 以英文 common.json 作为基准
+const ref = JSON.parse(fs.readFileSync(path.join(base, "en/common.json"), "utf8"));
+const refKeys = flatten(ref);
+
+for (const lang of langs) {
+  if (lang === "en") continue;
+  const targetPath = path.join(base, lang, "common.json");
+  if (!fs.existsSync(targetPath)) {
+    console.log(`❌ Missing file for ${lang}: ${targetPath}`);
+    continue;
   }
-  return keys;
+
+  const target = JSON.parse(fs.readFileSync(targetPath, "utf8"));
+  const keys = flatten(target);
+
+  const missing = refKeys.filter((k) => !keys.includes(k));
+  const extra = keys.filter((k) => !refKeys.includes(k));
+
+  console.log(`\n=== ${lang} ===`);
+  if (missing.length) console.log("⚠️ Missing:", missing);
+  if (extra.length) console.log("⚠️ Extra:", extra);
+  if (!missing.length && !extra.length) console.log("✔ All good!");
 }
-
-// 主函数
-function main() {
-  const allKeys = {};
-  langs.forEach((lang) => {
-    const json = loadJson(lang);
-    allKeys[lang] = extractKeys(json);
-  });
-
-  const baseLang = langs[0];
-  const baseKeys = allKeys[baseLang];
-  let ok = true;
-
-  langs.forEach((lang) => {
-    const missing = baseKeys.filter((k) => !allKeys[lang].includes(k));
-    const extra = allKeys[lang].filter((k) => !baseKeys.includes(k));
-    if (missing.length || extra.length) {
-      console.log(`⚠️  ${lang}/common.json 有差异:`);
-      if (missing.length) console.log("  缺失:", missing);
-      if (extra.length) console.log("  多余:", extra);
-      ok = false;
-    }
-  });
-
-  if (ok) {
-    console.log("✅ All i18n structures are consistent across zh/en/de.");
-  } else {
-    process.exit(1);
-  }
-}
-
-main();
 

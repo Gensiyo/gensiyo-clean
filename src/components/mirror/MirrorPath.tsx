@@ -1,6 +1,6 @@
 // src/components/mirror/MirrorPath.tsx
 import Link from "next/link";
-import { useTranslation } from "next-i18next";
+import { useTranslation } from "react-i18next";
 
 type TierKey = "alpha" | "beta" | "pro" | "enterprise";
 

@@ -1,167 +1,300 @@
 {
+  "meta": {
+    "title": "Pricing",
+    "description": "Choose the right plan for your cognitive growth journey."
+  },
   "hero": {
-    "title": "Simple, transparent pricing",
-    "subtitle": "From individuals to teams. Start small, scale when you need.",
-    "note": "All prices are examples. Final charge depends on your billing settings."
+    "title": "Simple Pricing for Every Stage",
+    "subtitle": "From awareness to organizational intelligence — start free, accelerate with Pro, scale with Enterprise.",
+    "note": "All prices are examples. Actual billing based on your account configuration."
   },
   "billing": {
     "monthly": "/ month",
-    "yearly": "/ year (discounted)",
-    "monthlyShort": "Monthly",
-    "yearlyShort": "Yearly",
-    "save20": "(save 20%)"
+    "yearly": "/ year",
+    "monthlyLabel": "Monthly",
+    "yearlyLabel": "Yearly",
+    "save20": "Save 20%"
   },
   "labels": {
-    "mostPopular": "Most popular"
+    "free": "Free",
+    "mostPopular": "Most Popular",
+    "custom": "Custom",
+    "contactSales": "Contact Sales"
   },
-  "plans": {
-    "starter": {
-      "name": "Starter",
-      "subtitle": "Free forever",
-      "price": "Free",
-      "cta": "Get started",
-      "highlights": [
-        "Basic Mirror assessment",
-        "Gen-Learn trial access",
-        "Personal space & progress",
-        "Community read-only"
-      ],
-      "limits": [
-        "3 assessments / month",
-        "Basic AI assistant"
-      ]
+
+  "products": {
+    "mirror": {
+      "name": "Mirror",
+      "tagline": "Cognitive Enhancement Journey",
+      "plans": {
+        "alpha": {
+          "name": "Alpha",
+          "tagline": "Cognitive Awareness",
+          "badge": "Free",
+          "price": "Free",
+          "period": "",
+          "cta": "Start Free",
+          "description": "Entry-level self-assessment for cognitive awareness",
+          "features": [
+            "Cognitive awareness questionnaire",
+            "Basic task & profile report",
+            "PDF export"
+          ],
+          "limits": ["3 assessments/month", "Community read-only"]
+        },
+        "beta": {
+          "name": "Beta",
+          "tagline": "Metacognitive Training",
+          "badge": "Starter",
+          "price": "$9",
+          "priceYearly": "$86",
+          "period": "/month",
+          "cta": "Get Started",
+          "description": "Daily metacognitive training with real-time feedback",
+          "features": [
+            "Daily metacognitive training",
+            "Real-time feedback dashboard",
+            "Weekly growth summary",
+            "Basic AI assistant"
+          ],
+          "limits": ["30 assessments/month", "Email support"]
+        },
+        "pro": {
+          "name": "Pro",
+          "tagline": "AI-Powered Growth",
+          "badge": "Most Popular",
+          "description": "Advanced cognitive enhancement with AI coach",
+          "tiersLabel": "Pro Tiers",
+          "tiers": {
+            "basic": {
+              "name": "Pro · Basic",
+              "tagline": "Individual / Small Teams",
+              "price": "$29",
+              "priceYearly": "$279",
+              "period": "/month",
+              "cta": "Start Basic",
+              "features": [
+                "All Beta features",
+                "AI cognitive coach (core)",
+                "Personal cognitive map",
+                "Advanced personal reports",
+                "Unlimited assessments"
+              ],
+              "idealFor": "1-3 users"
+            },
+            "professional": {
+              "name": "Pro · Professional",
+              "tagline": "Growing Teams",
+              "price": "$89",
+              "priceYearly": "$859",
+              "period": "/month",
+              "cta": "Start Professional",
+              "features": [
+                "All Basic features",
+                "Team workspace & roles",
+                "Shared cognitive maps",
+                "Priority insights",
+                "Team analytics"
+              ],
+              "idealFor": "4-10 users"
+            },
+            "premium": {
+              "name": "Pro · Premium",
+              "tagline": "Advanced Teams / Departments",
+              "price": "$219",
+              "priceYearly": "$2,109",
+              "period": "/month",
+              "cta": "Start Premium",
+              "features": [
+                "All Professional features",
+                "Governance & audit logs",
+                "Scenario sandbox",
+                "Priority support",
+                "Custom integrations"
+              ],
+              "idealFor": "10-50 users"
+            }
+          }
+        },
+        "enterprise": {
+          "name": "Enterprise",
+          "tagline": "Organizational Intelligence",
+          "badge": "Custom",
+          "price": "Custom",
+          "period": "",
+          "cta": "Contact Sales",
+          "description": "Customized solutions for large organizations",
+          "features": [
+            "Team cognitive profiling",
+            "Strategic decision replay",
+            "Strategy sandbox system",
+            "SLA & private deployment",
+            "SSO/SCIM integration",
+            "Dedicated success manager"
+          ],
+          "scaleGuide": {
+            "small": {
+              "range": "50-200 users",
+              "priceRange": "$5,000-10,000/month",
+              "description": "Departmental deployment"
+            },
+            "medium": {
+              "range": "200-1,000 users",
+              "priceRange": "$15,000-50,000/month",
+              "description": "Multi-department or mid-size organization"
+            },
+            "large": {
+              "range": "1,000+ users",
+              "priceRange": "Custom pricing",
+              "description": "Enterprise-wide deployment with full customization"
+            }
+          }
+        }
+      }
     },
-    "pro": {
-      "name": "Pro",
-      "subtitle": "Deep personal growth",
-      "cta": "Upgrade to Pro",
-      "highlights": [
-        "Full Mirror + tracking",
-        "Advanced learning paths",
-        "Auto-build personal knowledge graph",
-        "AI reflection coach"
-      ],
-      "limits": [
-        "30 assessments/analyses per month",
-        "Priority email support"
-      ]
+    
+    "learn": {
+      "name": "Learn",
+      "tagline": "Cognitive Learning Platform",
+      "plans": {
+        "school": {
+          "name": "School",
+          "tagline": "Structured Learning Paths",
+          "badge": "Free Trial",
+          "price": "$19",
+          "priceYearly": "$182",
+          "period": "/year",
+          "cta": "Start Learning",
+          "description": "Access structured cognitive courses and learning paths",
+          "features": [
+            "Full course library access",
+            "Learning progress tracking",
+            "Certificates",
+            "Community forums"
+          ]
+        },
+        "creator": {
+          "name": "Creator",
+          "tagline": "Content Creation Suite",
+          "badge": "Professional",
+          "price": "$129",
+          "priceYearly": "$1,239",
+          "period": "/month",
+          "cta": "Become Creator",
+          "description": "Create and monetize cognitive content",
+          "features": [
+            "All School features",
+            "Course creation tools",
+            "Content analytics",
+            "Revenue sharing (70/30)",
+            "Creator community access",
+            "Priority review & publishing"
+          ],
+          "idealFor": "Content creators, educators, trainers"
+        }
+      }
     },
-    "team": {
-      "name": "Team",
-      "subtitle": "Cognitive alignment for teams",
-      "cta": "Contact sales",
-      "highlights": [
-        "Team mirror & preference insights",
-        "Goal alignment & action board",
-        "Shared graph with access control",
-        "AI collaboration coach"
-      ],
-      "limits": [
-        "5+ members",
-        "Customer success manager"
-      ]
-    },
-    "enterprise": {
-      "name": "Enterprise",
-      "subtitle": "Governance & compliance",
-      "price": "Custom",
-      "cta": "Request quote",
-      "highlights": [
-        "Private/VPC deployment",
-        "SSO/SCIM, audit logs",
-        "Deep customization & API",
-        "SLA & white-glove support"
-      ],
-      "limits": [
-        "Dedicated technical support",
-        "Custom contracts & invoices"
-      ]
+
+    "connect": {
+      "name": "Connect",
+      "tagline": "Cognitive Collaboration Platform",
+      "plans": {
+        "free": {
+          "name": "Sparks",
+          "tagline": "Community Access",
+          "badge": "Free",
+          "price": "Free",
+          "period": "",
+          "cta": "Join Community",
+          "description": "Public cognitive community",
+          "features": [
+            "Public sparks browsing",
+            "Basic commenting",
+            "Profile showcase"
+          ]
+        },
+        "pro": {
+          "name": "MyLab Pro",
+          "tagline": "Private Workspace",
+          "badge": "Add-on",
+          "price": "$29",
+          "period": "/month",
+          "cta": "Upgrade MyLab",
+          "description": "Advanced private workspace features",
+          "features": [
+            "Private lab workspace",
+            "Advanced collaboration tools",
+            "Project management",
+            "File sharing & versioning"
+          ],
+          "note": "Included with Pro Professional and above"
+        }
+      }
     }
   },
-  "compare": {
-    "title": "Feature comparison",
-    "columns": {
-      "feature": "Feature",
-      "starter": "Starter",
-      "pro": "Pro",
-      "team": "Team",
-      "enterprise": "Enterprise"
-    },
-    "included": "Included",
-    "basic": "Basic",
-    "full": "Full",
-    "team": "Team",
-    "enterprise": "Enterprise",
-    "optional": "Optional",
-    "sla": "SLA",
-    "support": "Support",
-    "rows": [
+
+  "comparison": {
+    "title": "Feature Comparison",
+    "subtitle": "Compare all plans across Mirror, Learn, and Connect",
+    "columns": ["Feature", "Alpha", "Beta", "Pro Basic", "Pro Pro", "Pro Premium", "Enterprise"],
+    "categories": [
       {
-        "feature": "Gen-Cog Mirror assessment",
-        "starter": true,
-        "pro": true,
-        "team": true,
-        "enterprise": true
+        "name": "Mirror - Cognitive Assessment",
+        "rows": [
+          {"feature": "Cognitive awareness questionnaire", "alpha": true, "beta": true, "proBasic": true, "proPro": true, "proPremium": true, "enterprise": true},
+          {"feature": "Daily training", "alpha": false, "beta": true, "proBasic": true, "proPro": true, "proPremium": true, "enterprise": true},
+          {"feature": "Real-time feedback", "alpha": false, "beta": "Basic", "proBasic": "Advanced", "proPro": "Advanced", "proPremium": "Advanced", "enterprise": "Org-level"},
+          {"feature": "AI cognitive coach", "alpha": false, "beta": false, "proBasic": true, "proPro": true, "proPremium": true, "enterprise": true},
+          {"feature": "Cognitive maps", "alpha": false, "beta": false, "proBasic": "Personal", "proPro": "Team", "proPremium": "Dept", "enterprise": "Org-wide"}
+        ]
       },
       {
-        "feature": "AI reflection coach",
-        "starter": false,
-        "pro": true,
-        "team": true,
-        "enterprise": true
+        "name": "Learn - Education",
+        "rows": [
+          {"feature": "Course library access", "alpha": "Browse", "beta": "Browse", "proBasic": "School", "proPro": "School", "proPremium": "School", "enterprise": "Custom"},
+          {"feature": "Creator tools", "alpha": false, "beta": false, "proBasic": "Add-on", "proPro": "Add-on", "proPremium": "Add-on", "enterprise": "Included"}
+        ]
       },
       {
-        "feature": "Personal knowledge graph",
-        "starter": "Basic",
-        "pro": "Full",
-        "team": "Team",
-        "enterprise": "Enterprise"
+        "name": "Connect - Collaboration",
+        "rows": [
+          {"feature": "Sparks community", "alpha": "Read", "beta": "Participate", "proBasic": "Full", "proPro": "Full", "proPremium": "Full", "enterprise": "Private"},
+          {"feature": "MyLab workspace", "alpha": false, "beta": false, "proBasic": "Basic", "proPro": "Advanced", "proPremium": "Advanced", "enterprise": "Custom"}
+        ]
       },
       {
-        "feature": "Team collaboration & board",
-        "starter": false,
-        "pro": false,
-        "team": true,
-        "enterprise": true
-      },
-      {
-        "feature": "Private/VPC deployment",
-        "starter": false,
-        "pro": false,
-        "team": false,
-        "enterprise": "Optional"
-      },
-      {
-        "feature": "SLA & dedicated support",
-        "starter": false,
-        "pro": false,
-        "team": "Support",
-        "enterprise": "SLA"
+        "name": "Support & Deployment",
+        "rows": [
+          {"feature": "Governance & audit", "alpha": false, "beta": false, "proBasic": false, "proPro": false, "proPremium": true, "enterprise": true},
+          {"feature": "Private deployment", "alpha": false, "beta": false, "proBasic": false, "proPro": false, "proPremium": false, "enterprise": true},
+          {"feature": "SLA", "alpha": false, "beta": false, "proBasic": false, "proPro": false, "proPremium": false, "enterprise": true}
+        ]
       }
-    ],
-    "fallback": [
-      "Mirror assessment",
-      "AI coach",
-      "Knowledge graph",
-      "Team collaboration",
-      "VPC deployment",
-      "SLA & support"
     ]
   },
+
   "faq": {
-    "title": "FAQ",
+    "title": "Frequently Asked Questions",
     "items": [
       {
-        "q": "How is yearly billed? Can I switch back to monthly?",
-        "a": "Yearly is charged once with discount; you can switch to monthly and it takes effect next cycle."
+        "q": "Can I switch plans later?",
+        "a": "Yes, you can upgrade or downgrade anytime. Your data will be safely preserved."
       },
       {
-        "q": "Can I cancel anytime?",
-        "a": "Yes. You keep access until the end of current billing cycle."
+        "q": "Is there a free trial?",
+        "a": "Alpha is always free. Pro plans offer a 14-day trial. Contact sales for Enterprise trials."
       },
       {
-        "q": "How is team pricing calculated?",
-        "a": "Based on members in the workspace with permissions; viewers/read-only can be negotiated."
+        "q": "How is yearly billing calculated?",
+        "a": "Yearly plans are billed upfront with a 20% discount. You can switch to monthly billing anytime, effective next billing cycle."
+      },
+      {
+        "q": "Can I cancel my subscription?",
+        "a": "Yes. After cancellation, you can continue using features until the current billing period ends."
+      },
+      {
+        "q": "How are team members counted?",
+        "a": "We count active members with workspace permissions. Read-only guests can be negotiated."
       },
       {
         "q": "What integrations does Enterprise support?",
@@ -170,3 +303,4 @@
     ]
   }
 }
+

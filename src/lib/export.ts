@@ -7,6 +7,9 @@
  *   await exportPNG("report-root", "report.png", 2);
  *   await exportPDF("report-root", "report.pdf", { pageSize: "a4", margin: 10, scale: 2 });
  */
+import { exportElementAsPNG, exportPDF } from "@/lib/export";
+// 或老写法也可继续用（因为我们上面做了别名）：
+// import { exportElementAsPNG, exportAsPDF } from "@/lib/export";
 
 type PdfOptions = {
   pageSize?: "a4" | "letter";
@@ -30,6 +33,45 @@ function getPagePx(size: "a4" | "letter") {
 }
 
 /** 导出为 PNG（整块容器截图） */
+// src/lib/export.ts
+export async function exportElementAsPNG(rootId: string, filename = "export") {
+  const html2canvas = (await import("html2canvas")).default;
+  const el = document.getElementById(rootId);
+  if (!el) throw new Error(`Element #${rootId} not found`);
+  const canvas = await html2canvas(el);
+  const dataUrl = canvas.toDataURL("image/png");
+  const a = document.createElement("a");
+  a.href = dataUrl;
+  a.download = `${filename}.png`;
+  a.click();
+}
+
+export async function exportPDF(rootId: string, filename = "export") {
+  const html2canvas = (await import("html2canvas")).default;
+  const { jsPDF } = await import("jspdf");
+
+  const el = document.getElementById(rootId);
+  if (!el) throw new Error(`Element #${rootId} not found`);
+
+  const canvas = await html2canvas(el);
+  const imgData = canvas.toDataURL("image/png");
+
+  const pdf = new jsPDF({ orientation: "p", unit: "pt", format: "a4" });
+  const pageWidth = pdf.internal.pageSize.getWidth();
+  const pageHeight = pdf.internal.pageSize.getHeight();
+
+  const ratio = Math.min(pageWidth / canvas.width, pageHeight / canvas.height);
+  const imgW = canvas.width * ratio;
+  const imgH = canvas.height * ratio;
+  const x = (pageWidth - imgW) / 2;
+  const y = (pageHeight - imgH) / 2;
+
+  pdf.addImage(imgData, "PNG", x, y, imgW, imgH);
+  pdf.save(`${filename}.pdf`);
+}
+
+// 兼容之前写法
+export const exportAsPDF = exportPDF;
 export async function exportPNG(rootId: string, filename = "report.png", scale = 2) {
   const el = typeof document !== "undefined" ? document.getElementById(rootId) : null;
   if (!el) throw new Error(`exportPNG: element #${rootId} not found`);

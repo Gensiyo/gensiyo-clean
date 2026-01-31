@@ -1,28 +1,19 @@
+@import "tailwindcss";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* 确保浏览器在亮色和暗色模式下切换时使用正确配色 */
-:root { 
-  color-scheme: light dark; 
+@layer base {
+  html { @apply scroll-smooth; }
+  body { @apply bg-white dark:bg-slate-900 text-gray-900 dark:text-gray-100; }
 }
 
-/* 自定义全局基线样式 */
-@layer base {
-  body {
-    @apply bg-white text-gray-900 dark:bg-gray-950 dark:text-gray-100;
-  }
-
-  p, li, small {
-    @apply text-gray-700 dark:text-gray-300;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    @apply text-gray-900 dark:text-gray-50;
-  }
-
-  a {
-    @apply text-blue-600 dark:text-blue-400 hover:underline;
+@layer utilities {
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 }
 

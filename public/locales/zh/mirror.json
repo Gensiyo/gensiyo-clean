@@ -1,58 +1,58 @@
 {
   "hero": {
     "title": "Gen-Cog Mirror™",
-    "subtitle": "这不仅是一个项目——而是一套面向未来的认知基础设施。面对复杂性与信息过载，Gen-Cog Mirror™ 帮助你看清、适应、协作。",
-    "welcome": "🧠 欢迎来到 Gen-Cog Mirror™。这里不是测验的起点，而是认知觉察的入口。",
-    "cta_start": "开始认知觉察",
-    "cta_mission": "了解 Mirror 使命"
+    "subtitle": "不仅仅是一个项目，而是面向未来的认知基础设施。在复杂与信息过载的时代，Gen-Cog Mirror™ 帮助你看得更清、适应更快，并与他人有效协作。",
+    "welcome": "🧠 欢迎来到 Gen-Cog Mirror™。这不仅是一份测评的开始，而是进入认知觉察的大门。",
+    "cta_start": "开始觉察",
+    "cta_mission": "了解使命"
   },
   "steps": {
-    "title": "从觉察到协同：你的认知成长路径",
-    "subtitle": "看清你如何思考 → 训练更好地思考 → 与团队共建更聪明的决策",
+    "title": "从觉察到协作：你的认知成长路径",
+    "subtitle": "看见你的思维 → 训练更优的思维 → 与团队共建更聪明的决策",
     "learn_more": "了解更多",
-    "alpha": { "icon": "🪞", "title": "Alpha · 认知觉察", "desc": "识别思维模式与偏差，生成个人认知画像。" },
-    "beta":  { "icon": "🎯", "title": "Beta · 元认知训练", "desc": "计划-监控-评估-调节，每日轻量任务与实时反馈。" },
-    "pro":   { "icon": "🤝", "title": "Pro/Enterprise · 协同智能", "desc": "AI 教练、认知地图、团队画像与战略复盘。" }
+    "alpha": { "icon": "🪞", "title": "Alpha · 觉察", "desc": "识别思维模式与偏差，生成个人认知画像。" },
+    "beta":  { "icon": "🎯", "title": "Beta · 元认知训练", "desc": "通过日常小任务与实时反馈，学会计划—监控—评估—调整。" },
+    "pro":   { "icon": "🤝", "title": "Pro/Enterprise · 集体智能", "desc": "AI 教练、认知地图、团队画像与战略回顾。" }
   },
   "versions": {
     "title": "选择适合你的 Mirror 版本",
-    "subtitle": "从自我觉察到组织智能，循序渐进地升级你的认知能力",
-    "alpha":      { "name": "Alpha", "badge": "Free", "desc": "认知觉察引擎：问卷 + 轻量任务 + 画像报告", "cta": "开始" },
-    "beta":       { "name": "Beta", "badge": "New",  "desc": "元认知训练：每日任务 + 实时反馈 + 周报", "cta": "进入" },
-    "pro":        { "name": "Pro",  "badge": "Hot",  "desc": "AI 教练 + 认知地图 + 高级报告", "cta": "申请试用" },
-    "enterprise": { "name": "Enterprise", "badge": "SLA", "desc": "团队画像 + 决策复盘 + 策略沙盘 + SLA", "cta": "企业咨询" }
+    "subtitle": "从个人觉察到组织智能，逐步升级",
+    "alpha":      { "name": "Alpha", "badge": "免费", "desc": "觉察引擎：问卷 + 轻任务 + 画像报告", "cta": "开始" },
+    "beta":       { "name": "Beta", "badge": "新",  "desc": "元认知训练：日常任务 + 反馈 + 周报", "cta": "进入" },
+    "pro":        { "name": "Pro",  "badge": "热",  "desc": "AI 教练 + 认知地图 + 高级报告", "cta": "申请试用" },
+    "enterprise": { "name": "Enterprise", "badge": "SLA", "desc": "团队画像 + 决策回顾 + 战略沙盘 + SLA 服务", "cta": "企业咨询" }
   },
   "roadmap": {
     "title": "加入我们",
-    "desc": "认知即生产力时代即将来临。我们的愿景是构建可信赖的动态认知经济生态，支持你的认知升级、释放潜能，并促进去中心化创新实验。",
-    "cta": "进入免费体验"
+    "desc": "认知即生产力的时代正在到来。我们的愿景是构建一个可信赖的动态认知经济生态，赋能你的认知升级，最大化潜能价值，并推动去中心化创新实验。",
+    "cta": "免费体验"
   },
   "path": {
-    "title": "Mirror 进阶路线",
-    "subtitle": "从 Alpha 的认知觉察，到 Beta 的元认知训练，再到 Pro 与 Enterprise 的协同智能。",
+    "title": "Mirror 成长路径",
+    "subtitle": "从 Alpha 觉察，到 Beta 训练，再到 Pro 与 Enterprise 协作。",
     "cta": { "view": "查看" }
   },
   "tiers": {
     "alpha": {
       "name": "Alpha",
-      "badge": "Free",
+      "badge": "免费",
       "desc": "认知觉察 — 问卷 / 基础测评",
       "path": "认知觉察"
     },
     "beta": {
       "name": "Beta",
-      "badge": "Starter",
-      "desc": "稳定测试 / 学习 — 进阶任务 + 日常练习",
-      "path": "稳定测试 / 学习"
+      "badge": "入门",
+      "desc": "稳定性测试 / 学习 — 高级任务 + 日常练习",
+      "path": "稳定性测试 / 学习"
     },
     "pro": {
       "name": "Pro",
       "badge": "核心订阅",
-      "desc": "AI 教练 / 个体与团队进阶",
+      "desc": "AI 教练 / 个人与团队进阶",
       "variants": {
-        "basic": "Basic → 个体进阶 / 小团队",
-        "professional": "Professional → 成长型团队",
-        "premium": "Premium → 高阶团队 / 部门级"
+        "basic": "基础 → 个人成长 / 小团队",
+        "professional": "专业 → 成长型团队",
+        "premium": "高级 → 大型团队 / 部门"
       }
     },
     "enterprise": {

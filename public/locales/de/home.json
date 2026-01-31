@@ -1,30 +1,74 @@
 {
   "hero": {
-    "aria": "Startseiten-Held",
+    "aria": "Gensiyo Hero-Banner",
     "title": {
-      "line1": "Entfalte dein kognitives Potenzial",
-      "line2": "Baue die Kognitive Ökonomie™"
+      "line1": "Kognitives Potenzial maximieren",
+      "line2": "Gemeinsam die Kognitive Ökonomie™ aufbauen"
     },
-    "subtitle": "Gensiyo™ — General System of Intelligent Understanding and Orchestration. Gen–DCE–OS™: Ein dynamisches kognitives Wirtschafts-Betriebssystem für Mensch-KI-Koevolution und dezentralisierte Innovation.",
+    "desc": "Gensiyo™ — Ein System zur Verständigung und Kollaboration universeller Intelligenz\nGen–DCE–OS™: Ein dynamisches Operating System der kognitiven Ökonomie für Mensch-KI-Ko-Evolution und dezentrale Innovation.",
     "cta": {
       "primary": "Jetzt starten",
       "secondary": "Mehr erfahren"
     }
   },
+
   "features": {
     "framework": {
-      "title": "Kognitiver Rahmen",
-      "desc": "Strukturiere dein Denken, mache Annahmen sichtbar und richte Handlungen an deinen Zielen aus.",
-      "alt": "Diagramm des kognitiven Rahmens"
+      "alt": "Illustration des kognitiven Frameworks",
+      "title": "Kognitives Framework",
+      "desc": "Ein strukturiertes Rahmenwerk für Denken, Lernen und Zusammenarbeit.",
+      "points": {
+        "p1": "Systematische kognitive Modelle und Methoden",
+        "p2": "Nachverfolgbare Lern- und Wachstumspfade",
+        "p3": "KI-gestützte Werkzeuge zur Kognitionssteigerung"
+      },
+      "cta": "Framework erkunden"
     },
     "assessment": {
+      "alt": "Abbildung der Assessment-Ansicht",
       "title": "Mirror-Assessment",
-      "desc": "Erkenne Präferenzen und blinde Flecken – erhalte personalisierte Einblicke für bewusstes Wachstum.",
-      "alt": "Mirror-Assessment Vorschau"
+      "desc": "Ein schneller Einstiegstest für kognitive Bewusstheit.",
+      "roadmapTitle": "Gen-Cog Mirror™ Produkt-Roadmap",
+      "stages": {
+        "alpha": "ALPHA — Leichtgewichtiges Self-Assessment-MVP",
+        "beta": "BETA — Interaktives Metakognitions-Training",
+        "pro": "PRO — KI-Cognition-Coach & Mapping",
+        "enterprise": "ENTERPRISE — Teamkognition & Strategieplanung"
+      },
+      "cta": "Assessment starten"
     }
   },
+
+  "final": {
+    "title": "Kognition ist Produktivität™",
+    "subtitle": "Kostenlos testen und der Zukunft der Kognitiven Ökonomie beitreten",
+    "body": "Hier verstärken sich persönliches Wachstum und Creator-Monetarisierung gegenseitig – für eine gemeinsam aufgebaute, dezentrale kognitive Ökonomie.",
+    "cards": {
+      "learn": { "title": "Lernen & Wachsen", "desc": "Personalisierte kognitive Trainings, Skills erweitern, Wachstum nachverfolgen" },
+      "publish": { "title": "Kurse & Reports veröffentlichen", "desc": "Expertise teilen und in Wert verwandeln" },
+      "lab": { "title": "Innovations-Experimente", "desc": "Lösungen entwerfen, testen und ko-kreieren" },
+      "brand": { "title": "Persönliche Marke aufbauen", "desc": "Erfolge zeigen und kognitive Identität formen" }
+    },
+    "cta": {
+      "freeTrial": "Kostenlos testen",
+      "signup": "Registrieren",
+      "contact": "Kontakt"
+    }
+  },
+
+  "eco": {
+    "title": "Gensiyo Operating System der Kognitiven Ökonomie",
+    "desc": "Ein vollständiges Ökosystem für Kognitions-Enhancement, Lernwachstum, Innovations-Experimente und Talent-Kollaboration.",
+    "cards": {
+      "mirror": { "title": "GEN-COG MIRROR™", "subtitle": "Core Engine", "desc": "Engine für kognitive Kartierung & Selbstwahrnehmung" },
+      "learn": { "title": "GEN-LEARN™", "subtitle": "Learning & Growth", "desc": "Plattform für Lernen und Wachstum" },
+      "lab": { "title": "GEN-LAB™", "subtitle": "Innovation Experiments", "desc": "Labor für Innovationen" },
+      "connect": { "title": "GEN-CONNECT™", "subtitle": "Collaborate & Talent", "desc": "Netzwerk für Kollaboration und Talente" }
+    }
+  },
+
   "banner": {
-    "cta": "Beginne deine Reise"
+    "cta": "Kostenlos testen"
   }
 }
 

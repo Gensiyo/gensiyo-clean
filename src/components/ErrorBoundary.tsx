@@ -1,22 +1,33 @@
-// src/components/ErrorBoundary.tsx - 错误边界组件
-import React, { Component, ErrorInfo, ReactNode } from 'react';
-import { useTranslation } from 'next-i18next';
-import Logo from './common/Logo';
+// src/components/ErrorBoundary.tsx
+import React from "react";
 
-interface Props {
-  children: ReactNode;
-  fallback?: ReactNode;
+type Props = { children: React.ReactNode };
+type State = { hasError: boolean; error?: any };
+
+export default class ErrorBoundary extends React.Component<Props, State> {
+  state: State = { hasError: false };
+
+  static getDerivedStateFromError(error: any) {
+    return { hasError: true, error };
+  }
+
+  componentDidCatch(error: any, info: any) {
+    // 你也可以发到日志系统
+    console.error("ErrorBoundary caught:", error, info);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="p-6 text-red-600 dark:text-red-400">
+          <h2 className="text-lg font-semibold mb-2">Something went wrong.</h2>
+          <pre className="text-sm whitespace-pre-wrap">
+            {String(this.state.error ?? "")}
+          </pre>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
 }
 
-interface State {
-  hasError: boolean;
-  error?: Error;
-  errorInfo?: ErrorInfo;
-}
-
-class ErrorBoundary extends Component<Props, State> {
-  public state: State = {
-    hasError: false
-  };
-
- 

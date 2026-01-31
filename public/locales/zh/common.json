@@ -1,112 +1,96 @@
 {
   "site": {
     "title": "Gensiyo",
-    "tagline": "增强你的思维，创造你的未来",
-    "description": "基于认知科学的个人发展和企业解决方案平台"
+    "tagline": "增强你的思维，创造你的未来。",
+    "description_short": "Gensiyo 致力于构建认知经济的工具——从自测到真实协作。",
+    "copyright": "© 2025 Gensiyo. 版权所有。"
   },
-  
+
+  "social": {
+    "x": "𝕏",
+    "github": "GH"
+  },
+
   "nav": {
-    "primary": {
-      "home": "首页",
-      "about": "关于",
-      "mirror": "Mirror",
-      "learn": "学习",
-      "connect": "连接",
-      "pricing": "定价"
-    },
-    
+    "primary": [
+      { "label": "首页", "href": "/" },
+      { "label": "关于", "href": "/about" },
+      { "label": "Mirror", "href": "/mirror" },
+      { "label": "学习", "href": "/learn" },
+      { "label": "连接", "href": "/connect" },
+      { "label": "定价", "href": "/pricing" }
+    ],
+    "auth": [
+      { "label": "登录", "href": "/auth/signin" },
+      { "label": "注册", "href": "/auth/signup" }
+    ],
     "dropdown": {
       "mirror": {
-        "alpha": {
-          "label": "Alpha",
-          "desc": "认知觉察 · 入门自测",
-          "badge": "免费"
-        },
-        "beta": {
-          "label": "Beta", 
-          "desc": "元认知训练 · 日常练习",
-          "badge": "入门"
-        },
-        "pro": {
-          "label": "Pro",
-          "desc": "AI 教练 · 个体/团队进阶",
-          "badge": "核心"
-        },
-        "enterprise": {
-          "label": "Enterprise",
-          "desc": "组织智能 · 合规/私有化",
-          "badge": "企业"
-        }
+        "alpha": { "label": "Alpha", "desc": "认知觉察 · 入门自测" },
+        "beta": { "label": "Beta", "desc": "元认知训练 · 日常练习" },
+        "pro": { "label": "Pro", "desc": "AI 教练 · 个体/团队进阶" },
+        "enterprise": { "label": "Enterprise", "desc": "组织智能 · 合规/私有化" }
       },
-      
       "learn": {
-        "school": {
-          "label": "认知学校",
-          "desc": "系统化课程/路径"
-        },
-        "creator": {
-          "label": "创作者中心",
-          "desc": "创作/分享认知内容"
-        }
+        "school": { "label": "认知学校", "desc": "系统化课程/路径" },
+        "creator": { "label": "创作者中心", "desc": "创作/分享认知内容" }
       },
-      
       "connect": {
-        "sparks": {
-          "label": "认知火花",
-          "desc": "认知火花 · 公开社区"
-        },
-        "mylab": {
-          "label": "我的实验室",
-          "desc": "个人认知实验室"
-        },
-        "profile": {
-          "label": "个人画像",
-          "desc": "认知能力画像"
-        },
-        "market": {
-          "label": "认知市场",
-          "desc": "认知工具和资源交易"
-        }
+        "sparks": { "label": "认知火花", "desc": "公开社区" },
+        "mylab": { "label": "我的实验室", "desc": "私有工作区" },
+        "profile": { "label": "个人画像", "desc": "认知画像" },
+        "market": { "label": "认知市场", "desc": "模板与工具" }
       }
     }
   },
-  
-  "auth": {
-    "sign_in": "登录",
-    "sign_up": "注册",
-    "sign_out": "退出登录"
-  },
-  
+
   "footer": {
-    "company": {
-      "description": "基于认知科学的个人发展和企业解决方案平台，帮助个人和组织提升认知能力和决策质量。"
+    "brand": {
+      "tagline": "增强你的思维，创造你的未来。"
     },
-    
-    "sections": {
-      "products": "产品",
-      "learn": "学习",
-      "connect": "连接",
-      "company": "公司",
-      "legal": "法律"
-    },
-    
-    "links": {
-      "about": "关于我们",
-      "careers": "加入我们",
-      "blog": "博客",
-      "privacy": "隐私政策",
-      "terms": "服务条款",
-      "contact": "联系我们"
-    },
-    
-    "legal": {
-      "copyright": "© 2024 Gensiyo. 保留所有权利。"
+    "company_desc": "Gensiyo 致力于构建认知经济的工具——从自测到真实协作。",
+    "legal": "© 2025 Gensiyo. 版权所有。",
+    "columns": [
+      {
+        "title": "产品",
+        "items": [
+          { "label": "Mirror", "href": "/mirror" },
+          { "label": "Learn", "href": "/learn" },
+          { "label": "Connect", "href": "/connect" }
+        ]
+      },
+      {
+        "title": "公司",
+        "items": [
+          { "label": "关于我们", "href": "/about" },
+          { "label": "联系我们", "href": "/contact" },
+          { "label": "价格", "href": "/pricing" }
+        ]
+      },
+      {
+        "title": "资源",
+        "items": [
+          { "label": "博客", "href": "/blog" },
+          { "label": "文档", "href": "/docs" },
+          { "label": "网站地图", "href": "/sitemap" }
+        ]
+      },
+      {
+        "title": "法律条款",
+        "items": [
+          { "label": "隐私政策", "href": "/privacy" },
+          { "label": "使用条款", "href": "/terms" },
+          { "label": "Cookie 政策", "href": "/cookies" }
+        ]
+      }
+    ],
+    "newsletter": {
+      "title": "订阅 Newsletter",
+      "desc": "获取前沿认知洞见与产品更新",
+      "placeholder": "输入你的邮箱",
+      "cta": "订阅",
+      "success": "订阅成功，感谢关注！"
     }
-  },
-  
-  "common": {
-    "loading": "加载中...",
-    "home": "返回首页"
   }
 }
 

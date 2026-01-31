@@ -1,117 +1,304 @@
 {
+  "meta": {
+    "title": "价格",
+    "description": "为你的认知成长之旅选择合适的方案。"
+  },
   "hero": {
-    "title": "灵活透明的价格方案",
-    "subtitle": "从个人到团队，按需起步，随时扩展。",
+    "title": "覆盖认知各阶段的简洁定价",
+    "subtitle": "从觉察到组织智能——免费起步，用 Pro 加速，用 Enterprise 扩展。",
     "note": "所有价格仅为示例，实际结算以你的账单配置为准。"
   },
   "billing": {
     "monthly": "/ 月",
-    "yearly": "/ 年（折后）",
-    "monthlyShort": "月付",
-    "yearlyShort": "年付",
-    "save20": "（省 20%）"
+    "yearly": "/ 年",
+    "monthlyLabel": "月付",
+    "yearlyLabel": "年付",
+    "save20": "省 20%"
   },
   "labels": {
-    "mostPopular": "最受欢迎"
+    "free": "免费",
+    "mostPopular": "最受欢迎",
+    "custom": "定制",
+    "contactSales": "联系销售"
   },
-  "plans": {
-    "starter": {
-      "name": "Starter",
-      "subtitle": "永久免费",
-      "price": "Free",
-      "cta": "开始使用",
-      "highlights": [
-        "基础 Mirror 测评",
-        "Gen-Learn 试用访问",
-        "个人空间与进度记录",
-        "社区只读浏览"
-      ],
-      "limits": ["每月 3 次测评", "基础 AI 助手"]
+
+  "products": {
+    "mirror": {
+      "name": "镜像",
+      "tagline": "认知增强之旅",
+      "plans": {
+        "alpha": {
+          "name": "Alpha",
+          "tagline": "认知觉察",
+          "badge": "免费",
+          "price": "免费",
+          "period": "",
+          "cta": "免费开始",
+          "description": "入门级认知觉察自测",
+          "features": [
+            "认知觉察问卷",
+            "基础任务与画像报告",
+            "PDF 导出"
+          ],
+          "limits": ["每月 3 次测评", "社区只读浏览"]
+        },
+        "beta": {
+          "name": "Beta",
+          "tagline": "元认知训练",
+          "badge": "入门",
+          "price": "¥29",
+          "priceYearly": "¥279",
+          "period": "/月",
+          "cta": "获取入门版",
+          "description": "每日元认知训练与实时反馈",
+          "features": [
+            "每日元认知训练",
+            "实时反馈仪表盘",
+            "每周成长总结",
+            "基础 AI 助手"
+          ],
+          "limits": ["每月 30 次测评", "邮件支持"]
+        },
+        "pro": {
+          "name": "Pro",
+          "tagline": "AI 驱动成长",
+          "badge": "最受欢迎",
+          "description": "AI 教练驱动的高级认知增强",
+          "tiersLabel": "Pro 分级",
+          "tiers": {
+            "basic": {
+              "name": "Pro · 基础版",
+              "tagline": "个体进阶 / 小团队",
+              "price": "¥99",
+              "priceYearly": "¥950",
+              "period": "/月",
+              "cta": "开始基础版",
+              "features": [
+                "包含 Beta 全部功能",
+                "AI 认知教练（核心）",
+                "个人认知地图",
+                "高级个人报告",
+                "无限测评"
+              ],
+              "idealFor": "1-3 人"
+            },
+            "professional": {
+              "name": "Pro · 专业版",
+              "tagline": "成长型团队",
+              "price": "¥269",
+              "priceYearly": "¥2,590",
+              "period": "/月",
+              "cta": "开始专业版",
+              "features": [
+                "包含基础版全部功能",
+                "团队空间与角色",
+                "共享认知地图",
+                "优先洞察",
+                "团队分析"
+              ],
+              "idealFor": "4-10 人"
+            },
+            "premium": {
+              "name": "Pro · 旗舰版",
+              "tagline": "高阶团队 / 部门级",
+              "price": "¥699",
+              "priceYearly": "¥6,710",
+              "period": "/月",
+              "cta": "开始旗舰版",
+              "features": [
+                "包含专业版全部功能",
+                "治理与审计日志",
+                "情景沙盘",
+                "优先支持",
+                "定制集成"
+              ],
+              "idealFor": "10-50 人"
+            }
+          }
+        },
+        "enterprise": {
+          "name": "Enterprise",
+          "tagline": "组织智能",
+          "badge": "定制",
+          "price": "定制",
+          "period": "",
+          "cta": "联系销售",
+          "description": "大型组织的定制化解决方案",
+          "features": [
+            "团队认知画像",
+            "战略决策复盘",
+            "战略沙盘系统",
+            "SLA 与私有化部署",
+            "SSO/SCIM 集成",
+            "专属客户成功经理"
+          ],
+          "scaleGuide": {
+            "small": {
+              "range": "50-200 人",
+              "priceRange": "¥30,000-60,000/月",
+              "description": "部门级部署"
+            },
+            "medium": {
+              "range": "200-1,000 人",
+              "priceRange": "¥100,000-300,000/月",
+              "description": "多部门或中型组织"
+            },
+            "large": {
+              "range": "1,000+ 人",
+              "priceRange": "定制报价",
+              "description": "企业级全面部署与定制"
+            }
+          }
+        }
+      }
     },
-    "pro": {
-      "name": "Pro",
-      "subtitle": "深度个人成长",
-      "cta": "升级到 Pro",
-      "highlights": [
-        "完整 Mirror + 趋势追踪",
-        "高级学习路径与推荐",
-        "自动构建个人知识图谱",
-        "AI 反思教练"
-      ],
-      "limits": ["每月 30 次测评/分析", "优先级邮件支持"]
+    
+    "learn": {
+      "name": "学习",
+      "tagline": "认知学习平台",
+      "plans": {
+        "school": {
+          "name": "认知学校",
+          "tagline": "系统化学习路径",
+          "badge": "免费试用",
+          "price": "¥199",
+          "priceYearly": "¥1,910",
+          "period": "/年",
+          "cta": "开始学习",
+          "description": "访问系统化认知课程与学习路径",
+          "features": [
+            "完整课程库访问",
+            "学习进度追踪",
+            "证书",
+            "社区论坛"
+          ]
+        },
+        "creator": {
+          "name": "创作者中心",
+          "tagline": "内容创作套件",
+          "badge": "专业版",
+          "price": "¥399",
+          "priceYearly": "¥3,830",
+          "period": "/月",
+          "cta": "成为创作者",
+          "description": "创作并变现认知内容",
+          "features": [
+            "包含学校全部功能",
+            "课程创作工具",
+            "内容分析",
+            "收益分成（70/30）",
+            "创作者社区访问",
+            "优先审核与发布"
+          ],
+          "idealFor": "内容创作者、教育者、培训师"
+        }
+      }
     },
-    "team": {
-      "name": "Team",
-      "subtitle": "团队认知对齐",
-      "cta": "联系销售",
-      "highlights": [
-        "团队镜像与偏好洞察",
-        "目标对齐与行动看板",
-        "共享图谱与权限控制",
-        "AI 协作教练"
-      ],
-      "limits": ["5 人及以上", "客户成功经理"]
-    },
-    "enterprise": {
-      "name": "Enterprise",
-      "subtitle": "治理与合规",
-      "price": "Custom",
-      "cta": "获取方案与报价",
-      "highlights": [
-        "私有化/VPC 部署",
-        "SSO/SCIM、审计日志",
-        "深度定制与 API",
-        "SLA 与白手套服务"
-      ],
-      "limits": ["专属技术支持", "定制合同与发票"]
+
+    "connect": {
+      "name": "连接",
+      "tagline": "认知协作平台",
+      "plans": {
+        "free": {
+          "name": "认知火花",
+          "tagline": "社区访问",
+          "badge": "免费",
+          "price": "免费",
+          "period": "",
+          "cta": "加入社区",
+          "description": "公开认知社区",
+          "features": [
+            "公开火花浏览",
+            "基础评论",
+            "个人展示"
+          ]
+        },
+        "pro": {
+          "name": "我的实验室 Pro",
+          "tagline": "私有工作区",
+          "badge": "附加",
+          "price": "¥99",
+          "period": "/月",
+          "cta": "升级实验室",
+          "description": "高级私有工作区功能",
+          "features": [
+            "私有实验室工作区",
+            "高级协作工具",
+            "项目管理",
+            "文件共享与版本控制"
+          ],
+          "note": "Pro 专业版及以上已包含"
+        }
+      }
     }
   },
-  "compare": {
+
+  "comparison": {
     "title": "功能对比",
-    "columns": { "feature": "功能", "starter": "Starter", "pro": "Pro", "team": "Team", "enterprise": "Enterprise" },
-    "included": "包含",
-    "basic": "基础",
-    "full": "完整",
-    "team": "团队",
-    "enterprise": "企业",
-    "optional": "可选",
-    "sla": "SLA",
-    "support": "支持",
-    "rows": [
-      { "feature": "Gen-Cog Mirror 测评", "starter": true, "pro": true, "team": true, "enterprise": true },
-      { "feature": "AI 反思教练", "starter": false, "pro": true, "team": true, "enterprise": true },
-      { "feature": "个人知识图谱", "starter": "基础", "pro": "完整", "team": "团队", "enterprise": "企业" },
-      { "feature": "团队协作与看板", "starter": false, "pro": false, "team": true, "enterprise": true },
-      { "feature": "私有化/VPC 部署", "starter": false, "pro": false, "team": false, "enterprise": "可选" },
-      { "feature": "SLA 与专属支持", "starter": false, "pro": false, "team": "支持", "enterprise": "SLA" }
-    ],
-    "fallback": [
-      "Mirror 测评",
-      "AI 教练",
-      "知识图谱",
-      "团队协作",
-      "VPC 部署",
-      "SLA 与支持"
+    "subtitle": "对比 Mirror、Learn 和 Connect 的所有方案",
+    "columns": ["功能", "Alpha", "Beta", "Pro 基础", "Pro 专业", "Pro 旗舰", "Enterprise"],
+    "categories": [
+      {
+        "name": "Mirror - 认知测评",
+        "rows": [
+          {"feature": "认知觉察问卷", "alpha": true, "beta": true, "proBasic": true, "proPro": true, "proPremium": true, "enterprise": true},
+          {"feature": "每日训练", "alpha": false, "beta": true, "proBasic": true, "proPro": true, "proPremium": true, "enterprise": true},
+          {"feature": "实时反馈", "alpha": false, "beta": "基础", "proBasic": "高级", "proPro": "高级", "proPremium": "高级", "enterprise": "组织级"},
+          {"feature": "AI 认知教练", "alpha": false, "beta": false, "proBasic": true, "proPro": true, "proPremium": true, "enterprise": true},
+          {"feature": "认知地图", "alpha": false, "beta": false, "proBasic": "个人", "proPro": "团队", "proPremium": "部门", "enterprise": "组织"}
+        ]
+      },
+      {
+        "name": "Learn - 教育",
+        "rows": [
+          {"feature": "课程库访问", "alpha": "浏览", "beta": "浏览", "proBasic": "学校", "proPro": "学校", "proPremium": "学校", "enterprise": "定制"},
+          {"feature": "创作者工具", "alpha": false, "beta": false, "proBasic": "附加", "proPro": "附加", "proPremium": "附加", "enterprise": "包含"}
+        ]
+      },
+      {
+        "name": "Connect - 协作",
+        "rows": [
+          {"feature": "火花社区", "alpha": "阅读", "beta": "参与", "proBasic": "完整", "proPro": "完整", "proPremium": "完整", "enterprise": "私有"},
+          {"feature": "实验室工作区", "alpha": false, "beta": false, "proBasic": "基础", "proPro": "高级", "proPremium": "高级", "enterprise": "定制"}
+        ]
+      },
+      {
+        "name": "支持与部署",
+        "rows": [
+          {"feature": "治理与审计", "alpha": false, "beta": false, "proBasic": false, "proPro": false, "proPremium": true, "enterprise": true},
+          {"feature": "私有化部署", "alpha": false, "beta": false, "proBasic": false, "proPro": false, "proPremium": false, "enterprise": true},
+          {"feature": "SLA", "alpha": false, "beta": false, "proBasic": false, "proPro": false, "proPremium": false, "enterprise": true}
+        ]
+      }
     ]
   },
+
   "faq": {
     "title": "常见问题",
     "items": [
       {
-        "q": "年付如何计费？可以切回月付吗？",
-        "a": "年付一次性收取且含折扣；你可随时切换为月付，切换将在下个计费周期生效。"
+        "q": "我可以后续切换方案吗？",
+        "a": "可以，你随时可以升级或降级。你的数据将被安全保留。"
+      },
+      {
+        "q": "是否有免费试用？",
+        "a": "Alpha 永久免费。Pro 方案提供 14 天试用。Enterprise 试用请联系销售。"
+      },
+      {
+        "q": "年付如何计费？",
+        "a": "年付方案一次性收取且含 20% 折扣。你可随时切换为月付，切换将在下个计费周期生效。"
       },
       {
         "q": "可以随时取消订阅吗？",
-        "a": "可以。取消后，你可在当前周期结束前继续使用对应功能。"
+        "a": "可以。取消后，你可在当前计费周期结束前继续使用对应功能。"
       },
       {
         "q": "Team 方案如何计算成员？",
-        "a": "按实际加入工作区并拥有权限的成员计费；访客或只读账号可协商。"
+        "a": "我们按拥有工作区权限的活跃成员计费。只读访客可协商。"
       },
       {
         "q": "Enterprise 支持哪些集成？",
-        "a": "支持 SSO/SCIM、私有化部署、审计日志与 API 集成。详情可联系销售。"
+        "a": "支持 SSO/SCIM、私有化部署、审计日志与 API 集成。详情请联系销售。"
       }
     ]
   }

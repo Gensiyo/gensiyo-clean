@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/router";
 import { useTranslation } from "next-i18next";
 
@@ -7,9 +7,9 @@ type Size = "sm" | "md" | "lg";
 
 interface LanguageOption {
   code: "zh" | "en" | "de";
-  name: string;        // 英文名
-  nativeName: string;  // 自称
-  flag: string;        // emoji
+  name: string;
+  nativeName: string;
+  flag: string;
 }
 
 interface Props {
@@ -18,11 +18,10 @@ interface Props {
   showNativeNames?: boolean;
   size?: Size;
   className?: string;
-  /** 是否把选择持久化到 localStorage（默认 true） */
-  persist?: boolean;
+  persist?: boolean; // 是否记忆用户选择
 }
 
-const LANGUAGES: LanguageOption[] = [
+const ALL_LANGUAGES: LanguageOption[] = [
   { code: "zh", name: "Chinese", nativeName: "中文",   flag: "🇨🇳" },
   { code: "en", name: "English", nativeName: "English", flag: "🇺🇸" },
   { code: "de", name: "German",  nativeName: "Deutsch", flag: "🇩🇪" },
@@ -43,65 +42,87 @@ export default function AdvancedLanguageSwitcher({
   persist = true,
 }: Props) {
   const router = useRouter();
-  const { i18n } = useTranslation("common"); // 命名空间不重要，这里只拿 i18n
+  const { i18n } = useTranslation("common");
+  const sz = sizeClasses[size];
+
+  // 只显示 Next 配置中启用的语言
+  const options = useMemo(() => {
+    const list = (router.locales && router.locales.length ? router.locales : ["en", "zh", "de"]) as Array<LanguageOption["code"]>;
+    const set = new Set(list);
+    return ALL_LANGUAGES.filter(l => set.has(l.code));
+  }, [router.locales]);
+
+  // 当前语言（多层兜底）
+  const activeCode = useMemo<LanguageOption["code"]>(() => {
+    const raw = (router.locale || i18n.language || router.defaultLocale || "en").split("-")[0];
+    const code = (["en","zh","de"] as const).includes(raw as any) ? (raw as LanguageOption["code"]) : "en";
+    return code;
+  }, [router.locale, router.defaultLocale, i18n.language]);
+
+  const current = options.find(l => l.code === activeCode) || options[0] || ALL_LANGUAGES[0];
+
+  // UI 状态与引用
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const btnRef = useRef<HTMLButtonElement>(null);
-  const sz = sizeClasses[size];
 
-  // 读取当前 locale（只取主语言码）
-  const activeCode = (router.locale || i18n.language || "en").split("-")[0] as LanguageOption["code"];
-  const current = LANGUAGES.find(l => l.code === activeCode) || LANGUAGES[0];
+  // —— 持久化：localStorage + NEXT_LOCALE cookie —— //
+  const persistLocale = (locale: string) => {
+    if (!persist || typeof document === "undefined") return;
+    try {
+      localStorage.setItem("preferred-language", locale);
+      // 与 Next.js 对齐：设置 NEXT_LOCALE（1 年）
+      const expires = new Date();
+      expires.setFullYear(expires.getFullYear() + 1);
+      document.cookie = `NEXT_LOCALE=${locale}; Path=/; Expires=${expires.toUTCString()}`;
+    } catch {}
+  };
 
-  // 初次挂载时从 localStorage 恢复用户偏好
+  // 初次：从本地偏好恢复
   useEffect(() => {
-    if (!persist) return;
-    if (typeof window === "undefined") return;
+    if (!persist || typeof window === "undefined") return;
     const saved = localStorage.getItem("preferred-language");
     if (saved && saved !== activeCode) {
-      // 切换语言并跳转到当前路径的对应语言版本
-      void i18n.changeLanguage(saved);
       router.replace(router.asPath, router.asPath, { locale: saved });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // 点击外部关闭
+  // 点击外部/ESC 关闭 + 路由变更时关闭
   useEffect(() => {
-    function onDocMouseDown(e: MouseEvent) {
+    const onDocMouseDown = (e: MouseEvent) => {
       if (!menuRef.current) return;
-      const target = e.target as Node;
-      if (!menuRef.current.contains(target)) setIsOpen(false);
-    }
-    document.addEventListener("mousedown", onDocMouseDown);
-    return () => document.removeEventListener("mousedown", onDocMouseDown);
-  }, []);
-
-  // Esc 关闭
-  useEffect(() => {
-    function onKey(e: KeyboardEvent) {
+      if (!menuRef.current.contains(e.target as Node)) setIsOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setIsOpen(false);
-    }
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, []);
+    };
+    const onRoute = () => setIsOpen(false);
 
-  // 切换语言
+    document.addEventListener("mousedown", onDocMouseDown);
+    document.addEventListener("keydown", onKey);
+    router.events.on("routeChangeStart", onRoute);
+
+    return () => {
+      document.removeEventListener("mousedown", onDocMouseDown);
+      document.removeEventListener("keydown", onKey);
+      router.events.off("routeChangeStart", onRoute);
+    };
+  }, [router.events]);
+
+  // 切换语言（只 router.replace，Provider 会同步 i18n）
   const switchLanguage = async (locale: LanguageOption["code"]) => {
-    if (persist && typeof window !== "undefined") {
-      localStorage.setItem("preferred-language", locale);
-    }
-    await i18n.changeLanguage(locale);                    // 通知 i18next
-    router.push(router.asPath, router.asPath, { locale }); // 切换 Next.js 路由语言
+    persistLocale(locale);
+    await router.replace(router.asPath, router.asPath, { locale, scroll: false, shallow: true });
     setIsOpen(false);
-    // 可选：返回焦点到触发按钮，辅助可达性
     btnRef.current?.focus();
   };
 
   // minimal：单按钮循环
   if (variant === "minimal") {
-    const idx = LANGUAGES.findIndex(l => l.code === activeCode);
-    const next = LANGUAGES[(idx + 1) % LANGUAGES.length];
+    const list = options.length ? options : ALL_LANGUAGES;
+    const idx = Math.max(0, list.findIndex(l => l.code === activeCode));
+    const next = list[(idx + 1) % list.length];
 
     return (
       <button
@@ -144,7 +165,7 @@ export default function AdvancedLanguageSwitcher({
             className={`absolute top-full right-0 mt-2 w-48 bg-white dark:bg-slate-800 rounded-lg shadow-lg
                         border border-gray-200 dark:border-slate-700 py-2 z-50 ${sz.dropdown}`}
           >
-            {LANGUAGES.map((lng) => {
+            {(options.length ? options : ALL_LANGUAGES).map((lng) => {
               const active = lng.code === activeCode;
               return (
                 <button
@@ -180,6 +201,10 @@ export default function AdvancedLanguageSwitcher({
         ref={btnRef}
         onClick={() => setIsOpen(o => !o)}
         onMouseEnter={() => setIsOpen(true)}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowDown") setIsOpen(true);
+          if (e.key === "Escape") setIsOpen(false);
+        }}
         className={`${sz.button} rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-700
                     transition-colors duration-200 flex items-center gap-2`}
         aria-haspopup="menu"
@@ -211,7 +236,7 @@ export default function AdvancedLanguageSwitcher({
         </div>
 
         <div className="py-1">
-          {LANGUAGES.map((lng) => {
+          {(options.length ? options : ALL_LANGUAGES).map((lng) => {
             const active = lng.code === activeCode;
             return (
               <button
@@ -239,4 +264,3 @@ export default function AdvancedLanguageSwitcher({
     </div>
   );
 }
-
