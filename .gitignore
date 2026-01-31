@@ -48,3 +48,6 @@ next-env.d.ts
 # backups (do not typecheck / lint / commit)
 backup_pages/
 backup_mw/
+
+lint.log
+
