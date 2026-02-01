@@ -1,52 +1,51 @@
 {
   "compilerOptions": {
-    // --- Core Next ---
     "jsx": "preserve",
     "module": "ESNext",
-    "moduleResolution": "Bundler", // Next 13+ 推荐
+    "moduleResolution": "Bundler",
     "isolatedModules": true,
     "noEmit": true,
-    // --- Target / libs ---
     "target": "ES2020",
     "lib": [
       "ES2020",
-      "DOM"
+      "DOM",
+      "DOM.Iterable"
     ],
-    // --- Ergonomics / interop ---
     "allowJs": true,
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
+    "incremental": true,
     "resolveJsonModule": true,
-    // --- Paths alias ---
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
     "baseUrl": ".",
     "paths": {
       "@/*": [
         "src/*"
       ]
-    },
-    // --- Types for tests ---
-    "types": [
-      "jest",
-      "node"
-    ],
-    "incremental": true,
-    "plugins": [
-      {
-        "name": "next"
-      }
-    ]
+    }
   },
   "include": [
-    "**/*.ts",
-    "**/*.tsx",
     "next-env.d.ts",
-    "src",
-    "test",
-    ".next/types/**/*.ts"
+    ".next/types/**/*.ts",
+    "**/*.ts",
+    "**/*.tsx"
   ],
   "exclude": [
     "node_modules",
-    ".next"
+    ".next",
+    "backup",
+    "backup_pages",
+    "backup/**",
+    "backup_pages/**",
+    "**/*.bak",
+    "**/*.backup",
+    "**/*.old",
+    "**/pages_before_layout_cleanup/**",
+    "**/pages_*/**"
   ]
 }
