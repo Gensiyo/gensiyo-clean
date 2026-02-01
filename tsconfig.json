@@ -1,51 +1,57 @@
 {
   "compilerOptions": {
-    "jsx": "preserve",
-    "module": "ESNext",
-    "moduleResolution": "Bundler",
-    "isolatedModules": true,
-    "noEmit": true,
-    "target": "ES2020",
+    "target": "ES2022",
     "lib": [
-      "ES2020",
-      "DOM",
-      "DOM.Iterable"
+      "dom",
+      "dom.iterable",
+      "es2022"
     ],
     "allowJs": true,
-    "strict": true,
-    "esModuleInterop": true,
     "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
     "incremental": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
     "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "esModuleInterop": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ]
+    },
     "plugins": [
       {
         "name": "next"
       }
-    ],
-    "baseUrl": ".",
-    "paths": {
-      "@/*": [
-        "src/*"
-      ]
-    }
+    ]
   },
   "include": [
     "next-env.d.ts",
     ".next/types/**/*.ts",
-    "**/*.ts",
-    "**/*.tsx"
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "app/**/*.ts",
+    "app/**/*.tsx"
   ],
   "exclude": [
     "node_modules",
     ".next",
-    "backup",
-    "backup_pages",
+    "dist",
+    "out",
     "backup/**",
     "backup_pages/**",
-    "**/*.bak",
-    "**/*.backup",
-    "**/*.old",
-    "**/pages_before_layout_cleanup/**",
-    "**/pages_*/**"
+    "backup_mw/**",
+    "**/*.test.ts",
+    "**/*.test.tsx",
+    "**/*.spec.ts",
+    "**/*.spec.tsx",
+    "test/**",
+    "backup",
+    "backup_pages",
+    "backup_mw"
   ]
 }

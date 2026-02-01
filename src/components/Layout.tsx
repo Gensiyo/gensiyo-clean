@@ -4,8 +4,6 @@ import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
 import Header from "@/components/common/Header";
 import Footer from "@/components/common/Footer";
-import ThemeToggle from '@/components/common/ThemeToggle';
-
 export default function Layout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const { i18n } = useTranslation();

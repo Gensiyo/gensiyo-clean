@@ -10,7 +10,7 @@ export const ALL_NAMESPACES = [
   "footer",
   "mirror",
 ] as const;
-type NS = (typeof ALL_NAMESPACES)[number];
+type _NS = (typeof ALL_NAMESPACES)[number];
 type Lng = "en" | "zh" | "de";
 
 // —— 同步导入所有 JSON（最稳，不走异步）——

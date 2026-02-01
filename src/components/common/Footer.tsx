@@ -1,124 +1,115 @@
+"use client";
+
 // src/components/common/Footer.tsx
 import Link from "next/link";
-import { useTranslation } from "next-i18next";
+import { useTranslation } from "react-i18next";
 import Logo from "./Logo";
 
 interface FooterProps {
-  variant?: "default" | "minimal" | "landing";
-  showSocial?: boolean;
   className?: string;
 }
 
-type FooterItem = { label: string; href: string };
-type FooterCol = { title: string; items: FooterItem[] };
+type TFunc = (key: string, defaultValue?: string) => string;
 
-const SOCIAL_LINKS = [
-  { key: "x", labelKey: "social.x", href: "https://x.com/gensiyo", icon: <span>𝕏</span> },
-  { key: "github", labelKey: "social.github", href: "https://github.com/gensiyo", icon: <span>GH</span> }
-];
+export default function Footer({ className }: FooterProps) {
+  const { t: tRaw } = useTranslation();
+  const t = tRaw as unknown as TFunc;
 
-export default function Footer({
-  variant = "default",
-  showSocial = true,
-  className = ""
-}: FooterProps) {
-  const { t } = useTranslation("common");
+  const year = new Date().getFullYear();
 
-  // 读取 columns，并做数组兜底
-  const columnsRaw = t("footer.columns", { returnObjects: true }) as unknown;
-  const columns: FooterCol[] = Array.isArray(columnsRaw) ? (columnsRaw as FooterCol[]) : [];
-
-  // —— Minimal 版本 —— //
-  if (variant === "minimal") {
-    return (
-      <footer className={`bg-white dark:bg-slate-900 border-t border-gray-200 dark:border-slate-700 ${className}`}>
-        <div className="max-w-7xl mx-auto px-4 py-6">
-          <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
-            <Logo />
-            <p className="text-gray-600 dark:text-gray-400 text-sm">
-              {t("footer.legal")}
-            </p>
-          </div>
-        </div>
-      </footer>
-    );
-  }
-
-  // —— Default / Landing —— //
   return (
-    <footer className={`bg-white dark:bg-slate-900 border-t border-gray-200 dark:border-slate-700 ${className}`}>
-      <div className="max-w-7xl mx-auto px-4 py-12">
-        {/* 主体列 */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8">
-          {/* 品牌列 */}
-          <div className="lg:col-span-2">
-            <Logo />
-            <p className="text-gray-600 dark:text-gray-400 text-sm mb-6 max-w-sm">
-              {t("footer.company_desc")}
+    <footer
+      className={[
+        "border-t border-neutral-200/60 dark:border-neutral-800/60",
+        "bg-white/60 dark:bg-neutral-950/30 backdrop-blur",
+        "mt-16",
+        className ?? "",
+      ].join(" ")}
+    >
+      <div className="mx-auto max-w-6xl px-4 py-10">
+        <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+          {/* Brand */}
+          <div className="flex flex-col gap-3">
+            <div className="inline-flex items-center gap-3">
+              <Logo size="sm" variant="default" priority />
+              <span className="text-sm text-neutral-600 dark:text-neutral-400">
+                {t("footer.tagline", "Cognitive Infrastructure for a Fragmented World")}
+              </span>
+            </div>
+            <p className="text-xs text-neutral-500 dark:text-neutral-500 max-w-md leading-relaxed">
+              {t(
+                "footer.description",
+                "GENSIYO builds tools and language for clarity, responsibility, and long-term rational decision-making."
+              )}
             </p>
-
-            {showSocial && (
-              <div className="flex gap-4">
-                {SOCIAL_LINKS.map((s) => (
-                  <a
-                    key={s.key}
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-                    aria-label={t(s.labelKey)}
-                    title={t(s.labelKey)}
-                  >
-                    {s.icon}
-                  </a>
-                ))}
-              </div>
-            )}
           </div>
 
-          {/* 动态列 */}
-          <div className="lg:col-span-4 grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {columns.map((col, i) => (
-              <div key={i}>
-                <h3 className="font-semibold text-gray-900 dark:text-white mb-4">
-                  {col.title}
-                </h3>
-                <ul className="space-y-3">
-                  {(col.items ?? []).map((item, j) => (
-                    <li key={j}>
-                      <Link
-                        href={item.href}
-                        className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors text-sm"
-                      >
-                        {item.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+          {/* Links */}
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+            <div className="flex flex-col gap-3">
+              <div className="text-xs font-semibold tracking-wide text-neutral-900 dark:text-neutral-100">
+                {t("footer.sections.product", "Product")}
               </div>
-            ))}
-          </div>
-        </div>
-
-        {/* 底栏 */}
-        <div className="border-t border-gray-200 dark:border-slate-700 mt-8 pt-8">
-          <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
-            <p className="text-gray-600 dark:text-gray-400 text-sm">
-              {t("footer.legal")}
-            </p>
-            {/* ✅ 底部只保留 RSS */}
-            <div className="flex gap-6">
-              <Link
-                href="/rss"
-                className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 text-sm transition-colors"
-              >
-                RSS
+              <Link className="text-sm text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100" href="/learn">
+                {t("nav.learn", "Learn")}
+              </Link>
+              <Link className="text-sm text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100" href="/method">
+                {t("nav.method", "Method")}
+              </Link>
+              <Link className="text-sm text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100" href="/mirror">
+                {t("nav.mirror", "Mirror")}
               </Link>
             </div>
+
+            <div className="flex flex-col gap-3">
+              <div className="text-xs font-semibold tracking-wide text-neutral-900 dark:text-neutral-100">
+                {t("footer.sections.company", "Company")}
+              </div>
+              <Link className="text-sm text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100" href="/about">
+                {t("nav.about", "About")}
+              </Link>
+              <Link className="text-sm text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100" href="/contact">
+                {t("nav.contact", "Contact")}
+              </Link>
+              <Link className="text-sm text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100" href="/legal">
+                {t("nav.legal", "Legal")}
+              </Link>
+            </div>
+
+            <div className="flex flex-col gap-3">
+              <div className="text-xs font-semibold tracking-wide text-neutral-900 dark:text-neutral-100">
+                {t("footer.sections.social", "Social")}
+              </div>
+              {/* 如果你没有这些页面/外链，随时删掉 */}
+              <a
+                className="text-sm text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
+                href="https://x.com/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                X
+              </a>
+              <a
+                className="text-sm text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
+                href="https://www.linkedin.com/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                LinkedIn
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-10 flex flex-col gap-2 border-t border-neutral-200/60 dark:border-neutral-800/60 pt-6 md:flex-row md:items-center md:justify-between">
+          <div className="text-xs text-neutral-500 dark:text-neutral-500">
+            © {year} GENSIYO. {t("footer.rights", "All rights reserved.")}
+          </div>
+          <div className="text-xs text-neutral-500 dark:text-neutral-500">
+            {t("footer.note", "Built with long-term rationality.")}
           </div>
         </div>
       </div>
     </footer>
   );
 }
-

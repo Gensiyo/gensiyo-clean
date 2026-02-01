@@ -66,7 +66,7 @@ export default function Header({
           <div className="flex items-center">
             {/* 桌面：完整 Logo */}
             <div className="hidden sm:block">
-              <Logo size={config.logoSize} variant={logoVariant} showText={config.showText} priority />
+              <Logo size={config.logoSize} variant={logoVariant} _showText={config.showText} priority />
             </div>
             {/* 移动：紧凑 Logo */}
             <div className="block sm:hidden">

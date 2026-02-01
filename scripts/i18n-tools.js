@@ -1,18 +1,18 @@
 /** ========= 数组感知的结构校验工具 ========= */
 
 /** 生成对象“形状”：把叶子替换为 true，数组保留为元素形状列表 */
-function shapeOf(value) {
-  if (Array.isArray(value)) return value.map(shapeOf);
+function _shapeOf(value) {
+  if (Array.isArray(value)) return value.map(_shapeOf);
   if (value && typeof value === "object") {
     const out = {};
-    for (const k of Object.keys(value)) out[k] = shapeOf(value[k]);
+    for (const k of Object.keys(value)) out[k] = _shapeOf(value[k]);
     return out;
   }
   return true; // 叶子
 }
 
 /** 对比两个形状，记录差异（缺失/多余/类型不匹配） */
-function diffShapes(base, other, prefix = "") {
+function _diffShapes(base, other, prefix = "") {
   const issues = [];
 
   // 对象
@@ -28,7 +28,7 @@ function diffShapes(base, other, prefix = "") {
     }
     for (const k of baseKeys) {
       if (k in (other || {})) {
-        issues.push(...diffShapes(base[k], other[k], `${prefix}${k}.`));
+        issues.push(..._diffShapes(base[k], other[k], `${prefix}${k}.`));
       }
     }
     return issues;
@@ -44,7 +44,7 @@ function diffShapes(base, other, prefix = "") {
     for (let i = 0; i < maxLen; i++) {
       if (i >= base.length) issues.push(`EXTRA array item at ${prefix}[${i}]`);
       else if (i >= other.length) issues.push(`MISSING array item at ${prefix}[${i}]`);
-      else issues.push(...diffShapes(base[i], other[i], `${prefix}[${i}].`));
+      else issues.push(..._diffShapes(base[i], other[i], `${prefix}[${i}].`));
     }
     return issues;
   }

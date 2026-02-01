@@ -1,0 +1,15 @@
+node_modules
+.next
+out
+coverage
+
+backup
+backup/**
+backup_pages
+backup_pages/**
+backup_mw
+backup_mw/**
+
+**/*.bak
+**/*.save
+

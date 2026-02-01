@@ -1,7 +1,7 @@
 // 开发期：用内存 Map 代替数据库
 export type AssessmentReport = {
   reportId: string;
-  profile: Record<string, any>;
+  profile: Record<string, unknown>;
   scores: { focus?: number; planning?: number; reflection?: number; [k: string]: number | undefined };
   level: "A" | "B" | "C" | "D";
   advice: string[];

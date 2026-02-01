@@ -6,7 +6,7 @@ import { useMemo, useState } from "react";
 
 interface LogoProps {
   size?: "xs" | "sm" | "md" | "lg" | "xl";
-  showText?: boolean;
+  _showText?: boolean;
   variant?: "default" | "white" | "dark" | "icon-only" | "text-only";
   href?: string;
   className?: string;
@@ -26,7 +26,7 @@ const SIZE: Record<NonNullable<LogoProps["size"]>, SizeCfg> = {
 
 export default function Logo({
   size = "md",
-  showText = true,
+  _showText = true,
   variant = "default",
   href = "/",
   className = "",
@@ -143,7 +143,7 @@ export default function Logo({
 
 // 便捷变体
 export function LogoIcon(props: Omit<LogoProps, "variant">) {
-  return <Logo variant="icon-only" showText={false} {...props} />;
+  return <Logo variant="icon-only" _showText={false} {...props} />;
 }
 export function LogoText(props: Omit<LogoProps, "variant">) {
   return <Logo variant="text-only" {...props} />;

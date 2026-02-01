@@ -1,7 +1,17 @@
 import { cookies } from "next/headers";
-import { createServerClient, type CookieOptions } from "@supabase/ssr";
+import { createServerClient } from "@supabase/ssr";
 
-export async function createClient() {
+type CookieToSet = {
+  name: string;
+  value: string;
+  options?: Record<string, unknown>;
+};
+
+type CookieStoreWritable = {
+  set: (name: string, value: string, options?: Record<string, unknown>) => void;
+};
+
+export async function createSupabaseServerClient() {
   const cookieStore = await cookies();
 
   return createServerClient(
@@ -12,16 +22,21 @@ export async function createClient() {
         getAll() {
           return cookieStore.getAll();
         },
-        setAll(cookiesToSet) {
-          try {
-            cookiesToSet.forEach(({ name, value, options }) => {
-              cookieStore.set(name, value, options as CookieOptions);
-            });
-          } catch {
-            // Server Components may not allow setting cookies
+        setAll(cookiesToSet: CookieToSet[]) {
+          // Server Components / 某些上下文 cookieStore 可能是只读的：没有 set()
+          const writable = cookieStore as unknown as Partial<CookieStoreWritable>;
+          if (typeof writable.set !== "function") return;
+
+          for (const { name, value, options } of cookiesToSet) {
+            try {
+              writable.set(name, value, options);
+            } catch {
+              // 某些上下文禁止写 cookie：忽略，交给 middleware/route handler
+            }
           }
         },
       },
     }
   );
 }
+

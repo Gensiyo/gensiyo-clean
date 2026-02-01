@@ -1,33 +1,39 @@
-// src/components/ErrorBoundary.tsx
+"use client";
+
 import React from "react";
 
-type Props = { children: React.ReactNode };
-type State = { hasError: boolean; error?: any };
+type ErrorBoundaryProps = {
+  children: React.ReactNode;
+  fallback?: React.ReactNode;
+};
 
-export default class ErrorBoundary extends React.Component<Props, State> {
-  state: State = { hasError: false };
+type ErrorBoundaryState = {
+  hasError: boolean;
+  error?: Error;
+};
 
-  static getDerivedStateFromError(error: any) {
-    return { hasError: true, error };
+export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundaryState> {
+  state: ErrorBoundaryState = { hasError: false };
+
+  static getDerivedStateFromError(error: unknown): ErrorBoundaryState {
+    return { hasError: true, error: error instanceof Error ? error : new Error(String(error)) };
   }
 
-  componentDidCatch(error: any, info: any) {
-    // 你也可以发到日志系统
-    console.error("ErrorBoundary caught:", error, info);
+  componentDidCatch(error: unknown, info: unknown) {
+    // 这里可以接 Sentry/Log 服务
+    // console.error("ErrorBoundary caught:", error, info);
+    void error;
+    void info;
   }
 
   render() {
     if (this.state.hasError) {
-      return (
-        <div className="p-6 text-red-600 dark:text-red-400">
-          <h2 className="text-lg font-semibold mb-2">Something went wrong.</h2>
-          <pre className="text-sm whitespace-pre-wrap">
-            {String(this.state.error ?? "")}
-          </pre>
+      return this.props.fallback ?? (
+        <div className="p-6 text-sm text-gray-600 dark:text-gray-300">
+          Something went wrong.
         </div>
       );
     }
     return this.props.children;
   }
 }
-

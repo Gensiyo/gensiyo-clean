@@ -50,7 +50,7 @@ export default function Logo({
             height={32}
             className={`${classes.icon} rounded-lg`}
             priority={priority}
-            onError={(e) => {
+            onError={( _e) => {
               console.warn('Logo image failed to load, showing fallback');
             }}
           />

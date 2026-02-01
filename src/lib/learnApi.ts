@@ -5,7 +5,7 @@ export const LearnAPI = {
       const r = await fetch('/api/v1/learn/alpha');
       return r.json();
     },
-    async submit(payload: any) {
+    async submit(payload: unknown) {
       const r = await fetch('/api/v1/learn/alpha', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -19,7 +19,7 @@ export const LearnAPI = {
       const r = await fetch('/api/v1/learn/beta');
       return r.json();
     },
-    async submit(payload: any) {
+    async submit(payload: unknown) {
       const r = await fetch('/api/v1/learn/beta', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -33,7 +33,7 @@ export const LearnAPI = {
       const r = await fetch('/api/v1/learn/pro');
       return r.json();
     },
-    async submit(payload: any) {
+    async submit(payload: unknown) {
       const r = await fetch('/api/v1/learn/pro', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -47,7 +47,7 @@ export const LearnAPI = {
       const r = await fetch('/api/v1/learn/enterprise');
       return r.json();
     },
-    async submit(payload: any) {
+    async submit(payload: unknown) {
       const r = await fetch('/api/v1/learn/enterprise', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

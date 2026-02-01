@@ -3,8 +3,6 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
-import ThemeToggle from '@/components/common/ThemeToggle';
-
 type DropdownItem = {
   label: string;
   href: string;

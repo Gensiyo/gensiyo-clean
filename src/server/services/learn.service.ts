@@ -66,7 +66,7 @@ export const LearnService = {
   },
 
   // 占位：提交并返回一个简要结果
-  submitStage(stage: LearnStage, payload: any) {
+  submitStage(stage: LearnStage, payload: unknown) {
     return {
       stage,
       received: payload,

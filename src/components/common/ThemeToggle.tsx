@@ -1,84 +1,60 @@
-// src/components/common/ThemeToggle.tsx
-import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { Moon, Sun, Monitor } from 'lucide-react';
+"use client";
 
-type Theme = 'light' | 'dark' | 'system';
+import { useMemo } from "react";
+import { useTheme } from "next-themes";
+import { useTranslation } from "react-i18next";
+
+type Theme = "light" | "dark" | "system";
+type TFunc = (key: string, defaultValue?: string) => string;
+
+function getThemeLabel(theme: Theme, t: TFunc): string {
+  switch (theme) {
+    case "light":
+      return t("theme.light", "Light mode");
+    case "dark":
+      return t("theme.dark", "Dark mode");
+    case "system":
+      return t("theme.system", "System mode");
+    default:
+      return "";
+  }
+}
 
 export default function ThemeToggle() {
-  const { t } = useTranslation('common');
-  const [theme, setTheme] = useState<Theme>('system');
-  const [mounted, setMounted] = useState(false);
+  const { theme, setTheme, resolvedTheme } = useTheme();
+  const { t: tRaw } = useTranslation();
 
-  // 仅在客户端渲染后执行
-  useEffect(() => {
-    setMounted(true);
-    const savedTheme = (localStorage.getItem('theme') as Theme) || 'system';
-    setTheme(savedTheme);
-    applyTheme(savedTheme);
-  }, []);
+  // react-i18next 的 t 在你的工程里被推断成 unknown（通常是类型配置未接入）
+  // 这里用一个安全的函数签名兜底即可，不影响运行
+  const t = tRaw as unknown as TFunc;
 
-  const applyTheme = (newTheme: Theme) => {
-    const root = document.documentElement;
-    
-    if (newTheme === 'system') {
-      const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      root.classList.toggle('dark', systemTheme === 'dark');
-    } else {
-      root.classList.toggle('dark', newTheme === 'dark');
-    }
-  };
+  const current = (theme ?? "system") as Theme;
 
-  const handleThemeChange = (newTheme: Theme) => {
-    setTheme(newTheme);
-    localStorage.setItem('theme', newTheme);
-    applyTheme(newTheme);
-  };
+  const label = useMemo(() => {
+    // resolvedTheme 可能是 'light' | 'dark' | undefined
+    // 但我们 UI 显示仍以用户选择的 theme 为准
+    return getThemeLabel(current, t);
+  }, [current, t]);
 
-  // 避免服务端渲染时的闪烁
-  if (!mounted) {
-    return (
-      <div className="w-10 h-10 rounded-lg bg-gray-200 dark:bg-gray-700 animate-pulse"></div>
-    );
+  function cycle() {
+    const next: Theme =
+      current === "light" ? "dark" : current === "dark" ? "system" : "light";
+    setTheme(next);
   }
 
   return (
-    <div className="relative inline-block">
-      <button
-        onClick={() => {
-          const themes: Theme[] = ['light', 'dark', 'system'];
-          const currentIndex = themes.indexOf(theme);
-          const nextTheme = themes[(currentIndex + 1) % themes.length];
-          handleThemeChange(nextTheme);
-        }}
-        className="p-2 rounded-lg bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
-        aria-label={t('theme.toggle', 'Toggle theme')}
-        title={getThemeLabel(theme, t)}
-      >
-        {theme === 'light' && <Sun className="w-5 h-5 text-yellow-500" />}
-        {theme === 'dark' && <Moon className="w-5 h-5 text-blue-400" />}
-        {theme === 'system' && <Monitor className="w-5 h-5 text-gray-600 dark:text-gray-300" />}
-      </button>
-
-      {/* 可选：显示当前主题文字 */}
-      <span className="ml-2 text-sm text-gray-600 dark:text-gray-300 hidden sm:inline">
-        {getThemeLabel(theme, t)}
+    <button
+      type="button"
+      onClick={cycle}
+      className="inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-sm hover:bg-black/5 dark:hover:bg-white/10"
+      aria-label={label}
+      title={label}
+    >
+      <span className="opacity-80">
+        {resolvedTheme === "dark" ? "🌙" : "☀️"}
       </span>
-    </div>
+      <span>{label}</span>
+    </button>
   );
-}
-
-// 辅助函数：获取主题标签
-function getThemeLabel(theme: Theme, t: any): string {
-  switch (theme) {
-    case 'light':
-      return t('theme.light', 'Light mode');
-    case 'dark':
-      return t('theme.dark', 'Dark mode');
-    case 'system':
-      return t('theme.system', 'System mode');
-    default:
-      return '';
-  }
 }
 

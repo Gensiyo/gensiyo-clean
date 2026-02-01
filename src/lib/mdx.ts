@@ -6,38 +6,57 @@ import { serialize } from "next-mdx-remote/serialize";
 
 const CONTENT_ROOT = path.join(process.cwd(), "src/content/learn");
 
-export function getAllCourseSlugs(locale = "zh") {
-  const dir = path.join(CONTENT_ROOT, locale);
-  if (!fs.existsSync(dir)) return [];
-  return fs
-    .readdirSync(dir)
-    .filter((f) => f.endsWith(".mdx"))
-    .map((f) => f.replace(/\.mdx$/, ""));
-}
-
-export async function getCourseMdx(locale: string, slug: string) {
-  const filePath = path.join(CONTENT_ROOT, locale, `${slug}.mdx`);
-  const source = fs.readFileSync(filePath, "utf-8");
-  const { content, data: frontMatter } = matter(source);
-  const mdxSource = await serialize(content, { scope: frontMatter });
-  return { mdxSource, frontMatter };
-}
-
-export async function buildStaticPaths(locales = ["en", "zh", "de"]) {
-  const paths: { params: { slug: string }; locale?: string }[] = [];
-  for (const lng of locales) {
-    const slugs = getAllCourseSlugs(lng);
-    slugs.forEach((slug) => paths.push({ params: { slug }, locale: lng }));
+function ensureAbsoluteFile(slugParts: string[]): string {
+  const file = path.join(CONTENT_ROOT, ...slugParts) + ".mdx";
+  if (!file.startsWith(CONTENT_ROOT)) {
+    throw new Error("Invalid slug path");
   }
-  return { paths, fallback: false as const };
+  return file;
 }
 
-export async function buildStaticProps(ctx: { params?: { slug?: string }; locale?: string }) {
-  const slug = ctx.params?.slug!;
-  const locale = ctx.locale ?? "zh";
-  const { mdxSource, frontMatter } = await getCourseMdx(locale, slug);
+export function listLearnSlugs(): string[][] {
+  function walk(dir: string, baseParts: string[] = []): string[][] {
+    if (!fs.existsSync(dir)) return [];
+    const entries = fs.readdirSync(dir, { withFileTypes: true });
+
+    const out: string[][] = [];
+    for (const e of entries) {
+      if (e.name.startsWith(".")) continue;
+      const full = path.join(dir, e.name);
+      if (e.isDirectory()) {
+        out.push(...walk(full, [...baseParts, e.name]));
+      } else if (e.isFile() && e.name.endsWith(".mdx")) {
+        out.push([...baseParts, e.name.replace(/\.mdx$/, "")]);
+      }
+    }
+    return out;
+  }
+
+  return walk(CONTENT_ROOT);
+}
+
+export async function getLearnMdx(slugParts: string[]) {
+  const file = ensureAbsoluteFile(slugParts);
+  if (!fs.existsSync(file)) {
+    throw new Error(`MDX not found: ${slugParts.join("/")}`);
+  }
+
+  const raw = fs.readFileSync(file, "utf8");
+  const { content, data } = matter(raw);
+
+  const mdxSource = await serialize(content, {
+    scope: data as Record<string, unknown>,
+  });
+
+  // ✅ 关键：不用 ?. + !，改为显式判空
+  if (!mdxSource) {
+    throw new Error(`MDX serialize returned empty for: ${slugParts.join("/")}`);
+  }
+
   return {
-    props: { mdxSource, frontMatter, locale },
+    frontMatter: (data ?? {}) as Record<string, unknown>,
+    mdxSource,
+    slug: slugParts.join("/"),
   };
 }
 

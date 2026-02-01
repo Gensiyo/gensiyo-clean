@@ -7,7 +7,7 @@ export type HistoryItem = {
   score: number;         // 0..N
   total: number;         // N
   dimensions: Record<string, number>; // 0..100
-  meta?: Record<string, any>;
+  meta?: Record<string, unknown>;
 };
 
 const KEY = "gensiyo_history_v1";
