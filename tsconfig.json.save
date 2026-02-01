@@ -1,0 +1,78 @@
+{
+  "compilerOptions": {
+    // ...你已有的这些
+    "jsx": "preserve",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "isolatedModules": true,
+    "noEmit": true,
+    "target": "ES2020",
+    "lib": ["ES2020", "DOM"],
+    "allowJs": true,
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true
+
+    // ⚠️ 注意：这里是 compilerOptions 的最后一项就别再加逗号
+  },
+
+  "exclude": [
+    "node_modules",
+    "backup_pages/**",
+    "backup/**",
+    "**/*.bak",
+    "**/*.backup.*"
+  ]
+}
+x{
+  "compilerOptions": {
+    // --- Core Next ---
+    "jsx": "preserve",
+    "module": "ESNext",
+    "moduleResolution": "Bundler", // Next 13+ 推荐
+    "isolatedModules": true,
+    "noEmit": true,
+    // --- Target / libs ---
+    "target": "ES2020",
+    "lib": [
+      "ES2020",
+      "DOM"
+    ],
+    // --- Ergonomics / interop ---
+    "allowJs": true,
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    // --- Paths alias ---
+    "baseUrl": ".",
+    "paths": {
+      "@/*": [
+        "src/*"
+      ]
+    },
+    // --- Types for tests ---
+    "types": [
+      "jest",
+      "node"
+    ],
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ]
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    "next-env.d.ts",
+    "src",
+    "test",
+    ".next/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    ".next"
+  ]
+}

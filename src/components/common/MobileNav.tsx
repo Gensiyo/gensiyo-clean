@@ -24,14 +24,21 @@ export default function MobileNav() {
   const [open, setOpen] = useState(false);
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
 
-  // 读取 i18n 数据
-  const primaryNav = (t("nav.primary", { returnObjects: true }) as PrimaryItem[]) ?? [];
-  const dropdownAll = (t("nav.dropdown", { returnObjects: true }) as {
-    mirror?: DropGroup;
-    learn?: DropGroup;
-    connect?: DropGroup;
-    [k: string]: DropGroup | undefined;
-  }) ?? {};
+  // 读取 i18n 数据（useMemo 保持引用稳定，避免 useMemo deps 警告）
+const primaryNav = useMemo(() => {
+  return (t("nav.primary", { returnObjects: true }) as PrimaryItem[]) ?? [];
+}, [t]);
+
+const dropdownAll = useMemo(() => {
+  return (
+    (t("nav.dropdown", { returnObjects: true }) as {
+      mirror?: DropGroup;
+      learn?: DropGroup;
+      connect?: DropGroup;
+      [k: string]: DropGroup | undefined;
+    }) ?? {}
+  );
+}, [t]);
 
   // 主导航里哪些项有下拉
   const navWithMeta = useMemo(

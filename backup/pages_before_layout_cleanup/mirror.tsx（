@@ -1,9 +1,0 @@
-// src/pages/mirror.tsx
-export default function LegacyMirror() { return null; }
-
-export async function getServerSideProps() {
-  return {
-    redirect: { destination: '/products/mirror/alpha', permanent: false },
-  };
-}
-

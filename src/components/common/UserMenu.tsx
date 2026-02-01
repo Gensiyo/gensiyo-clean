@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState, useRef, useEffect } from "react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
@@ -222,11 +223,10 @@ export default function UserMenu({
           aria-expanded={isDropdownOpen}
         >
           {user?.avatar ? (
-            <img
-              src={user.avatar}
+            
+<Image src={user.avatar}
               alt={user.name || user.email || "User"}
-              className="w-8 h-8 rounded-full object-cover"
-            />
+              width={32} height={32} className="w-8 h-8 rounded-full object-cover" unoptimized />
           ) : (
             <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
               <span className="text-white font-medium text-sm">
@@ -261,11 +261,10 @@ export default function UserMenu({
           <div className="px-4 py-3 border-b border-gray-200 dark:border-slate-700">
             <div className="flex items-center gap-3">
               {user?.avatar ? (
-                <img
-                  src={user.avatar}
+                
+<Image src={user.avatar}
                   alt={user.name || user.email || "User"}
-                  className="w-10 h-10 rounded-full object-cover"
-                />
+                  width={40} height={40} className="w-10 h-10 rounded-full object-cover" unoptimized />
               ) : (
                 <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to purple-600 flex items-center justify-center">
                   <span className="text-white font-medium">
