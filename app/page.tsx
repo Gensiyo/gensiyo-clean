@@ -22,11 +22,11 @@ function EntryCard({ title, desc, href, badge }: Entry) {
         <div className="space-y-2">
           <div className="flex items-center gap-2">
             <h3 className="text-base font-semibold">{title}</h3>
-            {badge ? (
+            {badge && (
               <span className="text-[11px] rounded-full border px-2 py-0.5 opacity-80">
                 {badge}
               </span>
-            ) : null}
+            )}
           </div>
           <p className="text-sm opacity-80 leading-relaxed">{desc}</p>
         </div>
@@ -48,7 +48,7 @@ export default async function HomePage() {
     },
     {
       title: "Mirror",
-      desc: "Reflect decision conditions (state) before Method is applied.",
+      desc: "Reflect decision conditions before Method is applied.",
       href: "/mirror",
     },
     {
@@ -58,12 +58,12 @@ export default async function HomePage() {
     },
     {
       title: "About",
-      desc: "GENSIYO 1.0 architecture and how the system fits together.",
+      desc: "GENSIYO architecture and system overview.",
       href: "/about/architecture",
     },
     {
       title: "OCE™ Quick Scan",
-      desc: "9 questions to scan organizational cognitive health (CSI / II / DFL).",
+      desc: "Scan organizational cognitive health (CSI / II / DFL).",
       href: "/for-organizations/quick-scan",
       badge: "Start here",
     },
@@ -71,19 +71,19 @@ export default async function HomePage() {
 
   return (
     <div>
-      {/* 主文案（来自 MD） */}
+      {/* ===== Hero / MD Content ===== */}
       <MDXPage
         title="GENSIYO"
         subtitle="Decision governance for irreversible consequences."
         html={content.html}
       />
 
-      {/* ✅ Home 入口：让用户一进来就知道从哪里开始 */}
+      {/* ===== Entry Section ===== */}
       <section className="mx-auto max-w-3xl px-6 pb-10 space-y-4">
         <header className="space-y-1">
           <h2 className="text-base font-semibold">Start</h2>
           <p className="text-sm opacity-75">
-            Choose an entry. Learn builds foundations, Mirror reflects state, Method governs action.
+            Learn builds foundations. Mirror reflects state. Method governs action.
           </p>
         </header>
 
@@ -94,27 +94,23 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Flow Map（结构总览） */}
+      {/* ===== Flow Map ===== */}
       <div className="mx-auto max-w-3xl px-6 pb-16">
         <FlowMap lang={lang} />
       </div>
-    </div>
-  );
-}
 
-// app/page.tsx 的 FlowMap 区块内（你现在的 FlowMap 也可以保留）
-      {/* ✅ Cognitive Dynamics (θ-space) */}
+      {/* ===== Cognitive Dynamics (θ-space) ===== */}
       <section className="mx-auto max-w-3xl px-6 pb-16 space-y-4">
         <header className="space-y-1">
           <h2 className="text-base font-semibold">Cognitive Dynamics</h2>
           <p className="text-sm opacity-75">
-            Two attractor trajectories in θ-space (defensive vs generative) and the phase-transition threshold θc.
+            Two attractor trajectories in θ-space (defensive vs generative)
+            and the phase-transition threshold θc.
           </p>
         </header>
 
         <div className="rounded-2xl border overflow-hidden">
           <div className="relative w-full" style={{ aspectRatio: "900 / 420" }}>
-            {/* 用 next/image 也行，但这里用原生 img 更“零依赖、零坑” */}
             <img
               src="/theta-space.v1.svg"
               alt="θ-space attractor map"
@@ -124,27 +120,33 @@ export default async function HomePage() {
         </div>
 
         <div className="flex flex-wrap gap-2">
-          <a
-            className="rounded-md border px-3 py-1.5 text-sm hover:bg-black/5 dark:hover:bg-white/10 transition"
+          <Link
             href="/learn/cognitive-economy/non-zero-dynamics"
+            className="rounded-md border px-3 py-1.5 text-sm hover:bg-black/5 dark:hover:bg-white/10 transition"
           >
             Open module →
-          </a>
+          </Link>
 
-          <a
-            className="rounded-md border px-3 py-1.5 text-sm opacity-80 hover:bg-black/5 dark:hover:bg-white/10 transition"
+          <Link
             href="/learn/cognitive-economy"
+            className="rounded-md border px-3 py-1.5 text-sm opacity-80 hover:bg-black/5 dark:hover:bg-white/10 transition"
           >
-            Open Cognitive Economy Map →
-          </a>
+            Open Cognitive Economy →
+          </Link>
         </div>
       </section>
-<div className="mx-auto max-w-5xl px-6 pb-16">
-  <div className="rounded-2xl border overflow-hidden">
-    <img
-      src="/gensiyo-visual-map.v1.svg"
-      alt="GENSIYO Visual Map v1.1"
-      className="w-full h-auto"
-    />
-  </div>
-</div>
+
+      {/* ===== Visual Map ===== */}
+      <div className="mx-auto max-w-5xl px-6 pb-16">
+        <div className="rounded-2xl border overflow-hidden">
+          <img
+            src="/gensiyo-visual-map.v1.svg"
+            alt="GENSIYO Visual Map"
+            className="w-full h-auto"
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
