@@ -1,6 +1,4 @@
-/** ========= 数组感知的结构校验工具 ========= */
 
-/** 生成对象“形状”：把叶子替换为 true，数组保留为元素形状列表 */
 function _shapeOf(value) {
   if (Array.isArray(value)) return value.map(_shapeOf);
   if (value && typeof value === "object") {
@@ -8,14 +6,11 @@ function _shapeOf(value) {
     for (const k of Object.keys(value)) out[k] = _shapeOf(value[k]);
     return out;
   }
-  return true; // 叶子
 }
 
-/** 对比两个形状，记录差异（缺失/多余/类型不匹配） */
 function _diffShapes(base, other, prefix = "") {
   const issues = [];
 
-  // 对象
   if (base && typeof base === "object" && !Array.isArray(base)) {
     const baseKeys = Object.keys(base);
     const otherKeys = other && typeof other === "object" && !Array.isArray(other) ? Object.keys(other) : [];
@@ -34,7 +29,6 @@ function _diffShapes(base, other, prefix = "") {
     return issues;
   }
 
-  // 数组
   if (Array.isArray(base)) {
     if (!Array.isArray(other)) {
       issues.push(`TYPE mismatch at ${prefix.slice(0, -1)} (array vs non-array)`);
@@ -49,7 +43,6 @@ function _diffShapes(base, other, prefix = "") {
     return issues;
   }
 
-  // 叶子 -> 无需比较内容（结构一致即可）
   return issues;
 }
 
@@ -60,17 +53,11 @@ const LOCALES_DIR = path.join(process.cwd(), 'public', 'locales');
 const SUPPORTED_LOCALES = ['zh', 'en', 'de'];
 const NAMESPACES = ['common', 'mirror'];
 
-/**
- * 多语言开发工具类
- */
 class I18nDevTools {
   constructor() {
     this.ensureDirectories();
   }
 
-  /**
-   * 确保目录结构存在
-   */
   ensureDirectories() {
     if (!fs.existsSync(LOCALES_DIR)) {
       fs.mkdirSync(LOCALES_DIR, { recursive: true });
@@ -84,9 +71,6 @@ class I18nDevTools {
     }
   }
 
-  /**
-   * 添加新的翻译键
-   */
   addTranslationKey(namespace, keyPath, translations) {
     console.log(`🔧 添加翻译键: ${namespace}.${keyPath}`);
 
@@ -103,18 +87,13 @@ class I18nDevTools {
         }
       }
 
-      // 设置嵌套值
       this.setNestedValue(data, keyPath, translations[locale] || `[${locale}] ${keyPath}`);
 
-      // 写回文件
       fs.writeFileSync(filePath, JSON.stringify(data, null, 2) + '\n', 'utf8');
       console.log(`  ✅ 更新 ${locale}/${namespace}.json`);
     }
   }
 
-  /**
-   * 删除翻译键
-   */
   removeTranslationKey(namespace, keyPath) {
     console.log(`🗑️  删除翻译键: ${namespace}.${keyPath}`);
 
@@ -134,16 +113,11 @@ class I18nDevTools {
     }
   }
 
-  /**
-   * 同步翻译键结构
-   */
   syncTranslationKeys() {
     console.log('🔄 同步翻译键结构...\n');
 
     for (const namespace of NAMESPACES) {
       console.log(`📋 处理 ${namespace} 命名空间:`);
-
-      // 收集所有键
       const allKeys = new Set();
       const translationData = {};
 
@@ -165,14 +139,12 @@ class I18nDevTools {
         }
       }
 
-      // 为每个语言添加缺失的键
       for (const locale of SUPPORTED_LOCALES) {
         const data = translationData[locale];
         let updated = false;
 
         for (const key of allKeys) {
           if (!this.getNestedValue(data, key)) {
-            // 尝试从中文版本获取值，否则使用占位符
             const zhValue = this.getNestedValue(translationData['zh'], key);
             const fallbackValue = zhValue || `[${locale}] ${key}`;
             
@@ -195,9 +167,6 @@ class I18nDevTools {
     }
   }
 
-  /**
-   * 生成翻译模板
-   */
   generateTemplate(namespace, outputPath) {
     console.log(`📝 生成 ${namespace} 翻译模板...`);
 
@@ -207,7 +176,6 @@ class I18nDevTools {
       de: {}
     };
 
-    // 从现有文件收集结构
     const zhFile = path.join(LOCALES_DIR, 'zh', `${namespace}.json`);
     if (fs.existsSync(zhFile)) {
       try {
@@ -230,9 +198,6 @@ class I18nDevTools {
     console.log(`✅ 模板已保存到: ${outputFilePath}`);
   }
 
-  /**
-   * 验证翻译文件
-   */
   validateTranslations() {
     console.log('🔍 验证翻译文件...\n');
 
@@ -243,7 +208,6 @@ class I18nDevTools {
 
       const translationData = {};
       
-      // 加载所有语言数据
       for (const locale of SUPPORTED_LOCALES) {
         const filePath = path.join(LOCALES_DIR, locale, `${namespace}.json`);
         
@@ -260,7 +224,6 @@ class I18nDevTools {
         }
       }
 
-      // 比较键结构
       const baseKeys = this.getDeepKeys(translationData['zh'] || {});
       
       for (const locale of SUPPORTED_LOCALES) {
@@ -295,9 +258,6 @@ class I18nDevTools {
     }
   }
 
-  /**
-   * 工具方法：设置嵌套值
-   */
   setNestedValue(obj, path, value) {
     const keys = path.split('.');
     let current = obj;
@@ -313,16 +273,10 @@ class I18nDevTools {
     current[keys[keys.length - 1]] = value;
   }
 
-  /**
-   * 工具方法：获取嵌套值
-   */
   getNestedValue(obj, path) {
     return path.split('.').reduce((current, key) => current && current[key], obj);
   }
 
-  /**
-   * 工具方法：删除嵌套值
-   */
   deleteNestedValue(obj, path) {
     const keys = path.split('.');
     let current = obj;
@@ -336,9 +290,6 @@ class I18nDevTools {
     delete current[keys[keys.length - 1]];
   }
 
-  /**
-   * 工具方法：获取所有深层键
-   */
   getDeepKeys(obj, prefix = '') {
     let keys = [];
 
@@ -356,7 +307,6 @@ class I18nDevTools {
   }
 }
 
-// CLI 接口
 function main() {
   const tools = new I18nDevTools();
   const command = process.argv[2];
@@ -399,43 +349,31 @@ function main() {
     case 'help':
     default:
       console.log(`
-🌍 多语言开发工具
 
-用法:
   node scripts/i18n-tools.js <command> [options]
 
-命令:
-  add <namespace> <key> [zh] [en] [de]  添加新的翻译键
-  remove <namespace> <key>              删除翻译键
-  sync                                  同步所有语言的键结构
-  validate                              验证翻译文件完整性
-  template <namespace> [output]         生成翻译模板
-  help                                  显示帮助信息
+  remove <namespace> <key>              
+  sync                                 
+  validate                              
+  template <namespace> [output]         
+  help                                 
 
-示例:
-  # 添加新的翻译键
   node scripts/i18n-tools.js add mirror "hero.newKey" "新标题" "New Title" "Neuer Titel"
   
-  # 删除翻译键
   node scripts/i18n-tools.js remove mirror "hero.oldKey"
   
-  # 同步所有语言
   node scripts/i18n-tools.js sync
   
-  # 验证翻译文件
   node scripts/i18n-tools.js validate
   
-  # 生成模板
   node scripts/i18n-tools.js template mirror mirror-template.json
       `);
       break;
   }
 }
 
-// 导出类以供其他脚本使用
 module.exports = I18nDevTools;
 
-// 如果直接运行此脚本
 if (require.main === module) {
   main();
 }

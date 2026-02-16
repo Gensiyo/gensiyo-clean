@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2BB3FF"/>
+      <stop offset="100%" stop-color="#0077FF"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="256" cy="256" r="220"
+    stroke="url(#gLight)"
+    stroke-width="28"
+    fill="none" />
+
+  <path d="M 120 256 Q 256 350 392 256"
+    stroke="url(#gLight)"
+    stroke-width="28"
+    fill="none"
+    stroke-linecap="round" />
+
+  <line x1="256" y1="256" x2="256" y2="410"
+    stroke="url(#gLight)"
+    stroke-width="28"
+    stroke-linecap="round" />
+
+  <polygon points="256,150 270,230 350,256 270,282 256,362 242,282 162,256 242,230"
+    fill="url(#gLight)" />
+</svg>
+

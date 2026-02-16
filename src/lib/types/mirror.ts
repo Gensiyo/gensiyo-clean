@@ -14,19 +14,15 @@ export const MirrorVersion = z.enum([
 ]);
 export type MirrorVersion = z.infer<typeof MirrorVersion>;
 
-/** 通用 User Id */
 export const UserId = z.string().min(1);
 
-/** ========== assessment ========== */
 
-/** 请求：获取题目 */
 export const AssessmentQuerySchema = z.object({
   version: MirrorVersion,
   locale: z.string().default("en"),
 });
 export type AssessmentQuery = z.infer<typeof AssessmentQuerySchema>;
 
-/** 返回：题目 */
 export const AssessmentItemSchema = z.object({
   id: z.string(),
   type: z.enum(["single", "multi", "scale", "text"]).default("single"),
@@ -52,14 +48,11 @@ export const AssessmentResponseSchema = z.object({
 });
 export type AssessmentResponse = z.infer<typeof AssessmentResponseSchema>;
 
-/** ========== training ========== */
 
-/** 请求：创建训练任务 / 提交训练状态 */
 export const TrainingCreateBodySchema = z.object({
   userId: UserId,
   version: MirrorVersion,
   goal: z.string().min(1).optional(),
-  // 可选：上一次训练反馈或状态
   prev: z
     .object({
       completedAt: z.string().datetime().optional(),
@@ -89,13 +82,10 @@ export const TrainingCreateResponseSchema = z.object({
 });
 export type TrainingCreateResponse = z.infer<typeof TrainingCreateResponseSchema>;
 
-/** ========== results ========== */
 
-/** 请求：提交答卷/训练结果并获取报告 */
 export const ResultsPostBodySchema = z.object({
   userId: UserId,
   version: MirrorVersion,
-  // 答卷数据/训练数据（结构示例——可按需扩展）
   payload: z.object({
     answers: z
       .array(

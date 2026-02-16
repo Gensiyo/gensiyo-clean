@@ -1,112 +1,158 @@
-// app/method/page.tsx
-import type { Metadata } from "next";
 import Link from "next/link";
+import ContentLayout from "@/components/ContentLayout";
+import { getLangFromRequest } from "@/lib/lang";
+import { getMethodContent } from "@/lib/mdx";
 
-export const metadata: Metadata = {
-  title: "Method | GENSIYO",
-  description:
-    "GENSIYO Method: a calm, structured way to think before you act — clarity, responsibility, and reversibility checks.",
-};
+import CognitiveModeBanner from "@/components/method/CognitiveModeBanner";
+import { getCognitiveMode, recommendedC3RSlug } from "@/lib/method/cognitive-mode";
+import ThetaSpace from "@/components/theta/ThetaSpace";
 
-type Step = {
-  title: string;
-  desc: string;
-  href?: string;
-  badge?: string;
-};
+type SP = Record<string, string | string[] | undefined>;
 
-const steps: Step[] = [
-  {
-    title: "Before You Begin",
-    desc: "Set expectations, prepare time and attention, and avoid impulsive starts.",
-    href: "/method/before-you-begin",
-    badge: "Start here",
-  },
-  {
-    title: "Decision Checkpoint",
-    desc: "Quick triage: urgency, emotional load, reversibility, and cost of being wrong.",
-    href: "/mirror",
-  },
-  {
-    title: "Anti-Polarization",
-    desc: "Reduce escalation: define boundaries, separate facts from identity, and slow narratives down.",
-    href: "/connect",
-  },
-  {
-    title: "Learning Loop",
-    desc: "Turn outcomes into improvements: post-action review, bias checks, and skill upgrades.",
-    href: "/learn",
-  },
-];
+function pick(sp: SP, k: string) {
+  const v = sp[k];
+  return Array.isArray(v) ? v[0] : v;
+}
 
-export default function MethodPage() {
+function keepStringParams(sp: SP): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const [k, v] of Object.entries(sp)) {
+    if (typeof v === "string" && v.trim() !== "") out[k] = v;
+  }
+  return out;
+}
+
+export default async function MethodPage({
+  searchParams,
+}: {
+  searchParams: Promise<SP>;
+}) {
+  const lang = await getLangFromRequest();
+  const content = await getMethodContent(lang);
+
+  const sp = await searchParams;
+
+  // Mirror state
+  const from = pick(sp, "from"); // irm-01 | irm-02 | irm-03
+  const cooled = pick(sp, "cooled") === "1";
+  const boundary = pick(sp, "boundary") === "1";
+
+  // Guard state
+  const guard = pick(sp, "guard"); // pass | stop
+  const lock = pick(sp, "lock"); // record,exit,thirdparty,...
+
+  const mode = getCognitiveMode({ from, cooled, boundary, guard, lock });
+  const slug = recommendedC3RSlug(mode);
+
+  const kept = keepStringParams(sp);
+  const query = new URLSearchParams(kept).toString();
+
+  const recommendedHref = query ? `/method/c3r/${slug}?${query}` : `/method/c3r/${slug}`;
+
+  const link = (href: string) => (query ? `${href}?${query}` : href);
+
+  const showMode = Boolean(from || guard || lock);
+
   return (
-    <main className="mx-auto max-w-4xl px-6 py-12">
-      <header className="mb-10">
-        <p className="text-sm text-gray-500 dark:text-gray-400">GENSIYO · Method</p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-gray-900 dark:text-gray-50">
-          The Method
-        </h1>
-        <p className="mt-4 text-base text-gray-700 dark:text-gray-300">
-          A calm decision framework: fewer impulsive mistakes, less projection, more
-          responsibility — and better long-term outcomes.
-        </p>
+    <ContentLayout
+      title="Method"
+      subtitle="Structured decision support for irreversible situations."
+      lang={lang}
+      html={content.html}
+      backHref="/mirror"
+      backLabel="Mirror"
+    >
+      {/* ✅ Step 4: Mode banner + auto-focus */}
+      {showMode && (
+        <>
+          <CognitiveModeBanner sp={sp} />
 
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Link
-            href="/method/before-you-begin"
-            className="rounded-xl bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:opacity-90 dark:bg-gray-100 dark:text-gray-900"
-          >
-            Begin
-          </Link>
-          <Link
-            href="/"
-            className="rounded-xl border border-gray-200 px-4 py-2 text-sm text-gray-800 hover:bg-gray-50 dark:border-gray-800 dark:text-gray-200 dark:hover:bg-gray-900"
-          >
-            Home
-          </Link>
-        </div>
-      </header>
-
-      <section className="grid gap-4">
-        {steps.map((s) => (
-          <div
-            key={s.title}
-            className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-950"
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-50">
-                  {s.title}
-                </h2>
-                <p className="mt-2 text-gray-700 dark:text-gray-300">{s.desc}</p>
-              </div>
-
-              {s.badge ? (
-                <span className="shrink-0 rounded-full border border-gray-200 px-3 py-1 text-xs text-gray-700 dark:border-gray-800 dark:text-gray-300">
-                  {s.badge}
-                </span>
-              ) : null}
+         <section className="mt-4">
+  <ThetaSpace />
+</section>
+           <section className="rounded-2xl border p-5 mt-4 space-y-2">
+            <div className="text-sm font-semibold">Recommended entry</div>
+            <div className="text-sm opacity-80">
+              Auto-selected by mode: <span className="font-semibold">{mode.toUpperCase()}</span>
+              <span className="opacity-50"> · </span>
+              entry: <span className="font-semibold">{slug}</span>
             </div>
 
-            {s.href ? (
-              <div className="mt-4">
-                <Link
-                  href={s.href}
-                  className="inline-flex items-center gap-2 rounded-xl border border-gray-200 px-4 py-2 text-sm text-gray-800 hover:bg-gray-50 dark:border-gray-800 dark:text-gray-200 dark:hover:bg-gray-900"
-                >
-                  Open <span aria-hidden="true">→</span>
-                </Link>
-              </div>
-            ) : null}
-          </div>
-        ))}
+            <div className="flex flex-wrap gap-2 pt-1">
+              <Link
+                href={recommendedHref}
+                className="rounded-md border px-3 py-1.5 text-sm hover:bg-black/5 dark:hover:bg-white/10 transition"
+              >
+                Open → {slug}
+              </Link>
+              <Link
+                href="/mirror"
+                className="rounded-md border px-3 py-1.5 text-sm opacity-80 hover:bg-black/5 dark:hover:bg-white/10 transition"
+              >
+                Back to Mirror →
+              </Link>
+            </div>
+          </section>
+        </>
+      )}
+
+      {/* ✅ C³R ENTRY PANEL */}
+      <section className="rounded-2xl border p-6 space-y-4 mt-6">
+        <h2 className="text-lg font-semibold">C³R Decision Framework</h2>
+        <p className="text-sm opacity-80">
+          Method does not tell you what to decide. It stabilizes how decisions are made when consequences matter.
+        </p>
+
+        <div className="grid sm:grid-cols-2 gap-3 pt-2">
+          <Link
+            href={link("/method/c3r/calm")}
+            className="rounded-xl border p-4 hover:bg-black/5 dark:hover:bg-white/10 transition"
+          >
+            <h3 className="font-semibold">Calm</h3>
+            <p className="text-sm opacity-75">Reduce pressure before reasoning.</p>
+          </Link>
+
+          <Link
+            href={link("/method/c3r/clarity")}
+            className="rounded-xl border p-4 hover:bg-black/5 dark:hover:bg-white/10 transition"
+          >
+            <h3 className="font-semibold">Clarity</h3>
+            <p className="text-sm opacity-75">Separate facts, narratives, assumptions.</p>
+          </Link>
+
+          <Link
+            href={link("/method/c3r/cost")}
+            className="rounded-xl border p-4 hover:bg-black/5 dark:hover:bg-white/10 transition"
+          >
+            <h3 className="font-semibold">Cost</h3>
+            <p className="text-sm opacity-75">Evaluate second-order consequences.</p>
+          </Link>
+
+          <Link
+            href={link("/method/c3r/repairability")}
+            className="rounded-xl border p-4 hover:bg-black/5 dark:hover:bg-white/10 transition"
+          >
+            <h3 className="font-semibold">Repairability</h3>
+            <p className="text-sm opacity-75">Protect reversibility before commitment.</p>
+          </Link>
+        </div>
       </section>
 
-      <footer className="mt-12 text-sm text-gray-500 dark:text-gray-400">
-        Tip: If you feel rushed, angry, or euphoric, don’t “push through”. Pause first.
-      </footer>
-    </main>
+      {/* ✅ Before-you-begin shortcut */}
+      <section className="rounded-2xl border p-5 mt-4 flex items-center justify-between">
+        <div>
+          <h3 className="font-semibold">Before you begin</h3>
+          <p className="text-sm opacity-75">Pre-flight checks before entering structured decision mode.</p>
+        </div>
+
+        <Link
+          href="/method/before-you-begin"
+          className="rounded-md border px-4 py-2 text-sm hover:bg-black/5 dark:hover:bg-white/10 transition"
+        >
+          Open →
+        </Link>
+      </section>
+    </ContentLayout>
   );
 }
 

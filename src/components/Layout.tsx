@@ -7,6 +7,7 @@ import Footer from "@/components/common/Footer";
 export default function Layout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const { i18n } = useTranslation();
+  const isMember = c.get("member")?.value === "active";
 
   // 同步 Next.js 当前路由语言到 i18next
   useEffect(() => {

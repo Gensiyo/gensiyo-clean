@@ -1,87 +1,198 @@
 // app/learn/page.tsx
-import type { Metadata } from "next";
+
 import Link from "next/link";
+import { getLangFromRequest } from "@/lib/lang";
+import { getLearnIndexContent } from "@/lib/mdx";
+import MDXPage from "@/components/MDXPage";
+import LearnContextBanner from "@/components/learn/LearnContextBanner";
 
-export const metadata: Metadata = {
-  title: "Learn | GENSIYO",
-  description:
-    "GENSIYO Learn — bite-sized modules for cognitive clarity, decision hygiene, and skill growth.",
-};
-
-type Card = {
+type Tile = {
   title: string;
   desc: string;
   href: string;
-  badge?: string;
 };
 
-const cards: Card[] = [
-  {
-    title: "Cognitive Hygiene",
-    desc: "Small habits that keep attention and judgment clean under noise and pressure.",
-    href: "/learn/cognitive-hygiene",
-    badge: "Starter",
-  },
-  {
-    title: "Biases",
-    desc: "A practical map of common thinking traps and how to counter them.",
-    href: "/learn/biases",
-  },
-  {
-    title: "Decision Discipline",
-    desc: "Make irreversible decisions slower, clearer, and more accountable.",
-    href: "/learn/decision-discipline",
-  },
-];
-
-export default function LearnPage() {
+/* -----------------------------
+   Clickable tile (NO nested links)
+------------------------------ */
+function TileCard({ title, desc, href }: Tile) {
   return (
-    <main className="mx-auto max-w-5xl px-6 py-12">
-      <header className="mb-10">
-        <p className="text-sm text-gray-500 dark:text-gray-400">GENSIYO</p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-gray-900 dark:text-gray-50">
-          Learn
-        </h1>
-        <p className="mt-4 max-w-2xl text-base text-gray-700 dark:text-gray-300">
-          Structured learning for cognitive clarity: reduce noise, spot bias,
-          and build decision stability.
-        </p>
-      </header>
+    <Link
+      href={href}
+      className="block rounded-xl border p-5 hover:bg-black/[0.03] dark:hover:bg-white/[0.06] transition"
+    >
+      <div className="flex items-start justify-between gap-4">
+        <div className="space-y-2">
+          <h3 className="text-base font-semibold">{title}</h3>
+          <p className="text-sm opacity-80 leading-relaxed">{desc}</p>
+        </div>
+        <span className="text-sm opacity-60">→</span>
+      </div>
+    </Link>
+  );
+}
 
-      <section className="grid gap-6 md:grid-cols-2">
-        {cards.map((c) => (
+/* =============================
+   Learn Page
+============================= */
+
+export default async function LearnPage() {
+  const lang = await getLangFromRequest();
+  const content = await getLearnIndexContent(lang);
+
+  const tiles: Tile[] = [
+    {
+      title: "Biases",
+      desc: "How systematic distortions survive intelligence and good intentions.",
+      href: "/learn/biases",
+    },
+    {
+      title: "Cognitive Hygiene",
+      desc: "Protect attention and awareness before decisions are made.",
+      href: "/learn/cognitive-hygiene",
+    },
+    {
+      title: "Cognitive Economy",
+      desc: "A navigation map for stability, insight, and decision freedom — not a course.",
+      href: "/learn/cognitive-economy",
+    },
+    <ContentLayout ...>
+  <LearnContextBanner />
+</ContentLayout>  
+  {
+      title: "Decision-Making Basics",
+      desc: "Minimum viable structure before irreversible choices.",
+      href: "/learn/decision-making-basics",
+    },
+    {
+      title: "Becoming Yourself",
+      desc: "Stability, boundary, and capability as preconditions of autonomy.",
+      href: "/learn/become-yours",
+    },
+  ];
+
+  return (
+    <div>
+      {/* Intro MDX */}
+      <MDXPage
+        title="Learn"
+        subtitle={`Language: ${lang.toUpperCase()}`}
+        html={content.html}
+      />
+
+      <main className="mx-auto max-w-3xl px-6 pb-10 space-y-6">
+
+        {/* =====================
+           Core Learning Paths
+        ====================== */}
+        <section className="grid gap-3 sm:grid-cols-2">
+          {tiles.map((t) => (
+            <TileCard key={t.href} {...t} />
+          ))}
+        </section>
+
+        {/* =====================
+           FOUNDATION (NEW)
+        ====================== */}
+        <section className="rounded-xl border p-5 space-y-3">
+          <h2 className="text-base font-semibold">
+            Foundation · Irreversible Harm
+          </h2>
+
+          <p className="text-sm opacity-80">
+            Before improving decisions, understand what must never be destroyed.
+            Some losses cannot be repaired by effort, apology, or time.
+          </p>
+
           <Link
-            key={c.href}
-            href={c.href}
-            className="group rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition hover:shadow-md dark:border-gray-800 dark:bg-gray-950"
+            href="/learn/foundations/irreversible-harm"
+            className="inline-block rounded-md border px-3 py-1.5 text-sm hover:bg-black/5 dark:hover:bg-white/10 transition"
           >
-            <div className="flex items-start justify-between gap-3">
-              <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-50">
-                {c.title}
-              </h2>
-              {c.badge ? (
-                <span className="rounded-full border border-gray-200 px-2 py-0.5 text-xs text-gray-600 dark:border-gray-800 dark:text-gray-300">
-                  {c.badge}
-                </span>
-              ) : null}
-            </div>
-            <p className="mt-3 text-gray-700 dark:text-gray-300">{c.desc}</p>
-            <p className="mt-5 text-sm text-gray-600 group-hover:underline dark:text-gray-400">
-              Open →
-            </p>
+            What Is Irreversible Harm →
           </Link>
-        ))}
-      </section>
+        </section>
 
-      <footer className="mt-12 border-t border-gray-200 pt-6 text-sm dark:border-gray-800">
-        <Link
-          href="/"
-          className="text-gray-700 hover:underline dark:text-gray-300"
-        >
-          ← Back to Home
-        </Link>
-      </footer>
-    </main>
+        {/* =====================
+           Cognitive Hygiene Loop
+        ====================== */}
+        <section className="rounded-xl border p-5 space-y-3">
+          <h2 className="text-base font-semibold">
+            Cognitive Hygiene · Loop
+          </h2>
+
+          <p className="text-sm opacity-80">
+            Protect attention and awareness before decisions happen.
+          </p>
+
+          <div className="flex flex-wrap gap-2">
+            <Link
+              href="/learn/cognitive-hygiene/attention"
+              className="rounded-md border px-3 py-1.5 text-sm hover:bg-black/5 dark:hover:bg-white/10 transition"
+            >
+              Attention →
+            </Link>
+
+            <Link
+              href="/learn/cognitive-hygiene/metacognition"
+              className="rounded-md border px-3 py-1.5 text-sm hover:bg-black/5 dark:hover:bg-white/10 transition"
+            >
+              Metacognition →
+            </Link>
+
+            <Link
+              href="/learn/cognitive-hygiene/decision"
+              className="rounded-md border px-3 py-1.5 text-sm hover:bg-black/5 dark:hover:bg-white/10 transition"
+            >
+              Decision →
+            </Link>
+          </div>
+        </section>
+
+        {/* =====================
+           Becoming Yourself
+        ====================== */}
+        <section className="rounded-xl border p-5 space-y-3">
+          <h2 className="text-base font-semibold">
+            Becoming Yourself
+          </h2>
+
+          <p className="text-sm opacity-80">
+            Identity follows stability. Boundary and capability enable autonomy.
+          </p>
+
+          <div className="flex flex-wrap gap-2">
+            <Link
+              href="/learn/become-yours/identity"
+              className="rounded-md border px-3 py-1.5 text-sm hover:bg-black/5 dark:hover:bg-white/10 transition"
+            >
+              Identity →
+            </Link>
+
+            <Link
+              href="/learn/become-yours/boundary"
+              className="rounded-md border px-3 py-1.5 text-sm hover:bg-black/5 dark:hover:bg-white/10 transition"
+            >
+              Boundary →
+            </Link>
+
+            <Link
+              href="/learn/become-yours/capability"
+              className="rounded-md border px-3 py-1.5 text-sm hover:bg-black/5 dark:hover:bg-white/10 transition"
+            >
+              Capability →
+            </Link>
+
+            <Link
+              href="/learn/become-yours/metrics"
+              className="rounded-md border px-3 py-1.5 text-sm hover:bg-black/5 dark:hover:bg-white/10 transition"
+            >
+              CSI · II · DFL →
+            </Link>
+          </div>
+        </section>
+
+      </main>
+    </div>
   );
 }
 

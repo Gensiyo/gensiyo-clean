@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="920" viewBox="0 0 1400 920" role="img" aria-label="GENSIYO Visual Map v1.1">
+  <defs>
+    <style>
+      /* Auto theme (Light by default, Dark via prefers-color-scheme) */
+      :root {
+        --bg: #ffffff;
+        --panel: #f8fafc;
+        --card: #ffffff;
+        --ink: #0b1220;
+        --muted: #475569;
+        --hair: rgba(2, 6, 23, 0.16);
+        --hair2: rgba(2, 6, 23, 0.24);
+        --accent: #38bdf8;
+        --accent2: #a78bfa;
+        --shadow: rgba(2, 6, 23, 0.08);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b1220;
+          --panel: #0f172a;
+          --card: #111827;
+          --ink: #f8fafc;
+          --muted: #94a3b8;
+          --hair: rgba(248, 250, 252, 0.16);
+          --hair2: rgba(248, 250, 252, 0.24);
+          --accent: #38bdf8;
+          --accent2: #a78bfa;
+          --shadow: rgba(0,0,0,0.35);
+        }
+      }
+
+      .bg { fill: var(--bg); }
+      .panel { fill: var(--panel); stroke: var(--hair); stroke-width: 1.5; rx: 22; }
+      .card { fill: var(--card); stroke: var(--hair2); stroke-width: 1.8; rx: 18; }
+      .pill { fill: var(--card); stroke: var(--hair2); stroke-width: 1.6; rx: 999; }
+      .ink { fill: var(--ink); }
+      .muted { fill: var(--muted); }
+
+      .h1 { font: 800 30px ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto; letter-spacing: .2px; }
+      .h2 { font: 750 20px ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto; }
+      .base { font: 520 16px ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto; }
+      .tiny { font: 520 13px ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto; }
+      .mono { font: 650 14px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace; }
+
+      .line { stroke: var(--hair2); stroke-width: 2.0; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .arrow { stroke: var(--hair2); stroke-width: 2.0; fill: none; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow); }
+      .softArrow { stroke: var(--hair); stroke-width: 2.0; fill: none; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrowSoft); }
+
+      .glow { fill: none; stroke: url(#grad); stroke-width: 3.2; opacity: .65; }
+      .shadow { filter: url(#shadow); }
+    </style>
+
+    <linearGradient id="grad" x1="0" y1="0" x2="1400" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="var(--accent)" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="var(--accent2)" stop-opacity="0.85"/>
+    </linearGradient>
+
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="var(--shadow)"/>
+    </filter>
+
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--ink)"/>
+    </marker>
+    <marker id="arrowSoft" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--muted)"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1400" height="920"/>
+
+  <!-- Header -->
+  <text x="70" y="82" class="h1 ink">GENSIYO Visual Map v1.1</text>
+  <text x="70" y="114" class="base muted">
+    Cognitive Economy™ — long-term decision infrastructure for irreversible consequences.
+  </text>
+
+  <!-- Top: Three-layer model -->
+  <rect class="panel shadow" x="70" y="150" width="1260" height="170" rx="22"/>
+  <text x="94" y="192" class="h2 ink">Three-layer model</text>
+  <text x="94" y="220" class="base muted">Digital = amplifier · Cognitive = definer · Indicator = feedback</text>
+
+  <rect class="card shadow" x="94" y="246" width="380" height="58" rx="18"/>
+  <text x="118" y="282" class="base ink">Digital Economy</text>
+  <text x="118" y="303" class="tiny muted">Infrastructure that scales action</text>
+
+  <rect class="card shadow" x="510" y="246" width="380" height="58" rx="18"/>
+  <text x="534" y="282" class="base ink">Cognitive Economy™</text>
+  <text x="534" y="303" class="tiny muted">Defines what is worth doing</text>
+
+  <rect class="card shadow" x="926" y="246" width="404" height="58" rx="18"/>
+  <text x="950" y="282" class="base ink">Indicator Economy</text>
+  <text x="950" y="303" class="tiny muted">Records outcomes & consequences</text>
+
+  <path class="arrow" d="M 474 275 L 510 275"/>
+  <path class="arrow" d="M 890 275 L 926 275"/>
+  <path class="glow" d="M 474 275 L 510 275"/>
+  <path class="glow" d="M 890 275 L 926 275"/>
+
+  <!-- Mid titles -->
+  <text x="70" y="370" class="h2 ink">Individual Track</text>
+  <text x="70" y="398" class="base muted">Learn → Mirror → Method → Governance → Connect</text>
+
+  <text x="960" y="370" class="h2 ink">Institutional Track</text>
+  <text x="960" y="398" class="base muted">Protected Questioning + OCE™</text>
+
+  <!-- Individual panel -->
+  <rect class="panel shadow" x="70" y="420" width="860" height="420" rx="22"/>
+
+  <rect class="card shadow" x="100" y="462" width="260" height="118" rx="18"/>
+  <text x="122" y="506" class="h2 ink">Learn</text>
+  <text x="122" y="534" class="tiny muted">Cognitive hygiene + bias literacy + reality bounds</text>
+  <text x="122" y="558" class="tiny muted">Protect attention → meta → decision</text>
+
+  <rect class="card shadow" x="410" y="462" width="240" height="118" rx="18"/>
+  <text x="432" y="506" class="h2 ink">Mirror</text>
+  <text x="432" y="534" class="tiny muted">State mapping</text>
+  <text x="432" y="558" class="tiny muted">No method on unstable ground</text>
+
+  <rect class="card shadow" x="690" y="462" width="210" height="118" rx="18"/>
+  <text x="712" y="506" class="h2 ink">Method</text>
+  <text x="712" y="534" class="tiny muted">C3R: calm · clarity · cost · repair</text>
+  <text x="712" y="558" class="tiny muted">Govern irreversible risk</text>
+
+  <path class="arrow" d="M 360 521 L 410 521"/>
+  <path class="arrow" d="M 650 521 L 690 521"/>
+  <path class="glow" d="M 360 521 L 410 521"/>
+  <path class="glow" d="M 650 521 L 690 521"/>
+
+  <rect class="card shadow" x="690" y="620" width="210" height="118" rx="18"/>
+  <text x="712" y="664" class="h2 ink">Governance</text>
+  <text x="712" y="692" class="tiny muted">Structural safeguards</text>
+  <text x="712" y="716" class="tiny muted">Make irreversible harm harder</text>
+
+  <rect class="card shadow" x="410" y="620" width="240" height="118" rx="18"/>
+  <text x="432" y="664" class="h2 ink">Connect</text>
+  <text x="432" y="692" class="tiny muted">Responsibility-gated dialogue</text>
+  <text x="432" y="716" class="tiny muted">Calm first · facts first</text>
+
+  <path class="arrow" d="M 795 580 L 795 620"/>
+  <path class="arrow" d="M 690 679 L 650 679"/>
+  <path class="glow" d="M 795 580 L 795 620"/>
+  <path class="glow" d="M 690 679 L 650 679"/>
+
+  <!-- Institutional panel -->
+  <rect class="panel shadow" x="960" y="420" width="370" height="420" rx="22"/>
+
+  <rect class="card shadow" x="990" y="462" width="310" height="104" rx="18"/>
+  <text x="1012" y="505" class="h2 ink">Protected Questioning</text>
+  <text x="1012" y="533" class="tiny muted">Consensus without protected questioning</text>
+  <text x="1012" y="555" class="tiny muted">is delayed system failure.</text>
+
+  <path class="softArrow" d="M 1145 566 L 1145 606"/>
+
+  <rect class="card shadow" x="990" y="610" width="310" height="158" rx="18"/>
+  <text x="1012" y="655" class="h2 ink">OCE™ Quick Scan</text>
+  <text x="1012" y="683" class="tiny muted">Structural health check</text>
+  <text x="1012" y="705" class="tiny muted">Trend signal, not evaluation</text>
+
+  <rect class="pill shadow" x="1000" y="776" width="92" height="38" rx="999"/>
+  <text x="1030" y="800" class="mono ink">CSI</text>
+
+  <rect class="pill shadow" x="1108" y="776" width="92" height="38" rx="999"/>
+  <text x="1142" y="800" class="mono ink">II</text>
+
+  <rect class="pill shadow" x="1216" y="776" width="92" height="38" rx="999"/>
+  <text x="1243" y="800" class="mono ink">DFL</text>
+
+  <!-- Footer -->
+  <text x="70" y="892" class="tiny muted">v1.1 Premium — structural clarity before acceleration.</text>
+</svg>
