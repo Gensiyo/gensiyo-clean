@@ -2,6 +2,9 @@
 
 Decision governance for irreversible consequences.
 
+○ ⟳ ●  
+*world · motion · kernel*
+
 ---
 
 ## A Different Premise
@@ -14,12 +17,12 @@ GENSIYO starts elsewhere.
 
 It asks:
 
-What protects the capacity to decide well
-in a world that accelerates without pause?
+**What protects the capacity to decide well**  
+**in a world that accelerates without pause?**
 
 ---
 
-## The Three-Layer Architecture of Modern Economy
+## The Three-Layer Architecture of the Modern Economy
 
 **Digital Economy**  
 Provides infrastructure.  
@@ -36,10 +39,10 @@ Records outcomes.
 Visualizes consequences.  
 Tracks what already happened.
 
-Confusing these layers is how systems destroy their own future.
+Confusing these layers is how systems lose their future.
 
-When speed defines value,
-when measurement replaces meaning,
+When speed defines value,  
+when measurement replaces meaning,  
 when infrastructure dictates direction—
 
 collapse becomes delayed, not avoided.
@@ -51,37 +54,35 @@ collapse becomes delayed, not avoided.
 Cognitive Economy™ is a framework for protecting, allocating,  
 and sustaining cognitive resources over the long term.
 
-It defines:
+It clarifies:
 
 • What is worth doing  
 • What must not be done  
 • When to slow down  
 • When to exit  
 
-It is a long-term strategic discipline.
+Not a promise of better outcomes.
 
-Not about better outcomes.
-
-But about preserving the capacity
+But a discipline for preserving the capacity  
 to still have outcomes tomorrow.
 
 ---
 
 ## Core Structure
 
-Learn  
+**Learn**  
 Cognitive preparation before risk.
 
-Mirror  
+**Mirror**  
 State awareness before escalation.
 
-Method  
-Governance of irreversible decisions.
+**Method**  
+Governance for irreversible decisions.
 
-Connect  
+**Connect**  
 Responsibility-gated dialogue space.
 
-Governance  
+**Governance**  
 Where rationality survives collective pressure.
 
 ---
@@ -92,11 +93,11 @@ Artificial intelligence is necessary.
 
 But human cognition remains foundational.
 
-Without stable attention,
-without protected questioning,
+Without stable attention,  
+without protected questioning,  
 without long-term structural awareness—
 
-no system can remain healthy.
+no system remains healthy for long.
 
 ---
 
@@ -117,3 +118,4 @@ GENSIYO 1.0
 Frozen Architecture  
 GENSIYO Framework © 2026  
 Protected under GFL v1.0
+

@@ -1,19 +1,26 @@
-import fs from "fs";
-import path from "path";
+// src/lib/content.ts
+import fs from "node:fs/promises";
+import path from "node:path";
+import type { Lang } from "@/lib/lang";
 
-const CONTENT_ROOT = path.join(process.cwd(), "src", "content");
+export async function getContent(slug: string, lang: Lang): Promise<string> {
+  const base = path.join(process.cwd(), "src", "content", ...slug.split("/"));
 
-export function listSlugs(collectionPath: string, locales: string[], defaultLocale="en") {
-  // 按 defaultLocale 扫描，避免重复
-  const dir = path.join(CONTENT_ROOT, collectionPath, defaultLocale);
-  if (!fs.existsSync(dir)) return [];
-  return fs.readdirSync(dir)
-    .filter(f => f.endsWith(".mdx"))
-    .map(f => f.replace(/\.mdx$/, ""));
-}
+  const candidates = [
+    `${base}.${lang}.mdx`,
+    `${base}.${lang}.md`,
+    `${base}.en.mdx`,
+    `${base}.en.md`,
+  ];
 
-export function getAllLocales() {
-  // 可直接与你的 next-i18next 配置对齐
-  return ["en", "zh", "de"];
+  for (const file of candidates) {
+    try {
+      return await fs.readFile(file, "utf8");
+    } catch {
+      // keep trying
+    }
+  }
+
+  return `# Missing content\n\nCould not find content for "${slug}" (${lang}).`;
 }
 

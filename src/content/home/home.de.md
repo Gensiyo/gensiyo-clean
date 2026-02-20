@@ -2,110 +2,111 @@
 
 Entscheidungs-Governance für irreversible Konsequenzen.
 
----
-
-## Eine andere Ausgangsannahme
-
-Die meisten Systeme optimieren Geschwindigkeit.  
-Die meisten Organisationen optimieren messbare Ergebnisse.  
-Die meisten Individuen optimieren sichtbaren Erfolg.
-
-GENSIYO beginnt mit einer anderen Frage:
-
-Was schützt unsere Fähigkeit,
-unter Beschleunigung rational zu entscheiden?
+○ ⟳ ●  
+*Welt · Bewegung · Kern*
 
 ---
 
-## Die Drei-Ebenen-Struktur moderner Ökonomie
+## Eine andere Prämisse
+
+Die meisten Systeme optimieren auf Geschwindigkeit.  
+Die meisten Organisationen optimieren auf messbare Ergebnisse.  
+Die meisten Menschen optimieren auf sichtbaren Erfolg.
+
+GENSIYO beginnt anders.
+
+Es fragt:
+
+**Was schützt die Fähigkeit, gut zu entscheiden**  
+**in einer Welt, die ohne Pause beschleunigt?**
+
+---
+
+## Die Drei-Schichten-Architektur der modernen Ökonomie
 
 **Digitale Ökonomie**  
 Stellt Infrastruktur bereit.  
-Verstärkt Handlungen.  
+Verstärkt Handeln.  
 Skaliert Fähigkeiten.
 
-**Cognitive Economy™**  
-Definiert, was es wert ist, getan zu werden.  
-Allokiert Denkressourcen.  
+**Kognitive Ökonomie™**  
+Definiert, was sich lohnt.  
+Allokiert Denk-Kapazität.  
 Schützt Optionalität.
 
 **Indikator-Ökonomie**  
 Erfasst Ergebnisse.  
-Visualisiert Konsequenzen.  
-Misst, was bereits geschehen ist.
+Visualisiert Folgen.  
+Zeigt, was bereits passiert ist.
 
-Wenn diese Ebenen verwechselt werden,
-zerstören Systeme ihre eigene Zukunft
-während sie Effizienz optimieren.
+Wer diese Schichten verwechselt, verliert die Zukunft.
 
-Wenn Geschwindigkeit Richtung bestimmt,  
-wenn Messbarkeit Bedeutung ersetzt,  
-wenn Infrastruktur Urteilskraft überholt—
+Wenn Geschwindigkeit Wert definiert,  
+wenn Messung Bedeutung ersetzt,  
+wenn Infrastruktur Richtung vorgibt—
 
-dann wird Zusammenbruch nur verzögert, nicht verhindert.
+wird Kollaps nur verzögert, nicht verhindert.
 
 ---
 
-## Cognitive Economy™ (Resilienzökonomie)
+## Kognitive Ökonomie™ (Resilienz-Ökonomie)
 
-Cognitive Economy™ ist ein langfristiger Rahmen
-zur Schutz, Allokation und Erhaltung kognitiver Ressourcen.
+Kognitive Ökonomie™ ist ein Rahmen, um kognitive Ressourcen  
+langfristig zu schützen, zuzuweisen und zu stabilisieren.
 
-Sie definiert:
+Sie klärt:
 
-• Was getan werden sollte  
+• Was sich lohnt  
 • Was nicht getan werden darf  
 • Wann zu verlangsamen ist  
-• Wann auszusteigen ist  
+• Wann ein Exit nötig ist  
 
-Sie ist eine langfristige strategische Disziplin.
+Kein Versprechen „besserer Ergebnisse“.
 
-Nicht zur Optimierung kurzfristiger Ergebnisse,
-
-sondern zur Sicherung der Fähigkeit,
-auch morgen noch entscheiden zu können.
+Sondern eine Disziplin, um die Fähigkeit zu bewahren,  
+auch morgen noch Ergebnisse haben zu können.
 
 ---
 
 ## Kernstruktur
 
-Learn  
+**Learn**  
 Kognitive Vorbereitung vor Risiko.
 
-Mirror  
+**Mirror**  
 Zustandsbewusstsein vor Eskalation.
 
-Method  
-Governance irreversibler Entscheidungen.
+**Method**  
+Governance für irreversible Entscheidungen.
 
-Connect  
-Dialograum mit Verantwortungsschranke.
+**Connect**  
+Verantwortungs-gebundener Dialograum.
 
-Governance  
+**Governance**  
 Wo Rationalität kollektiven Druck überlebt.
 
 ---
 
-## Warum das jetzt relevant ist
+## Warum das jetzt wichtig ist
 
 Künstliche Intelligenz ist notwendig.
 
-Doch menschliche Kognition bleibt grundlegend.
+Doch menschliche Kognition bleibt fundamental.
 
 Ohne stabile Aufmerksamkeit,  
-ohne geschützte Infragestellung,  
-ohne langfristiges Strukturverständnis—
+ohne geschützte Kritik,  
+ohne langfristiges Struktur-Bewusstsein—
 
-kann kein System gesund bleiben.
+bleibt kein System dauerhaft gesund.
 
 ---
 
 ## Was GENSIYO schützt
 
 • Klare Aufmerksamkeit  
-• Reparierbare Entscheidungen  
+• Reparable Entscheidungen  
 • Respekt vor strukturellen Grenzen  
-• Bewahrte Zukunftsoptionalität  
+• Bewahrte Zukunfts-Optionalität  
 
 Rationalität ist nicht laut.
 
@@ -114,8 +115,7 @@ Sie überlebt durch Struktur.
 ---
 
 GENSIYO 1.0  
-Gefrorene Architektur  
+Frozen Architecture  
 GENSIYO Framework © 2026  
 Protected under GFL v1.0
-
 

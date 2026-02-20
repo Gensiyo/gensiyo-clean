@@ -1,8 +1,0 @@
-/* src/styles/globals.css */
-
-/* v4 推荐：一行引入 Tailwind */
-@import "tailwindcss";
-
-/* 可选：隐藏横向滚动条的小工具类 */
-.no-scrollbar::-webkit-scrollbar { display: none; }
-.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }

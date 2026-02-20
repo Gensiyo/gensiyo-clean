@@ -1,275 +1,148 @@
-// src/lib/i18n/mirror-irm01.ts
-import type { Lang } from "@/lib/mdx";
+import type { Lang } from "@/lib/lang";
 
-export type IRM01Question = { id: string; text: string };
-export type IRM01DriverKey = "pressure" | "attention" | "reversibility";
+export type IRM01Driver =
+  | "certaintySeeking"
+  | "lossAvoidance"
+  | "identityProtection"
+  | "opportunityPull"
+  | "externalPressure"
+  | "explorationDrive";
 
-export type IRM01Dict = {
-  title: string;
-  subtitle: string;
-  statusOnly: string;
+export const mirrorIRM01: Record<
+  Lang,
+  {
+    title: string;
+    subtitle: string;
+    start: string;
+    submit: string;
+    restart: string;
 
-  stepLabel: string;
-  answeredLabel: string;
+    primaryDriver: string;
+    whyNow: string;
 
-  yes: string;
-  no: string;
-  pause: string;
-  back: string;
-  exit: string;
+    drivers: Record<IRM01Driver, { name: string; reason: string }>;
+    questions: Array<{ id: IRM01Driver; text: string }>;
 
-  resultTitle: string;
-  resultSubtitle: string;
+    noteLow: string;
+    noteMid: string;
+    noteHigh: string;
+  }
+> = {
+  en: {
+    title: "IRM-01 — Decision Driver",
+    subtitle: "Detect the dominant internal attractor (∇Φ).",
+    start: "Start Check",
+    submit: "See Result",
+    restart: "Restart",
 
-  riskFlagGreen: string;
-  riskFlagAmber: string;
-  riskFlagRed: string;
+    primaryDriver: "Primary Driver",
+    whyNow: "Why this driver matters",
 
-  nextGreen: string;
-  nextAmber: string;
-  nextRed: string;
-
-  // ✅ Green path (always Optionality)
-  nextHrefGreen: string;
-  nextCtaGreen: string;
-
-  // ✅ Primary driver
-  primaryDriverTitle: string;
-
-  // ✅ NEW: driver reason line
-  driverReasonTitle: string;
-  driverReasonTpl: string; // uses {driver} {n} {max}
-
-  // ✅ Driver routing (Amber/Red use these)
-  drivers: Record<
-    IRM01DriverKey,
-    {
-      label: string;
-      href: string;
-      cta: string;
-    }
-  >;
-
-  boundaryNote: string;
-  openMapHint: string;
-  backToMirror: string;
-  irreversibleHarmLink: string;
-
-  questions: IRM01Question[];
-};
-
-const EN: IRM01Dict = {
-  title: "IRM-01 · Decision Condition Check",
-  subtitle: "Status only. No scoring shown.",
-  statusOnly: "Check conditions, not people.",
-
-  stepLabel: "Step {cur} / {total}",
-  answeredLabel: "{n} answered",
-
-  yes: "Yes",
-  no: "No",
-  pause: "Pause",
-  back: "Back",
-  exit: "Exit",
-
-  resultTitle: "Decision State",
-  resultSubtitle: "This reflects conditions, not judgment.",
-
-  riskFlagGreen: "Conditions appear stable.",
-  riskFlagAmber: "Proceed slowly.",
-  riskFlagRed: "Delay strongly recommended.",
-
-  nextGreen: "You may continue.",
-  nextAmber: "Slow down before irreversible steps.",
-  nextRed: "Stop. Return later when conditions are safer.",
-
-  nextHrefGreen: "/learn/cognitive-economy/optionality",
-  nextCtaGreen: "Go to Optionality →",
-
-  primaryDriverTitle: "Primary driver",
-
-  driverReasonTitle: "Why",
-  driverReasonTpl: "{driver} has the most YES signals ({n} / {max}).",
-
-  drivers: {
-    pressure: {
-      label: "Pressure",
-      href: "/learn/decision-making-basics/triage",
-      cta: "Go to Triage →",
+    drivers: {
+      certaintySeeking: {
+        name: "Certainty Seeking",
+        reason: "Desire to reduce ambiguity may push premature closure.",
+      },
+      lossAvoidance: {
+        name: "Loss Avoidance",
+        reason: "Fear of loss often amplifies irreversible commitments.",
+      },
+      identityProtection: {
+        name: "Identity Protection",
+        reason: "Decisions may defend self-image rather than reality.",
+      },
+      opportunityPull: {
+        name: "Opportunity Pull",
+        reason: "Strong upside attraction can hide structural risks.",
+      },
+      externalPressure: {
+        name: "External Pressure",
+        reason: "Social or institutional expectations distort autonomy.",
+      },
+      explorationDrive: {
+        name: "Exploration Drive",
+        reason: "Curiosity expands options but may reduce focus.",
+      },
     },
-    attention: {
-      label: "Attention",
-      href: "/learn/cognitive-hygiene/attention",
-      cta: "Go to Attention →",
-    },
-    reversibility: {
-      label: "Reversibility",
-      href: "/learn/foundations/irreversible-harm",
-      cta: "Go to Irreversible Harm →",
-    },
+
+    questions: [
+      { id: "certaintySeeking", text: "I want clarity quickly, even if information is incomplete." },
+      { id: "lossAvoidance", text: "I feel pressure to avoid loss more than to pursue gain." },
+      { id: "identityProtection", text: "This decision feels tied to how I see myself." },
+      { id: "opportunityPull", text: "The opportunity feels hard to ignore." },
+      { id: "externalPressure", text: "Others’ expectations strongly influence this decision." },
+      { id: "explorationDrive", text: "Part of me wants to explore rather than decide." },
+    ],
+
+    noteLow: "Drivers appear balanced. Internal attractor pressure is moderate.",
+    noteMid: "A dominant attractor is forming. Consider alternative framings before commitment.",
+    noteHigh: "A strong attractor is present. Pause before irreversible steps.",
   },
 
-  boundaryNote:
-    "This mirror slows decisions. It should not be used to pressure agreement or assign blame.",
+  de: {
+    title: "IRM-01 — Entscheidungs-Treiber",
+    subtitle: "Erkennt den dominanten inneren Attraktor (∇Φ).",
+    start: "Check starten",
+    submit: "Ergebnis ansehen",
+    restart: "Neu starten",
 
-  openMapHint: "Open Cognitive Map →",
-  backToMirror: "Back to Mirror",
-  irreversibleHarmLink: "What is irreversible harm? →",
+    primaryDriver: "Primärer Treiber",
+    whyNow: "Warum dieser Treiber wichtig ist",
 
-  questions: [
-    { id: "pressure", text: "Is there pressure to decide quickly?" },
-    { id: "urgency", text: "Does delay feel unusually dangerous right now?" },
-    { id: "fear", text: "Is fear, threat, or anxiety influencing your thinking?" },
-    {
-      id: "attention",
-      text: "Is your attention strongly pulled by external signals (news, authority, conflict)?",
+    drivers: {
+      certaintySeeking: { name: "Sicherheitsbedürfnis", reason: "Der Wunsch nach Klarheit kann zu vorschnellem Abschluss führen." },
+      lossAvoidance: { name: "Verlustvermeidung", reason: "Verlustangst verstärkt irreversible Commitments." },
+      identityProtection: { name: "Identitätsschutz", reason: "Entscheidungen verteidigen ggf. Selbstbilder statt Realität." },
+      opportunityPull: { name: "Chancenanziehung", reason: "Starker Upside kann strukturelle Risiken verdecken." },
+      externalPressure: { name: "Externer Druck", reason: "Erwartungen verzerren Autonomie." },
+      explorationDrive: { name: "Explorationsdrang", reason: "Neugier erweitert Optionen, reduziert aber Fokus." },
     },
-    { id: "narrative", text: "Are you compressing complexity into a single story or slogan?" },
-    { id: "certainty", text: "Do you feel unusually certain (or morally certain) right now?" },
-    { id: "info_gap", text: "Is key information missing or controlled by others?" },
-    { id: "reversibility", text: "Could this step become hard to reverse once taken?" },
-    { id: "responsibility", text: "Could consequences fall on others irreversibly?" },
-  ],
-};
 
-const DE: IRM01Dict = {
-  ...EN,
-  title: "IRM-01 · Entscheidungsbedingungen-Check",
-  subtitle: "Nur Status. Keine Scores.",
-  statusOnly: "Bedingungen prüfen, nicht Menschen.",
+    questions: [
+      { id: "certaintySeeking", text: "Ich möchte schnell Klarheit, auch bei unvollständigen Informationen." },
+      { id: "lossAvoidance", text: "Ich vermeide Verlust stärker, als ich Gewinn suche." },
+      { id: "identityProtection", text: "Diese Entscheidung ist mit meinem Selbstbild verbunden." },
+      { id: "opportunityPull", text: "Die Chance ist schwer zu ignorieren." },
+      { id: "externalPressure", text: "Erwartungen anderer beeinflussen mich stark." },
+      { id: "explorationDrive", text: "Ein Teil von mir möchte eher erkunden als entscheiden." },
+    ],
 
-  stepLabel: "Schritt {cur} / {total}",
-  answeredLabel: "{n} beantwortet",
-
-  yes: "Ja",
-  no: "Nein",
-  pause: "Pause",
-  back: "Zurück",
-  exit: "Beenden",
-
-  resultTitle: "Entscheidungszustand",
-  resultSubtitle: "Das spiegelt Bedingungen, kein Urteil.",
-
-  riskFlagGreen: "Bedingungen wirken stabil.",
-  riskFlagAmber: "Langsam vorgehen.",
-  riskFlagRed: "Starke Empfehlung: verschieben.",
-
-  nextGreen: "Du kannst fortfahren.",
-  nextAmber: "Tempo reduzieren, bevor es irreversibel wird.",
-  nextRed: "Stopp. Später zurückkehren, wenn es sicherer ist.",
-
-  nextCtaGreen: "Weiter zu Optionalität →",
-
-  primaryDriverTitle: "Haupttreiber",
-
-  driverReasonTitle: "Warum",
-  driverReasonTpl: "{driver} hat die meisten JA-Signale ({n} / {max}).",
-
-  drivers: {
-    pressure: {
-      label: "Druck",
-      href: "/learn/decision-making-basics/triage",
-      cta: "Weiter zu Triage →",
-    },
-    attention: {
-      label: "Aufmerksamkeit",
-      href: "/learn/cognitive-hygiene/attention",
-      cta: "Weiter zu Aufmerksamkeit →",
-    },
-    reversibility: {
-      label: "Irreversibilität",
-      href: "/learn/foundations/irreversible-harm",
-      cta: "Weiter zu irreversiblen Schäden →",
-    },
+    noteLow: "Treiber wirken ausgeglichen. Der innere Druck ist moderat.",
+    noteMid: "Ein Attraktor beginnt zu dominieren. Alternative Rahmungen prüfen.",
+    noteHigh: "Ein starker Attraktor ist aktiv — vor irreversiblen Schritten pausieren.",
   },
 
-  irreversibleHarmLink: "Was ist irreversibler Schaden? →",
+  zh: {
+    title: "IRM-01 — 决策驱动力",
+    subtitle: "识别主导你的内在吸引子（∇Φ）。",
+    start: "开始检测",
+    submit: "查看结果",
+    restart: "重新开始",
 
-  questions: [
-    { id: "pressure", text: "Besteht Druck, schnell zu entscheiden?" },
-    { id: "urgency", text: "Fühlt sich Verzögerung gerade ungewöhnlich gefährlich an?" },
-    { id: "fear", text: "Beeinflussen Angst, Bedrohung oder Unruhe dein Denken?" },
-    {
-      id: "attention",
-      text: "Wird deine Aufmerksamkeit stark von außen gezogen (News, Autorität, Konflikt)?",
+    primaryDriver: "主导驱动力",
+    whyNow: "为什么它重要",
+
+    drivers: {
+      certaintySeeking: { name: "确定性追求", reason: "急于消除不确定可能导致过早决策。" },
+      lossAvoidance: { name: "损失规避", reason: "对损失的恐惧会放大不可逆承诺。" },
+      identityProtection: { name: "身份保护", reason: "决策可能在维护自我形象而非现实。" },
+      opportunityPull: { name: "机会吸引", reason: "强烈机会感可能掩盖结构风险。" },
+      externalPressure: { name: "外部压力", reason: "社会或制度期待可能扭曲自主判断。" },
+      explorationDrive: { name: "探索驱动", reason: "好奇扩大可能性但降低聚焦。" },
     },
-    { id: "narrative", text: "Reduzierst du Komplexität auf eine einzige Geschichte oder Parole?" },
-    { id: "certainty", text: "Fühlst du dich ungewöhnlich sicher (oder moralisch sicher)?" },
-    { id: "info_gap", text: "Fehlen entscheidende Informationen oder werden sie von anderen kontrolliert?" },
-    { id: "reversibility", text: "Könnte dieser Schritt schwer rückgängig zu machen sein?" },
-    { id: "responsibility", text: "Könnten irreversible Folgen andere treffen?" },
-  ],
-};
 
-const ZH: IRM01Dict = {
-  ...EN,
-  title: "IRM-01 · 决策条件检查",
-  subtitle: "仅状态，不显示分数。",
-  statusOnly: "检查条件，而不是评判人。",
+    questions: [
+      { id: "certaintySeeking", text: "我希望尽快获得确定性，即使信息不足。" },
+      { id: "lossAvoidance", text: "我更想避免损失，而不是追求收益。" },
+      { id: "identityProtection", text: "这个决定与我如何看待自己有关。" },
+      { id: "opportunityPull", text: "这个机会让我难以忽视。" },
+      { id: "externalPressure", text: "他人的期待强烈影响我。" },
+      { id: "explorationDrive", text: "我更想探索，而不是立即决定。" },
+    ],
 
-  stepLabel: "第 {cur} / {total} 题",
-  answeredLabel: "已回答 {n} 题",
-
-  yes: "是",
-  no: "否",
-  pause: "暂停",
-  back: "返回",
-  exit: "退出",
-
-  resultTitle: "决策状态",
-  resultSubtitle: "这反映条件，而非评判。",
-
-  riskFlagGreen: "条件看起来较稳定。",
-  riskFlagAmber: "建议放慢推进。",
-  riskFlagRed: "强烈建议延迟决策。",
-
-  nextGreen: "你可以继续。",
-  nextAmber: "先降压，再做不可逆步骤。",
-  nextRed: "先停止。待条件更安全时再回来。",
-
-  nextCtaGreen: "进入 Optionality →",
-
-  primaryDriverTitle: "主要驱动",
-
-  driverReasonTitle: "原因",
-  driverReasonTpl: "{driver} 的 YES 信号最多（{n} / {max}）。",
-
-  drivers: {
-    pressure: {
-      label: "压力",
-      href: "/learn/decision-making-basics/triage",
-      cta: "进入 Triage →",
-    },
-    attention: {
-      label: "注意力",
-      href: "/learn/cognitive-hygiene/attention",
-      cta: "进入 注意力 →",
-    },
-    reversibility: {
-      label: "可逆性",
-      href: "/learn/foundations/irreversible-harm",
-      cta: "进入 不可逆伤害 →",
-    },
+    noteLow: "驱动力较为平衡。内在吸引子压力较低。",
+    noteMid: "某个吸引子开始占主导。建议先换一个解释框架再承诺。",
+    noteHigh: "强吸引子存在。建议暂停不可逆行动。",
   },
-
-  irreversibleHarmLink: "什么是不可逆伤害？→",
-
-  questions: [
-    { id: "pressure", text: "是否存在必须快速决定的压力？" },
-    { id: "urgency", text: "延迟是否在此刻显得异常危险？" },
-    { id: "fear", text: "恐惧、威胁或焦虑是否正在影响你的判断？" },
-    { id: "attention", text: "你的注意力是否被外部信号强烈牵引（新闻/权威/冲突）？" },
-    { id: "narrative", text: "你是否把复杂性压缩成单一叙事或口号？" },
-    { id: "certainty", text: "你是否感到异常确定（或道德确定）？" },
-    { id: "info_gap", text: "关键信息是否缺失，或被他人控制？" },
-    { id: "reversibility", text: "这一步一旦做出，是否可能难以撤回？" },
-    { id: "responsibility", text: "后果是否可能对他人造成不可逆影响？" },
-  ],
 };
-
-export function getIRM01Dict(lang: Lang): IRM01Dict {
-  if (lang === "de") return DE;
-  if (lang === "zh") return ZH;
-  return EN;
-}
 

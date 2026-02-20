@@ -1,258 +1,184 @@
-// src/lib/i18n/mirror-irm02.ts
-import type { Lang } from "@/lib/mdx";
+import type { Lang } from "@/lib/lang";
 
-export type IRM02Choice = { id: string; text: string };
+export type IRM02Factor =
+  | "complexityShock"
+  | "timePressure"
+  | "infoUncertainty"
+  | "narrativeDistortion"
+  | "incentiveDistortion"
+  | "socialPressure";
 
-export type IRM02Dict = {
-  title: string;
-  subtitle: string;
-  statusOnly: string;
+export const mirrorIRM02: Record<
+  Lang,
+  {
+    title: string;
+    subtitle: string;
+    start: string;
+    submit: string;
+    restart: string;
 
-  stepLabel: string;
+    primaryFactor: string;
+    whyNow: string;
 
-  yes: string; // （保留字段，IRM02不一定用到）
-  no: string;
-  next: string;
-  pause: string;
-  back: string;
-  exit: string;
+    factors: Record<IRM02Factor, { name: string; reason: string }>;
+    questions: Array<{ id: IRM02Factor; text: string }>;
 
-  boundaryNote: string;
-  backToMirror: string;
-  goLearn: string;
-  goMethod: string;
+    noteLow: string;
+    noteMid: string;
+    noteHigh: string;
+  }
+> = {
+  en: {
+    title: "IRM-02 — Decision Environment",
+    subtitle: "Detect complexity, pressure, and external distortion (Σ).",
+    start: "Start Check",
+    submit: "See Result",
+    restart: "Restart",
 
-  hrefMirror: string;
-  hrefLearn: string;
-  hrefMethod: string;
+    primaryFactor: "Primary Factor",
+    whyNow: "Why this factor matters",
 
-  // Steps
-  s1Title: string;
-  s1Prompt: string;
-  s1Choices: IRM02Choice[];
+    factors: {
+      complexityShock: {
+        name: "Complexity Shock",
+        reason: "When complexity rises faster than structure, errors become invisible.",
+      },
+      timePressure: {
+        name: "Time Pressure",
+        reason: "Artificial urgency compresses options and increases lock-in risk.",
+      },
+      infoUncertainty: {
+        name: "Information Uncertainty",
+        reason: "Low signal-to-noise pushes premature certainty and narrative grabbing.",
+      },
+      narrativeDistortion: {
+        name: "Narrative Distortion",
+        reason: "Dominant stories can replace reality checks with coherence illusions.",
+      },
+      incentiveDistortion: {
+        name: "Incentive Distortion",
+        reason: "Bad incentives can make wrong actions look rational in the short term.",
+      },
+      socialPressure: {
+        name: "Social Pressure",
+        reason: "Expectation, status, and conformity reduce cognitive sovereignty.",
+      },
+    },
 
-  s2Title: string;
-  s2Prompt: string;
-  s2Choices: IRM02Choice[];
+    questions: [
+      { id: "complexityShock", text: "The situation is changing faster than I can structure it." },
+      { id: "timePressure", text: "I feel time pressure to decide sooner than is healthy." },
+      { id: "infoUncertainty", text: "The information is noisy or incomplete in critical ways." },
+      { id: "narrativeDistortion", text: "A dominant narrative is shaping what feels thinkable." },
+      { id: "incentiveDistortion", text: "Incentives around me push toward a biased outcome." },
+      { id: "socialPressure", text: "Others’ expectations make it harder to stay autonomous." },
+    ],
 
-  s3Title: string;
-  s3Prompt: string;
-  s3Hint: string;
-  s3Choices: IRM02Choice[];
+    noteLow: "Environment distortion looks low. You can proceed with structured reflection.",
+    noteMid: "Distortion is mixed. Add time, viewpoints, or safeguards before committing.",
+    noteHigh: "Distortion is high. Protect optionality: pause or redesign the environment.",
+  },
 
-  s4Title: string;
-  s4Prompt: string;
-  s4Choices: IRM02Choice[];
+  de: {
+    title: "IRM-02 — Entscheidungs-Umfeld",
+    subtitle: "Erkennt Komplexität, Druck und externe Verzerrung (Σ).",
+    start: "Check starten",
+    submit: "Ergebnis ansehen",
+    restart: "Neu starten",
 
-  // Result
-  resultTitle: string;
-  resultSubtitle: string;
+    primaryFactor: "Primärer Faktor",
+    whyNow: "Warum dieser Faktor wichtig ist",
 
-  cooledYes: string;
-  cooledNo: string;
+    factors: {
+      complexityShock: {
+        name: "Komplexitätsschock",
+        reason: "Wenn Komplexität schneller wächst als Struktur, werden Fehler unsichtbar.",
+      },
+      timePressure: {
+        name: "Zeitdruck",
+        reason: "Künstliche Dringlichkeit komprimiert Optionen und erhöht Lock-in-Risiko.",
+      },
+      infoUncertainty: {
+        name: "Informations-Unsicherheit",
+        reason: "Niedriges Signal-Rausch-Verhältnis fördert vorschnelle Gewissheit.",
+      },
+      narrativeDistortion: {
+        name: "Narrativ-Verzerrung",
+        reason: "Dominante Stories ersetzen Realitätschecks durch Kohärenz-Illusionen.",
+      },
+      incentiveDistortion: {
+        name: "Anreiz-Verzerrung",
+        reason: "Falsche Anreize lassen kurzfristig falsches Handeln rational erscheinen.",
+      },
+      socialPressure: {
+        name: "Sozialer Druck",
+        reason: "Erwartung, Status und Konformität reduzieren kognitive Souveränität.",
+      },
+    },
 
-  statusLine1: string;
-  statusLine2: string;
+    questions: [
+      { id: "complexityShock", text: "Die Lage verändert sich schneller, als ich sie strukturieren kann." },
+      { id: "timePressure", text: "Ich spüre Zeitdruck, früher zu entscheiden als gesund ist." },
+      { id: "infoUncertainty", text: "Informationen sind in wichtigen Punkten unvollständig oder verrauscht." },
+      { id: "narrativeDistortion", text: "Ein dominantes Narrativ beeinflusst, was überhaupt denkbar wirkt." },
+      { id: "incentiveDistortion", text: "Anreize um mich herum drücken in Richtung eines verzerrten Outcomes." },
+      { id: "socialPressure", text: "Erwartungen anderer erschweren es, autonom zu bleiben." },
+    ],
+
+    noteLow: "Umfeld-Verzerrung wirkt niedrig. Strukturierte Reflexion ist möglich.",
+    noteMid: "Verzerrung ist gemischt. Zeit/Ansichten/Schutzmechanismen ergänzen.",
+    noteHigh: "Verzerrung ist hoch. Optionalität schützen: pausieren oder Umfeld redesignen.",
+  },
+
+  zh: {
+    title: "IRM-02 — 决策环境",
+    subtitle: "识别复杂性、压力与外部扭曲（Σ）。",
+    start: "开始检测",
+    submit: "查看结果",
+    restart: "重新开始",
+
+    primaryFactor: "主导因素",
+    whyNow: "为什么它重要",
+
+    factors: {
+      complexityShock: {
+        name: "复杂性冲击",
+        reason: "当复杂性增长快于结构化能力，错误会变得不可见。",
+      },
+      timePressure: {
+        name: "时间压力",
+        reason: "人为紧迫会压缩选择空间，提高锁定风险。",
+      },
+      infoUncertainty: {
+        name: "信息不确定",
+        reason: "关键信息噪声大/缺失会诱发过早确定性。",
+      },
+      narrativeDistortion: {
+        name: "叙事扭曲",
+        reason: "主导叙事可能用“自洽感”替代现实检验。",
+      },
+      incentiveDistortion: {
+        name: "激励扭曲",
+        reason: "错误激励会让短期错误看起来“合理”。",
+      },
+      socialPressure: {
+        name: "社会压力",
+        reason: "期待、地位与从众会削弱认知主权。",
+      },
+    },
+
+    questions: [
+      { id: "complexityShock", text: "局势变化太快，超过了我结构化理解的速度。" },
+      { id: "timePressure", text: "我感到被迫更快做决定，而这并不健康。" },
+      { id: "infoUncertainty", text: "关键信息在重要方面存在噪声或缺失。" },
+      { id: "narrativeDistortion", text: "某种主导叙事正在影响“什么是可想的”。" },
+      { id: "incentiveDistortion", text: "周围的激励在推向一个偏置的结果。" },
+      { id: "socialPressure", text: "他人的期待让我更难保持自主。" },
+    ],
+
+    noteLow: "环境扭曲较低，可以进入结构化反思。",
+    noteMid: "环境扭曲参差。建议增加时间、视角或护栏再承诺。",
+    noteHigh: "环境扭曲偏高。保护选择空间：暂停或重设计环境。",
+  },
 };
-
-const COMMON = {
-  hrefMirror: "/mirror",
-  hrefLearn: "/learn/cognitive-economy",
-  hrefMethod: "/method",
-};
-
-const EN: IRM02Dict = {
-  title: "IRM-02 · Cooling Layer",
-  subtitle: "Restore psychological distance before irreversible steps.",
-  statusOnly: "Status only. No scoring.",
-
-  stepLabel: "Step {cur} / {total}",
-
-  yes: "Yes",
-  no: "No",
-  next: "Next",
-  pause: "Pause",
-  back: "Back",
-  exit: "Exit",
-
-  boundaryNote:
-    "This layer is designed to slow the moment. Do not use it to pressure agreement or assign blame.",
-  backToMirror: "Back to Mirror",
-  goLearn: "Go to Learn",
-  goMethod: "Go to Method",
-
-  ...COMMON,
-
-  s1Title: "Time perception",
-  s1Prompt: "Does it feel less urgent than before?",
-  s1Choices: [
-    { id: "no_change", text: "Still feels urgent" },
-    { id: "some_doubt", text: "Slightly less urgent" },
-    { id: "feels_different", text: "Noticeably calmer" },
-  ],
-
-  s2Title: "Distance",
-  s2Prompt: "Can you hold uncertainty for a moment without forcing closure?",
-  s2Choices: [
-    { id: "yes_speed", text: "No — I feel pushed to decide now" },
-    { id: "unsure", text: "Not sure yet" },
-    { id: "no_slow", text: "Yes — I can slow down" },
-  ],
-
-  s3Title: "Irreversible surface",
-  s3Prompt: "Name what could become irreversible (select any that apply).",
-  s3Hint: "Naming the surface often restores caution.",
-  s3Choices: [
-    { id: "reputation", text: "Reputation / record" },
-    { id: "relationship", text: "Relationship / trust" },
-    { id: "legal", text: "Legal / compliance" },
-    { id: "options", text: "Exit path / options" },
-    { id: "financial", text: "Financial damage" },
-    { id: "unknown", text: "Not sure / unclear" },
-  ],
-
-  s4Title: "Next step",
-  s4Prompt: "Choose the safest next action that preserves reversibility.",
-  s4Choices: [
-    { id: "pause", text: "Pause the decision (protect reversibility)" },
-    { id: "proceed", text: "Proceed carefully (with safeguards)" },
-    { id: "return", text: "Return to Mirror (re-check conditions)" },
-  ],
-
-  resultTitle: "Cooling status",
-  resultSubtitle: "This reflects readiness, not judgment.",
-
-  cooledYes: "Cooling signals present.",
-  cooledNo: "Cooling not established yet.",
-
-  statusLine1: "If the downside is irreversible, your threshold should rise.",
-  statusLine2: "Your goal here is distance — not certainty.",
-};
-
-const DE: IRM02Dict = {
-  ...EN,
-  title: "IRM-02 · Abkühl-Schicht",
-  subtitle: "Psychologische Distanz herstellen – bevor es irreversibel wird.",
-  statusOnly: "Nur Status. Keine Scores.",
-
-  stepLabel: "Schritt {cur} / {total}",
-
-  next: "Weiter",
-  pause: "Pause",
-  back: "Zurück",
-  exit: "Beenden",
-
-  boundaryNote:
-    "Diese Schicht verlangsamt den Moment. Nicht nutzen, um Zustimmung zu erzwingen oder Schuld zuzuweisen.",
-  backToMirror: "Zurück zu Mirror",
-  goLearn: "Weiter zu Learn",
-  goMethod: "Weiter zu Method",
-
-  s1Title: "Zeitgefühl",
-  s1Prompt: "Fühlt es sich weniger dringend an als zuvor?",
-  s1Choices: [
-    { id: "no_change", text: "Es fühlt sich weiterhin dringend an" },
-    { id: "some_doubt", text: "Etwas weniger dringend" },
-    { id: "feels_different", text: "Spürbar ruhiger" },
-  ],
-
-  s2Title: "Distanz",
-  s2Prompt: "Kannst du Unsicherheit kurz halten, ohne sofort „abschließen“ zu müssen?",
-  s2Choices: [
-    { id: "yes_speed", text: "Nein – ich fühle mich zum Jetzt-Entscheiden gedrängt" },
-    { id: "unsure", text: "Noch unklar" },
-    { id: "no_slow", text: "Ja – ich kann verlangsamen" },
-  ],
-
-  s3Title: "Irreversible Oberfläche",
-  s3Prompt: "Benenne, was irreversibel werden könnte (mehrfach möglich).",
-  s3Hint: "Benennen stellt oft Vorsicht wieder her.",
-  s3Choices: [
-    { id: "reputation", text: "Ruf / Akte" },
-    { id: "relationship", text: "Beziehung / Vertrauen" },
-    { id: "legal", text: "Recht / Compliance" },
-    { id: "options", text: "Exit-Pfad / Optionen" },
-    { id: "financial", text: "Finanzieller Schaden" },
-    { id: "unknown", text: "Unklar / nicht sicher" },
-  ],
-
-  s4Title: "Nächster Schritt",
-  s4Prompt: "Wähle den sichersten nächsten Schritt, der Reversibilität schützt.",
-  s4Choices: [
-    { id: "pause", text: "Entscheidung pausieren (Reversibilität schützen)" },
-    { id: "proceed", text: "Vorsichtig fortfahren (mit Sicherungen)" },
-    { id: "return", text: "Zurück zu Mirror (Bedingungen neu prüfen)" },
-  ],
-};
-
-const ZH: IRM02Dict = {
-  ...EN,
-  title: "IRM-02 · 冷却层",
-  subtitle: "在不可逆步骤前，先恢复心理距离。",
-  statusOnly: "仅状态，不显示分数。",
-
-  stepLabel: "第 {cur} / {total} 步",
-
-  next: "下一步",
-  pause: "暂停",
-  back: "返回",
-  exit: "退出",
-
-  boundaryNote:
-    "本冷却层用于降低冲动、恢复距离感；不得用于施压同意或归咎责任。",
-  backToMirror: "返回 Mirror",
-  goLearn: "进入 Learn",
-  goMethod: "进入 Method",
-
-  s1Title: "时间感",
-  s1Prompt: "现在是否比刚才感觉没那么紧急？",
-  s1Choices: [
-    { id: "no_change", text: "仍然很紧急" },
-    { id: "some_doubt", text: "稍微没那么紧急" },
-    { id: "feels_different", text: "明显更平静" },
-  ],
-
-  s2Title: "心理距离",
-  s2Prompt: "你能否暂时容纳不确定，而不急于“锁定结论”？",
-  s2Choices: [
-    { id: "yes_speed", text: "不能——我感觉必须立刻决定" },
-    { id: "unsure", text: "还不确定" },
-    { id: "no_slow", text: "可以——我能放慢节奏" },
-  ],
-
-  s3Title: "不可逆表面",
-  s3Prompt: "点名：哪些东西一旦发生会很难修复？（可多选）",
-  s3Hint: "把“不可逆表面”说清楚，往往能恢复谨慎。",
-  s3Choices: [
-    { id: "reputation", text: "声誉 / 记录" },
-    { id: "relationship", text: "关系 / 信任" },
-    { id: "legal", text: "法律 / 合规" },
-    { id: "options", text: "退出通道 / 可选性" },
-    { id: "financial", text: "财务伤害" },
-    { id: "unknown", text: "不确定 / 仍不清晰" },
-  ],
-
-  s4Title: "下一步选择",
-  s4Prompt: "选择一个最安全的下一步：优先保护可逆性。",
-  s4Choices: [
-    { id: "pause", text: "暂停决策（保护可逆性）" },
-    { id: "proceed", text: "谨慎推进（带防护措施）" },
-    { id: "return", text: "回到 Mirror（重新检查条件）" },
-  ],
-
-  resultTitle: "冷却状态",
-  resultSubtitle: "这反映准备度，而非评判。",
-
-  cooledYes: "已出现冷却信号。",
-  cooledNo: "冷却尚未建立。",
-
-  statusLine1: "若代价不可逆，你的阈值必须提高。",
-  statusLine2: "此处目标是“距离感”，不是“确定性”。",
-};
-
-export function getIRM02Dict(lang: Lang): IRM02Dict {
-  if (lang === "de") return DE;
-  if (lang === "zh") return ZH;
-  return EN;
-}
 

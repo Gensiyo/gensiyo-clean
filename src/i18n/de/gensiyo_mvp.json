@@ -1,0 +1,171 @@
+{
+  "mvp": {
+    "title": "GENSIYO — Täglicher Check-in (MVP)",
+    "subtitle": "2 Minuten. Keine Ratschläge. Nur Signal & Richtung.",
+    "scale": {
+      "min": "0",
+      "max": "10",
+      "low": "Niedrig",
+      "high": "Hoch"
+    },
+    {
+  "warnings": {
+    "HIGH_RISK": "Hohes kognitives Risiko: Erwäge, irreversible Entscheidungen zu vertagen.",
+    "MED_RISK": "Erhöhtes kognitives Risiko: Schaffe – wenn möglich – etwas mehr Entscheidungsspielraum.",
+    "LOCKIN_RISK": "Lock-in-Risiko: Narrativ-Vielfalt oder Feedback-Integration ist niedrig.",
+    "LOW_DFL": "Geringer Entscheidungsspielraum: Fokus auf Reversibilität und Exit-Optionen.",
+    "FAST_DECISION": "Geschwindigkeitsrisiko: hoher Zeitdruck + niedrige Narrativ-Vielfalt."
+  }
+}
+    "sections": {
+      "state": {
+        "title": "Zustand (X)",
+        "desc": "Dein aktueller kognitiver Zustand: Stabilität, Einsicht, Wahlfreiheit."
+      },
+      "input": {
+        "title": "Strukturierte Inputs (U)",
+        "desc": "Was deine Kognition heute gestärkt hat."
+      },
+      "shock": {
+        "title": "Komplexitäts-Schocks (Σ)",
+        "desc": "Was externe Last und Unsicherheit erhöht hat."
+      },
+      "signals": {
+        "title": "Frühe Warnsignale (V)",
+        "desc": "Minimale Signale, um Narrativ-Lock-in und Feedback-Kollaps zu erkennen."
+      }
+    },
+    "fields": {
+      "S": {
+        "label": "Stabilität (S)",
+        "help": "Wie gut kannst du unter Druck ruhig bleiben und vorschnelle Schlussfolgerungen vermeiden?",
+        "anchors": {
+          "0": "Überfordert / impulsiv",
+          "5": "Meist stabil",
+          "10": "Ruhig und stabil"
+        }
+      },
+      "I": {
+        "label": "Einsicht (I)",
+        "help": "Wie gut erkennst du Strukturen (nicht nur Ereignisse oder Gegner) und hältst mehrere Erklärungen gleichzeitig?",
+        "anchors": {
+          "0": "Tunnelblick",
+          "5": "Etwas Struktur",
+          "10": "Klarer Strukturblick"
+        }
+      },
+      "DFL": {
+        "label": "Entscheidungs-Freiheitsgrad (DFL)",
+        "help": "Wie viel realen Entscheidungsspielraum hast du noch (Optionen, Auswege, Reversibilität)?",
+        "anchors": {
+          "0": "Keine Optionen / festgefahren",
+          "5": "Einige Optionen",
+          "10": "Viele Optionen & reversibel"
+        }
+      },
+
+      "u_learning": {
+        "label": "Lernen & Reflexion",
+        "help": "Hast du Zeit investiert, um zu lernen, zu reflektieren oder deinen Denkpfad aufzuschreiben?",
+        "anchors": {
+          "0": "Gar nicht",
+          "5": "Etwas",
+          "10": "Deutlich"
+        }
+      },
+      "u_dialogue": {
+        "label": "Perspektivenvielfalt",
+        "help": "Hast du aktiv alternative Sichtweisen gesehen (nicht nur bestätigende)?",
+        "anchors": {
+          "0": "Eine Sicht",
+          "5": "Ein paar Sichten",
+          "10": "Hohe Vielfalt"
+        }
+      },
+      "u_protocol": {
+        "label": "Protokoll-Ausführung",
+        "help": "Hast du vor wichtigen Entscheidungen eine Checkliste / Sicherheitsfragen genutzt?",
+        "anchors": {
+          "0": "Nicht genutzt",
+          "5": "Teilweise",
+          "10": "Konsequent"
+        }
+      },
+      "u_recovery": {
+        "label": "Regeneration & Basispflege",
+        "help": "Schlaf / Ruhe / Bewegung als Basis für Stabilität.",
+        "anchors": {
+          "0": "Schlecht",
+          "5": "Okay",
+          "10": "Sehr gut"
+        }
+      },
+
+      "s_tasks": {
+        "label": "Aufgaben- & Entscheidungs-Last",
+        "help": "Wie viele aktive Aufgaben/Entscheidungen beanspruchten heute Aufmerksamkeit?",
+        "anchors": {
+          "0": "Sehr gering",
+          "5": "Mittel",
+          "10": "Überlastet"
+        }
+      },
+      "s_info": {
+        "label": "Informations-Update-Druck",
+        "help": "Wie schnell änderten sich relevante Informationen (Feeds, Nachrichten, Anforderungen)?",
+        "anchors": {
+          "0": "Stabil",
+          "5": "Häufig",
+          "10": "Ununterbrochen"
+        }
+      },
+      "s_deadline": {
+        "label": "Zeitdruck",
+        "help": "Wie stark waren Deadlines, Dringlichkeit oder bedrohungsgetriebener Druck?",
+        "anchors": {
+          "0": "Keiner",
+          "5": "Etwas",
+          "10": "Extrem"
+        }
+      },
+      "s_event": {
+        "label": "Externer Schock",
+        "help": "Gab es ein störendes Ereignis (Konflikt, Marktschock, Gesundheit, Krise), das die Kognition beeinflusst hat?",
+        "anchors": {
+          "0": "Keiner",
+          "5": "Spürbar",
+          "10": "Großer Schock"
+        }
+      },
+
+      "V2": {
+        "label": "Narrativ-Diversität (V2)",
+        "help": "Wie viele plausible Erklärungsmodelle kannst du gerade gleichzeitig halten?",
+        "anchors": {
+          "0": "Nur eine Geschichte",
+          "5": "Ein paar Geschichten",
+          "10": "Viele Modelle"
+        }
+      },
+      "V4": {
+        "label": "Feedback-Integration (V4)",
+        "help": "Wie bereit bist du heute, Fehlersignale anzunehmen und deine Sicht zu korrigieren?",
+        "anchors": {
+          "0": "Feedback ablehnen",
+          "5": "Gemischt",
+          "10": "Feedback integrieren"
+        }
+      }
+    },
+    "common": {
+      "note_no_advice": "GENSIYO sagt dir nicht, was du entscheiden sollst. Es zeigt Signale und Richtung.",
+      "privacy_hint": "Daten gehören dir. Kein Ranking. Kein Vergleich zwischen Nutzern."
+    },
+    "buttons": {
+      "submit": "Check-in speichern",
+      "reset": "Zurücksetzen",
+      "cancel": "Abbrechen"
+    }
+  }
+}
+

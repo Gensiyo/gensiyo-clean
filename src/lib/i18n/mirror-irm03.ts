@@ -1,159 +1,224 @@
-import type { Lang } from "@/lib/mdx";
+import type { Lang } from "@/lib/lang";
 
-export type Choice = { id: string; text: string };
+export type IRM03Signal =
+  | "sleepDebt"
+  | "emotionalLoad"
+  | "cognitiveOverload"
+  | "reactivity"
+  | "rigidity"
+  | "agencyDrop";
 
-export type IRM03Dict = {
-  title: string;
-  subtitle: string;
-  statusOnly: string;
+export const mirrorIRM03: Record<
+  Lang,
+  {
+    title: string;
+    subtitle: string;
+    start: string;
+    submit: string;
+    restart: string;
 
-  stepLabel: string;
+    primarySignal: string;
+    whyNow: string;
 
-  back: string;
-  pause: string;
-  exit: string;
+    signals: Record<IRM03Signal, { name: string; reason: string }>;
+    questions: Array<{ id: IRM03Signal; text: string }>;
 
-  boundaryNote: string;
+    noteLow: string;
+    noteMid: string;
+    noteHigh: string;
+  }
+> = {
+  en: {
+    title: "IRM-03 — Cognitive Stability",
+    subtitle:
+      "Check whether your current state supports irreversible action (●).",
+    start: "Start Check",
+    submit: "See Result",
+    restart: "Restart",
 
-  resultTitle: string;
-  resultSubtitle: string;
+    primarySignal: "Primary Signal",
+    whyNow: "Why this signal matters",
 
-  boundaryOkLine: string;
-  boundaryNotOkLine: string;
+    signals: {
+      sleepDebt: {
+        name: "Sleep Debt",
+        reason:
+          "Sleep loss reduces judgment quality and increases emotional volatility.",
+      },
+      emotionalLoad: {
+        name: "Emotional Load",
+        reason: "High affect intensity biases interpretation and narrows options.",
+      },
+      cognitiveOverload: {
+        name: "Cognitive Overload",
+        reason:
+          "Too many inputs reduce structure recognition and slow correction.",
+      },
+      reactivity: {
+        name: "Reactivity",
+        reason: "High reactivity increases the chance of regret under pressure.",
+      },
+      rigidity: {
+        name: "Rigidity",
+        reason: "Inability to revise is a warning sign of lock-in.",
+      },
+      agencyDrop: {
+        name: "Agency Drop (DFL↓)",
+        reason:
+          "When perceived choices collapse, irreversible actions become more likely.",
+      },
+    },
 
-  learnRecTitle: string;
-  learnRecSubtitle: string;
+    questions: [
+      {
+        id: "sleepDebt",
+        text: "My sleep/rest is insufficient for serious decisions.",
+      },
+      {
+        id: "emotionalLoad",
+        text: "My emotions are strong enough to bias my judgment.",
+      },
+      {
+        id: "cognitiveOverload",
+        text: "I am handling too many inputs to think clearly.",
+      },
+      { id: "reactivity", text: "I feel reactive and easily triggered right now." },
+      {
+        id: "rigidity",
+        text: "I find it hard to revise my view even with new evidence.",
+      },
+      {
+        id: "agencyDrop",
+        text: "It feels like I have fewer choices than I actually do.",
+      },
+    ],
 
-  backToMirror: string;
-  goMethod: string;
+    noteLow:
+      "Stability looks adequate. You can proceed with structured reflection.",
+    noteMid: "Stability is mixed. Consider delaying irreversible steps.",
+    noteHigh: "Stability is low. Protect the kernel: pause before committing.",
+  },
 
-  hrefMirror: string;
-  hrefMethod: string;
+  de: {
+    title: "IRM-03 — Kognitive Stabilität",
+    subtitle:
+      "Prüft, ob dein aktueller Zustand irreversible Schritte trägt (●).",
+    start: "Check starten",
+    submit: "Ergebnis ansehen",
+    restart: "Neu starten",
 
-  b1Title: string;
-  b1Prompt: string;
-  b1Choices: Choice[];
+    primarySignal: "Primäres Signal",
+    whyNow: "Warum dieses Signal wichtig ist",
 
-  b2Title: string;
-  b2Prompt: string;
-  b2Choices: Choice[];
+    signals: {
+      sleepDebt: {
+        name: "Schlafdefizit",
+        reason:
+          "Schlafmangel senkt Urteilsqualität und erhöht emotionale Schwankung.",
+      },
+      emotionalLoad: {
+        name: "Emotionale Last",
+        reason: "Hohe Intensität verzerrt Interpretation und verengt Optionen.",
+      },
+      cognitiveOverload: {
+        name: "Kognitive Überlastung",
+        reason:
+          "Zu viele Inputs reduzieren Struktur-Erkennung und verlangsamen Korrektur.",
+      },
+      reactivity: {
+        name: "Reaktivität",
+        reason: "Hohe Reaktivität erhöht Reue-Risiko unter Druck.",
+      },
+      rigidity: {
+        name: "Rigidität",
+        reason: "Nicht revidieren zu können ist ein Warnsignal für Lock-in.",
+      },
+      agencyDrop: {
+        name: "Handlungsfähigkeit sinkt (DFL↓)",
+        reason:
+          "Wenn Wahlmöglichkeiten subjektiv kollabieren, werden irreversible Schritte wahrscheinlicher.",
+      },
+    },
 
-  b3Title: string;
-  b3Prompt: string;
-  b3Choices: Choice[];
+    questions: [
+      {
+        id: "sleepDebt",
+        text: "Mein Schlaf/Erholung ist für wichtige Entscheidungen unzureichend.",
+      },
+      {
+        id: "emotionalLoad",
+        text: "Meine Emotionen sind stark genug, um mein Urteil zu verzerren.",
+      },
+      {
+        id: "cognitiveOverload",
+        text: "Ich habe zu viele Inputs, um klar zu denken.",
+      },
+      { id: "reactivity", text: "Ich bin gerade reaktiv und leicht triggerbar." },
+      {
+        id: "rigidity",
+        text: "Es fällt mir schwer, meine Sicht trotz neuer Evidenz zu ändern.",
+      },
+      {
+        id: "agencyDrop",
+        text: "Es fühlt sich an, als hätte ich weniger Optionen als tatsächlich.",
+      },
+    ],
+
+    noteLow:
+      "Stabilität wirkt ausreichend. Strukturierte Reflexion ist möglich.",
+    noteMid: "Stabilität ist gemischt. Irreversible Schritte ggf. verschieben.",
+    noteHigh: "Stabilität ist niedrig. Kernel schützen: vor Commitment pausieren.",
+  },
+
+  zh: {
+    title: "IRM-03 — 认知稳定性",
+    subtitle: "检查你当前状态是否支持不可逆行动（●）。",
+    start: "开始检测",
+    submit: "查看结果",
+    restart: "重新开始",
+
+    primarySignal: "主导信号",
+    whyNow: "为什么它重要",
+
+    signals: {
+      sleepDebt: {
+        name: "睡眠负债",
+        reason: "睡眠不足会降低判断质量，并放大情绪波动。",
+      },
+      emotionalLoad: {
+        name: "情绪负载",
+        reason: "情绪强度过高会扭曲解释框架，压缩选择空间。",
+      },
+      cognitiveOverload: {
+        name: "认知过载",
+        reason: "输入过多会削弱结构识别能力，降低纠错速度。",
+      },
+      reactivity: {
+        name: "反应性过强",
+        reason: "反应性越强，压力下后悔概率越高。",
+      },
+      rigidity: {
+        name: "僵硬性",
+        reason: "难以修正观点是“锁定”的早期信号。",
+      },
+      agencyDrop: {
+        name: "选择感下降（DFL↓）",
+        reason: "当选择空间主观坍缩，不可逆行为更容易发生。",
+      },
+    },
+
+    questions: [
+      { id: "sleepDebt", text: "我的睡眠/休息不足以支撑严肃决策。" },
+      { id: "emotionalLoad", text: "我的情绪强到足以影响判断。" },
+      { id: "cognitiveOverload", text: "我同时处理的信息太多，难以清晰思考。" },
+      { id: "reactivity", text: "我现在很容易被触发、反应过快。" },
+      { id: "rigidity", text: "即使有新证据，我也很难修正观点。" },
+      { id: "agencyDrop", text: "我感觉自己“别无选择”，比现实更强烈。" },
+    ],
+
+    noteLow: "稳定性基本足够，可以进入结构化反思。",
+    noteMid: "稳定性参差。建议推迟不可逆步骤。",
+    noteHigh: "稳定性偏低。保护内核：暂停再承诺。",
+  },
 };
 
-const EN: IRM03Dict = {
-  title: "IRM-03 · Boundary Check",
-  subtitle: "Verify exit permission before commitment.",
-  statusOnly: "Status only. No judgment.",
-
-  stepLabel: "Step {cur} / {total}",
-
-  back: "Back",
-  pause: "Pause",
-  exit: "Exit",
-
-  boundaryNote: "A decision without exit permission increases irreversible exposure.",
-
-  resultTitle: "Boundary Status",
-  resultSubtitle: "This reflects structural safety, not character.",
-
-  boundaryOkLine: "Exit permission appears present. Proceed carefully.",
-  boundaryNotOkLine: "Exit permission may be limited. Slow down before commitment.",
-
-  learnRecTitle: "Recommended Learn Path",
-  learnRecSubtitle: "Personalized routing from Mirror → Learn (no profile, no scoring).",
-
-  backToMirror: "Back to Mirror",
-  goMethod: "Continue to Method →",
-
-  hrefMirror: "/mirror",
-  hrefMethod: "/method",
-
-  b1Title: "Exit possibility",
-  b1Prompt: "Could you step back later without major loss?",
-  b1Choices: [
-    { id: "yes_easy", text: "Yes, easily" },
-    { id: "maybe_cost", text: "Possible but costly" },
-    { id: "no_locked", text: "No, it would lock me in" },
-  ],
-
-  b2Title: "External pressure",
-  b2Prompt: "Would others make exit difficult?",
-  b2Choices: [
-    { id: "no_pressure", text: "No significant pressure" },
-    { id: "some_expectation", text: "Some expectation exists" },
-    { id: "strong_pressure", text: "Strong pressure or obligation" },
-  ],
-
-  b3Title: "Future flexibility",
-  b3Prompt: "Does this decision reduce future options?",
-  b3Choices: [
-    { id: "keeps_options", text: "Keeps options open" },
-    { id: "reduces_some", text: "Reduces some options" },
-    { id: "closes_paths", text: "Closes important paths" },
-  ],
-};
-
-const DE: IRM03Dict = {
-  ...EN,
-  title: "IRM-03 · Grenzprüfung",
-  subtitle: "Ausstiegsmöglichkeit vor Bindung prüfen.",
-  statusOnly: "Nur Status. Kein Urteil.",
-
-  back: "Zurück",
-  pause: "Pause",
-  exit: "Beenden",
-
-  boundaryOkLine: "Ein Ausstieg scheint möglich. Vorsichtig fortfahren.",
-  boundaryNotOkLine: "Ausstieg könnte eingeschränkt sein. Vor Bindung verlangsamen.",
-
-  learnRecTitle: "Empfohlener Learn-Pfad",
-  learnRecSubtitle: "Personalisierte Navigation von Mirror → Learn.",
-
-  backToMirror: "Zurück zu Mirror",
-  goMethod: "Weiter zu Method →",
-
-  b1Title: "Ausstieg möglich?",
-  b1Prompt: "Könntest du später ohne großen Verlust zurücktreten?",
-  b1Choices: [
-    { id: "yes_easy", text: "Ja, problemlos" },
-    { id: "maybe_cost", text: "Möglich, aber kostspielig" },
-    { id: "no_locked", text: "Nein, würde mich festlegen" },
-  ],
-};
-
-const ZH: IRM03Dict = {
-  ...EN,
-  title: "IRM-03 · 边界检查",
-  subtitle: "在承诺前确认是否仍可退出。",
-  statusOnly: "仅状态，不作评判。",
-
-  back: "返回",
-  pause: "暂停",
-  exit: "退出",
-
-  boundaryOkLine: "当前仍保留退出空间，可谨慎继续。",
-  boundaryNotOkLine: "退出空间可能受限，建议放慢决策。",
-
-  learnRecTitle: "推荐学习路径",
-  learnRecSubtitle: "Mirror → Learn 自动导航（无评分，无画像）。",
-
-  backToMirror: "返回 Mirror",
-  goMethod: "进入 Method →",
-
-  b1Title: "是否可退出",
-  b1Prompt: "未来是否仍可在不付出重大代价的情况下退出？",
-  b1Choices: [
-    { id: "yes_easy", text: "可以轻松退出" },
-    { id: "maybe_cost", text: "可以，但代价较高" },
-    { id: "no_locked", text: "无法退出" },
-  ],
-};
-
-export function getIRM03Dict(lang: Lang): IRM03Dict {
-  if (lang === "de") return DE;
-  if (lang === "zh") return ZH;
-  return EN;
-}

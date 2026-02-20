@@ -3,18 +3,9 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import type { Lang } from "@/lib/mdx";
-import { getLangFromRequest } from "@/lib/lang";
 import ThemeProvider from "@/components/ThemeProvider";
-import Image from "next/image";
-
-<Image
-  src="/gensiyo-visual-map.svg"
-  alt="GENSIYO Structural Map"
-  width={1200}
-  height={900}
-  className="rounded-xl border"
-/>
+import type { Lang } from "@/lib/lang";
+import { getLangFromRequest } from "@/lib/lang";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://gensiyo.com"),
@@ -22,9 +13,14 @@ export const metadata: Metadata = {
   description: "A Decision Governance Platform for the Cognitive Economy",
 };
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const lang: Lang = await getLangFromRequest();
 
+  // Next 15: cookies() 要 await
   const c = await cookies();
   const isMember = c.get("member")?.value === "active";
 

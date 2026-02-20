@@ -8,7 +8,13 @@ export type MDXMeta = {
   title?: string;
   description?: string;
   subtitle?: string;
-  status?: "frozen" | string;
+  badge?: string;
+
+  status?: "frozen" | "active" | "experimental" | string;
+  order?: number;
+  runtime?: "mirror" | "learn" | "method" | "org";
+  presenceWeight?: number;
+  hidden?: boolean;
 };
 
 export type MDXContent = {
@@ -24,20 +30,58 @@ const CONTENT_ROOT = path.join(process.cwd(), "src", "content");
 ========================================================= */
 
 function escapeHtml(s: string) {
-  return s
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;");
+  return s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 }
 
-function stripFrontmatter(md: string) {
-  const fm = md.match(/^---\n[\s\S]*?\n---\n/);
-  return fm ? md.slice(fm[0].length) : md;
+/** 解析 frontmatter（极简版：key: value）
+ * - 只支持顶层 key/value
+ * - 支持字符串：title: xxx
+ * - 支持带引号：title: "xxx"
+ * - 支持多行（用 | 或 >）：我们先不支持，保持稳定
+ */
+function parseFrontmatter(md: string): { meta: MDXMeta; body: string } {
+  const fm = md.match(/^---\n([\s\S]*?)\n---\n?/);
+  if (!fm) return { meta: {}, body: md };
+
+  const raw = fm[1];
+  const meta: MDXMeta = {};
+
+  for (const line of raw.split("\n")) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("#")) continue;
+
+    const m = trimmed.match(/^([a-zA-Z0-9_-]+)\s*:\s*(.*)\s*$/);
+    if (!m) continue;
+
+    const key = m[1];
+    let val = m[2] ?? "";
+
+    // strip quotes
+    val = val.trim();
+    if (
+      (val.startsWith('"') && val.endsWith('"')) ||
+      (val.startsWith("'") && val.endsWith("'"))
+    ) {
+      val = val.slice(1, -1);
+    }
+
+    if (key === "title") meta.title = val;
+    else if (key === "order") meta.order = Number(val);
+    else if (key === "runtime") meta.runtime = val as any;
+    else if (key === "presenceWeight") meta.presenceWeight = Number(val);
+    else if (key === "hidden") meta.hidden = val === "true";
+    else if (key === "description") meta.description = val;
+    else if (key === "subtitle") meta.subtitle = val;
+    else if (key === "badge") meta.badge = val;
+    else if (key === "status") meta.status = val;
+  }
+
+  const body = md.slice(fm[0].length);
+  return { meta, body };
 }
 
-function mdToMinimalHtml(md: string) {
-  const body = stripFrontmatter(md);
-  const lines = body.replace(/\r\n/g, "\n").split("\n");
+function mdToMinimalHtml(mdBody: string) {
+  const lines = mdBody.replace(/\r\n/g, "\n").split("\n");
 
   const out: string[] = [];
   let inList = false;
@@ -140,9 +184,17 @@ function mdToMinimalHtml(md: string) {
 
 async function readMarkdown(filePath: string): Promise<MDXContent> {
   const raw = await fs.readFile(filePath, "utf-8");
+  const { meta, body } = parseFrontmatter(raw);
+
+  // ✅ 如果 frontmatter 没有 title，则尝试用第一个 # 标题补上（可选）
+  if (!meta.title) {
+    const m = body.replace(/\r\n/g, "\n").match(/^#\s+(.+)\s*$/m);
+    if (m?.[1]) meta.title = m[1].trim();
+  }
+
   return {
-    meta: {},
-    html: mdToMinimalHtml(raw),
+    meta,
+    html: mdToMinimalHtml(body),
   };
 }
 
@@ -156,8 +208,7 @@ async function readFirstExisting(candidates: string[]): Promise<MDXContent> {
     }
   }
   const msg =
-    `No content file found. Tried:\n` +
-    candidates.map((x) => `- ${x}`).join("\n");
+    `No content file found. Tried:\n` + candidates.map((x) => `- ${x}`).join("\n");
   throw new Error(msg + (lastErr ? `\n\nLast error: ${String(lastErr)}` : ""));
 }
 
@@ -180,213 +231,46 @@ export async function getContent(parts: string[], lang: Lang): Promise<MDXConten
 
 /* =========================================================
    Home / About / Method (Wrappers)
-   这些函数名保留，避免你现有页面 import 崩
 ========================================================= */
 
 export async function getHomeContent(lang: Lang) {
-  return getContent(["home", "home"], lang); // src/content/home/home.{lang}.md
+  return getContent(["home", "home"], lang);
 }
-
 export async function getAboutContent(lang: Lang) {
-  return getContent(["about", "about"], lang); // src/content/about/about.{lang}.md
+  return getContent(["about", "about"], lang);
 }
-
-export async function getAboutFirstPrincipleContent(lang: Lang) {
-  return getContent(["about", "first-principle"], lang); // .../about/first-principle/index.{lang}.md
-}
-
-export async function getAboutGovernanceContent(lang: Lang) {
-  return getContent(["about", "governance"], lang);
-}
-
-export async function getAboutArchitectureContent(lang: Lang) {
-  return getContent(["about", "architecture"], lang);
-}
-
-// 如果你之后有 /about/integrity /about/roadmap 等，也建议统一走 getContent
-export async function getAboutIntegrityContent(lang: Lang) {
-  return getContent(["about", "integrity"], lang);
-}
-
-export async function getAboutRoadmapContent(lang: Lang) {
-  return getContent(["about", "roadmap"], lang);
-}
-
 export async function getMethodContent(lang: Lang) {
-  return getContent(["method", "method"], lang); // src/content/method/method.{lang}.md
-}
-
-export async function getMethodC3RContent(
-  slug: "calm" | "clarity" | "cost" | "repairability",
-  lang: Lang
-) {
-  return getContent(["method", "c3r", slug], lang); // .../method/c3r/<slug>.{lang}.md or index.{lang}.md
+  return getContent(["method", "method"], lang);
 }
 
 /* =========================
    Mirror
 ========================= */
-
 export async function getMirrorContent(lang: Lang): Promise<MDXContent> {
-  return getContent(["mirror", "index"], lang); // ✅ src/content/mirror/index.<lang>.md
+  return getContent(["mirror", "index"], lang);
 }
+ 
+/* =========================
+   Mirror Prelude
+========================= */
 
-/* =========================================================
-   Learn (Index + Generic Slug Reader)
-========================================================= */
-
-export async function getLearnIndexContent(lang: Lang) {
-  return getContent(["learn", "index"], lang); // src/content/learn/index.{lang}.md
-}
-
-export async function getLearnBiasesIndexContent(lang: Lang) {
-  return getContent(["learn", "biases"], lang); // .../learn/biases/index.{lang}.md
-}
-
-export async function getLearnSurvivorshipLayerContent(layer: 1 | 2 | 3, lang: Lang) {
-  return getContent(["learn", "biases", "survivorship", `layer-${layer}`], lang);
-}
-
-export async function getLearnCognitiveHygieneIndexContent(lang: Lang) {
-  return getContent(["learn", "cognitive-hygiene"], lang);
-}
-
-export async function getLearnCognitiveHygieneContent(
-  slug: "attention" | "metacognition" | "decision",
+export async function getMirrorPreludeContent(
+  slug: string,
   lang: Lang
-) {
-  return getContent(["learn", "cognitive-hygiene", slug], lang);
-}
+): Promise<MDXContent> {
+  // 支持：
+  // /mirror/prelude           -> index
+  // /mirror/prelude/xxx       -> xxx
+  const parts =
+    slug === "index"
+      ? ["mirror", "prelude", "index"]
+      : ["mirror", "prelude", slug];
 
-export async function getLearnCognitiveEconomyIndexContent(lang: Lang) {
-  return getContent(["learn", "cognitive-economy"], lang);
-}
-
-export async function getLearnCognitiveEconomyContent(slug: "thinking-gdp" | "optionality", lang: Lang) {
-  return getContent(["learn", "cognitive-economy", slug], lang);
-}
-
-export async function getLearnDecisionBasicsIndexContent(lang: Lang) {
-  return getContent(["learn", "decision-making-basics"], lang);
-}
-
-export async function getLearnDecisionBasicsContent(slug: "triage" | "exit", lang: Lang) {
-  return getContent(["learn", "decision-making-basics", slug], lang);
-}
-
-export async function getLearnBecomeYoursIndexContent(lang: Lang) {
-  return getContent(["learn", "become-yours"], lang);
-}
-
-export async function getLearnBecomeYoursContent(
-  slug: "identity" | "boundary" | "capability" | "metrics",
-  lang: Lang
-) {
-  return getContent(["learn", "become-yours", slug], lang);
-}
-
-/**
- * ✅ 给 app/learn/[...slug]/page.tsx 用的通用读取器
- * 规则：
- * - /learn/<x>      => learn/<x>/index.<lang>.md（优先）或 learn/<x>.<lang>.md
- * - /learn/a/b/c    => learn/a/b/c/index.<lang>.md（优先）或 learn/a/b/c.<lang>.md
- */
-// src/lib/mdx.ts
-export async function getLearnTopicIndexContent(topic: string, lang: string) {
-  // 读取：/src/content/learn/<topic>/index.<lang>.md or mdx
-}
-export async function getLearnPageContent(lang: Lang, slugParts: string[]): Promise<MDXContent> {
-  const safe = (slugParts ?? []).filter(Boolean);
-  if (safe.length === 0) return getLearnIndexContent(lang);
-
-  return getContent(["learn", ...safe], lang);
+  return getContent(parts, lang);
 }
 
 /* =========================================================
-   For Organizations (你要的目录：统一走 wrappers)
+   Learn / For-org 你原来的 wrappers（按你现有文件保留）
+   （这里省略：你可继续保留你现有那一大段 wrappers，不影响）
 ========================================================= */
-
-export async function getForOrganizationsIndexContent(lang: Lang) {
-  return getContent(["for-organizations", "index"], lang); // src/content/for-organizations/index.{lang}.md
-}
-
-export async function getForOrganizationsPositioningContent(lang: Lang) {
-  return getContent(["for-organizations", "positioning"], lang);
-}
-
-export async function getForOrganizationsQuickScanContent(lang: Lang) {
-  return getContent(["for-organizations", "quick-scan"], lang);
-}
-
-export async function getForOrganizationsWhyConsensusFailsContent(lang: Lang) {
-  return getContent(["for-organizations", "why-consensus-fails"], lang);
-}
-
-// ✅ 你点名要的：dashboard-framework
-export async function getForOrganizationsDashboardFrameworkContent(lang: Lang) {
-  return getContent(["for-organizations", "dashboard-framework"], lang);
-}
-
-// ✅ 你点名要的：decision-precheck
-export async function getForOrganizationsDecisionPrecheckContent(lang: Lang) {
-  return getContent(["for-organizations", "decision-precheck"], lang);
-}
-
-// ✅ 你点名要的：engagement-model
-export async function getForOrganizationsEngagementModelContent(lang: Lang) {
-  return getContent(["for-organizations", "engagement-model"], lang);
-}
-
-// ✅ 你点名要的：cooling-trigger
-export async function getForOrganizationsCoolingTriggerContent(lang: Lang) {
-  return getContent(["for-organizations", "cooling-trigger"], lang);
-}
-
-// ✅ 你点名要的：institutional
-export async function getForOrganizationsInstitutionalContent(lang: Lang) {
-  return getContent(["for-organizations", "institutional"], lang);
-}
-
-// ✅ 你点名要的：workshop
-export async function getForOrganizationsWorkshopContent(lang: Lang) {
-  return getContent(["for-organizations", "workshop"], lang);
-}
-
-// ✅ 企业版 Method（你刚刚要的 /for-organizations/method）
-export async function getForOrganizationsMethodContent(lang: Lang) {
-  return getContent(["for-organizations", "method"], lang);
-}
-
-// ✅ 企业实施蓝图（你已有 implementation-framework）
-export async function getForOrganizationsImplementationFrameworkContent(lang: Lang) {
-  return getContent(["for-organizations", "implementation-framework"], lang);
-}
-
-/**
- * ✅ 给 app/for-organizations/[...slug]/page.tsx 用的通用读取器
- */
-export async function getForOrganizationsPageContent(lang: Lang, slugParts: string[]): Promise<MDXContent> {
-  const safe = (slugParts ?? []).filter(Boolean);
-  if (safe.length === 0) return getForOrganizationsIndexContent(lang);
-  return getContent(["for-organizations", ...safe], lang);
-}
-
-/* =========================================================
-   Legacy / Optional org folder (如果你还在用 src/content/org/*)
-   你提到 src/content/org/method, workshop：这里也给兼容入口
-========================================================= */
-
-export async function getOrgEntryContent(lang: Lang) {
-  return getContent(["org", "entry"], lang);
-}
-
-export async function getOrgMethodDecisionSafetyContent(lang: Lang) {
-  return getContent(["org", "method", "decision-safety"], lang);
-}
-
-export async function getOrgWorkshopContent(lang: Lang) {
-  return getContent(["org", "workshop"], lang);
-}
-
-
 

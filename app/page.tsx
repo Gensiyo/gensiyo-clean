@@ -4,6 +4,15 @@ import { getLangFromRequest } from "@/lib/lang";
 import { getHomeContent } from "@/lib/mdx";
 import MDXPage from "@/components/MDXPage";
 import FlowMap from "@/components/FlowMap";
+import Image from "next/image";
+
+<Image
+  src="/gensiyo-visual-map.svg"
+  alt="GENSIYO Structural Map"
+  width={1200}
+  height={900}
+  className="rounded-xl border"
+/>
 
 type Entry = {
   title: string;
