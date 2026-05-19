@@ -1,74 +1,96 @@
 {
-  "hero": {
-    "aria": "Gensiyo 首页横幅",
-    "title": {
-      "line1": "最大化认知潜能",
-      "line2": "共建认知经济™"
+  "meta": {
+    "title": "GENSIYO - 认知经济：决策科学与文明",
+    "description": "在复杂之中，成为自己。一个温和的工具，为现实服务。"
+  },
+  "symbol": {
+    "outer": {
+      "label": "世界",
+      "description": "世界持续变化"
     },
-    "desc": "Gensiyo™ —— 通用智能理解与协同系统\nGen–DCE–OS™：一个动态认知经济操作系统，用于人类与 AI 的共同进化与去中心化创新。",
-    "cta": {
-      "primary": "立即开始",
-      "secondary": "了解更多"
-    }
-  },
-
-  "features": {
-    "framework": {
-      "alt": "认知框架插图",
-      "title": "认知框架",
-      "desc": "一个用于思考、学习与协作的结构化框架。",
-      "points": {
-        "p1": "系统化的认知模型与方法论",
-        "p2": "可追踪的学习成长路径",
-        "p3": "AI 辅助的认知增强工具"
-      },
-      "cta": "探索框架"
+    "dynamic": {
+      "label": "运动",
+      "description": "系统持续运动"
     },
-    "assessment": {
-      "alt": "评估示意图",
-      "title": "Mirror 评估",
-      "desc": "快速的认知觉察入门测试。",
-      "roadmapTitle": "Gen-Cog Mirror™ 产品路线图",
-      "stages": {
-        "alpha": "ALPHA —— 轻量级认知自我评估 MVP",
-        "beta": "BETA —— 交互式元认知训练系统",
-        "pro": "PRO —— AI 认知教练与映射",
-        "enterprise": "ENTERPRISE —— 团队认知与战略规划"
-      },
-      "cta": "开始评估"
+    "core": {
+      "label": "内核",
+      "description": "内核保持稳定"
     }
   },
-
-  "final": {
-    "title": "认知即生产力™",
-    "subtitle": "免费试用，加入认知经济的未来",
-    "body": "在这里，个人成长与创作者变现相互促进，共同构建去中心化的认知经济。",
-    "cards": {
-      "learn": { "title": "学习与成长", "desc": "个性化认知训练，扩展技能，追踪成长" },
-      "publish": { "title": "发布课程与报告", "desc": "分享专业知识，转化为价值" },
-      "lab": { "title": "运行创新实验", "desc": "设计、测试、共创新解决方案" },
-      "brand": { "title": "打造个人品牌", "desc": "展示成就，塑造认知身份" }
+  "threeLines": {
+    "outer": "在复杂之中，成为自己",
+    "inner": "在风雨之中仍能起舞",
+    "last": "内核稳定的系统，即使在风雨之中，仍能游刃有余"
+  },
+  "title": "GENSIYO",
+  "subtitle": "认知经济：决策科学与文明",
+  "premise": {
+    "title": "一个不同的起点",
+    "common": {
+      "line1": "多数系统追求速度。",
+      "line2": "多数组织追求可量化结果。",
+      "line3": "多数个体追求可见的成功。"
     },
-    "cta": {
-      "freeTrial": "免费试用",
-      "signup": "立即注册",
-      "contact": "联系我们"
+    "gensiyo": "GENSIYO 从另一个问题出发：",
+    "question": "在一个不断加速、日益复杂的世界里，什么在保护我们\"做出理性决策\"的能力？"
+  },
+  "threeStructures": {
+    "title": "现代经济的三层结构",
+    "digital": {
+      "title": "数字经济",
+      "desc1": "提供基础设施。",
+      "desc2": "放大行动能力与规模。"
+    },
+    "cognitive": {
+      "title": "认知经济™",
+      "desc1": "决定什么值得做。",
+      "desc2": "保护未来的选择空间。",
+      "emphasis": "这是价值真正创造的地方。"
+    },
+    "indicator": {
+      "title": "指标经济",
+      "desc1": "记录结果。",
+      "desc2": "追踪已经发生的事情。"
+    },
+    "warning": {
+      "title": "混淆这三层，是系统失去未来的常见方式。",
+      "line1": "当速度定义价值，",
+      "line2": "当测量取代意义，",
+      "line3": "当基础设施主导方向——",
+      "conclusion": "崩溃只是被延后，而不是被避免。"
     }
   },
-
-  "eco": {
-    "title": "Gensiyo 认知经济操作系统",
-    "desc": "一个完整的生态系统，支持认知增强、学习成长、创新实验和人才协作。",
-    "cards": {
-      "mirror": { "title": "GEN-COG MIRROR™", "subtitle": "Core Engine", "desc": "认知映射与自我觉察引擎" },
-      "learn": { "title": "GEN-LEARN™", "subtitle": "Learning & Growth", "desc": "学习与成长平台" },
-      "lab": { "title": "GEN-LAB™", "subtitle": "Innovation Experiments", "desc": "创新实验室" },
-      "connect": { "title": "GEN-CONNECT™", "subtitle": "Collaborate & Talent", "desc": "协作与人才网络" }
+  "cognitiveEconomy": {
+    "title": "认知经济™：把自己还给自己",
+    "definition": "认知经济™ 是一个完整的框架：从个体到组织，从国家到文明。",
+    "formula": {
+      "title": "它的核心公式：",
+      "explanation1": "随着世界复杂性不断上升，如果认知稳定性不能同步提升，风险将系统性累积。",
+      "explanation2": "文明的任务，不是消除复杂性，而是在复杂之中保持自主。"
+    },
+    "mission": {
+      "title": "文明的任务",
+      "content": "不是消除复杂性，而是在复杂之中保持自主。"
     }
   },
-
-  "banner": {
-    "cta": "免费试用"
+  "coreMetrics": {
+    "title": "三个核心指标",
+    "csi": {
+      "title": "CSI — 内核稳定指数",
+      "question": "在压力下，你的认知节律是否依然稳定？"
+    },
+    "ii": {
+      "title": "II — 洞察力指数",
+      "question": "你看到的是\"事件\"，还是\"系统与结构\"？"
+    },
+    "dfl": {
+      "title": "DFL — 决策自由度",
+      "question": "你还剩多少真实的选择空间？"
+    },
+    "note": "这不是评分，不是排名。这是一面镜子。让你看见自己所处的位置，看见风险的累积，看见恢复的路径。"
+  },
+  "footer": {
+    "mission": "文明的任务，不是消除复杂性，而是在复杂之中保持自主。"
   }
 }
 

@@ -1,50 +1,34 @@
-import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
+// app/api/auth/register/route.ts
+import { NextRequest, NextResponse } from "next/server";
+import { createUser } from "../../../../src/lib/auth/userStore";
 
-export async function POST(req: Request) {
+export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
+    const { email, password, name, role } = body;
 
-    const email = body.email?.trim();
-    const name = body.name?.trim();
-
-    if (!email || !name) {
-      return NextResponse.json(
-        { error: "Missing name or email" },
-        { status: 400 }
-      );
+    if (!email || !password || !name) {
+      return NextResponse.json({ error: "MISSING_FIELDS" }, { status: 400 });
+    }
+    if (password.length < 8) {
+      return NextResponse.json({ error: "PASSWORD_TOO_SHORT" }, { status: 400 });
     }
 
-    // ⭐ 写入 Member Cookie（GENSIYO v1）
-    cookies().set({
-      name: "member",
-      value: "active",
-      httpOnly: true,
-      path: "/",
+    const user = await createUser({
+      email,
+      password,
+      name,
+      role: role === "org" ? "org" : "individual",
     });
 
-    cookies().set({
-      name: "memberName",
-      value: name,
-      path: "/",
-    });
-
-    cookies().set({
-      name: "memberEmail",
-      value: email,
-      path: "/",
-    });
-
-    return NextResponse.json({
-      success: true,
-      redirect: "/",
-    });
-
-  } catch (e) {
-    return NextResponse.json(
-      { error: "Invalid request" },
-      { status: 500 }
-    );
+    return NextResponse.json({ ok: true, id: user.id }, { status: 201 });
+  } catch (err: any) {
+    if (err.message === "EMAIL_EXISTS") {
+      return NextResponse.json({ error: "EMAIL_EXISTS" }, { status: 409 });
+    }
+    console.error("[register]", err);
+    return NextResponse.json({ error: "SERVER_ERROR" }, { status: 500 });
   }
 }
+
 

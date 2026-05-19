@@ -2,7 +2,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { upsertContext } from "@/lib/mirror/cockpitStorage";
+import { upsertContext } from "@/lib/decision/cockpitBus";
 
 export default function ContextPinger(props: {
   path: string;

@@ -1,0 +1,11 @@
+// app/gen-invest/[scale]/GenInvestScaleClient.tsx
+"use client";
+
+import AttentionField, { type Scale } from "@/components/gen-invest/AttentionField";
+import { useAppLang } from "@/lib/i18n/useAppLang";
+
+export default function GenInvestScaleClient({ forcedScale }: { forcedScale: Scale }) {
+  const lang = useAppLang("zh");
+  return <AttentionField lang={lang} forcedScale={forcedScale} />;
+}
+

@@ -37,6 +37,8 @@ export default function LangSwitch() {
     router.refresh(); // 让 Server Components 重新读取语言
   }
 
+localStorage.setItem("gensiyo_lang", "zh"); // 或 en / de
+
   return (
     <div className="flex items-center gap-2 text-sm">
       {LANGS.map((l) => {

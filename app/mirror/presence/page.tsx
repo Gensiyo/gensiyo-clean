@@ -1,9 +1,11 @@
+"use client";
+
 // app/mirror/presence/page.tsx
-import { getLangFromRequest } from "@/lib/lang";
+import { useLang } from "@/lib/lang/clientLang";
 import PresenceClient from "@/components/mirror/PresenceClient";
 
 export default async function Page() {
-  const lang = await getLangFromRequest();
+  const lang = await useLang();
   return <PresenceClient lang={lang} />;
 }
 

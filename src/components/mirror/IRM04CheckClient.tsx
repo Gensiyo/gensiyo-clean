@@ -1,386 +1,255 @@
 // src/components/mirror/IRM04CheckClient.tsx
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
-import type { Lang } from "@/lib/lang";
-import { MIRROR_ROUTES } from "@/lib/mirror/routing";
-import { upsertModule } from "@/lib/mirror/cockpitStorage";
+import { useLang } from "@/lib/lang/clientLang";
+import { upsertModule } from "@/lib/decision/cockpitBus";
 
-/**
- * IRM-04 — Irreversibility Radar
- * 输出：
- *  I  = irreversibility (0..1) 不可逆强度
- *  B  = backup/optionality (0..1) 备选空间（越高越安全）
- *  CG = cognitive gravity (0..1) 认知引力/锁定强度（越高越难退出）
- *  PM = presence mode suggestion (boolean)
- *
- * ✅ 关键修复：
- * - Yes / No 都算 answered=true（完成该题）
- * - include=true 才纳入计算；No => include=false 但仍 answered=true
- */
+type Lang = "zh" | "en" | "de";
 
-type IRM04Q =
-  | "importance"
-  | "reversibility"
-  | "exitCost"
-  | "timeLock"
-  | "stakeholders"
-  | "backupPlan"
-  | "trialPossible"
-  | "commitmentSpeed";
-
-type Answer = {
-  value: number;      // 0..10
-  answered: boolean;  // 是否已点 Yes/No
-  include: boolean;   // 是否纳入计算（Yes=true / No=false）
+const C: Record<Lang, {
+  badge: string;
+  title: string;
+  subtitle: string;
+  tagline: string;
+  axiom: string;
+  next_label: string;
+  exit_label: string;
+  check_label: string;
+  next_placeholder: string;
+  exit_placeholder: string;
+  check_placeholder: string;
+  next_hint: string;
+  exit_hint: string;
+  check_hint: string;
+  submit: string;
+  skip: string;
+  warning_title: string;
+  warning_body: string;
+}> = {
+  zh: {
+    badge: "IRM-04 · 决策暂停层",
+    title: "在不可逆之前，请定义你的下一步。",
+    subtitle: "这不是评分。这是承诺。",
+    tagline: "IRM-04 不问你做不做这个决策。它只问：如果你要做，你准备好了什么？",
+    axiom: "公理 1：决策改变未来选择空间。在改变之前，先看见它。",
+    next_label: "下一步行动",
+    exit_label: "退出条件",
+    check_label: "下一次检查时间",
+    next_placeholder: "如果我决定推进，我会做的第一件具体的事是……",
+    exit_placeholder: "如果发生了 X，我会停止并重新评估……",
+    check_placeholder: "我会在什么时候重新审视这个决定……",
+    next_hint: "用一句话描述最小的下一步。不是计划，而是第一个动作。",
+    exit_hint: "定义让你退出的条件——不是感觉，而是可观察的事实。",
+    check_hint: "设定一个具体的日期或触发条件，而不是「到时候再说」。",
+    submit: "我理解这个结构，记录承诺",
+    skip: "暂时跳过",
+    warning_title: "这个决策有不可逆的成分。",
+    warning_body: "填写下面三个字段，不是为了获得许可，而是为了让你在承诺之前看见自己在做什么。",
+  },
+  en: {
+    badge: "IRM-04 · Decision Pause",
+    title: "Before the irreversible, define your next step.",
+    subtitle: "This is not a score. This is a commitment.",
+    tagline: "IRM-04 does not ask whether you will make this decision. It only asks: if you do, what have you prepared?",
+    axiom: "Axiom 1: Every decision reshapes the space of future options. Before you reshape it, see it.",
+    next_label: "Next action",
+    exit_label: "Exit condition",
+    check_label: "Next check-in time",
+    next_placeholder: "If I decide to proceed, the first concrete thing I will do is…",
+    exit_placeholder: "If X happens, I will stop and re-evaluate…",
+    check_placeholder: "I will revisit this decision at…",
+    next_hint: "One sentence. The minimum viable next step — not a plan, but a first action.",
+    exit_hint: "Define the conditions that would make you exit — not feelings, but observable facts.",
+    check_hint: "Set a specific date or trigger condition, not 'when the time comes'.",
+    submit: "I understand the structure. Record this commitment.",
+    skip: "Skip for now",
+    warning_title: "This decision has irreversible elements.",
+    warning_body: "Complete the three fields below — not to get permission, but to see what you are doing before you commit.",
+  },
+  de: {
+    badge: "IRM-04 · Entscheidungspause",
+    title: "Vor dem Unumkehrbaren: Definiere deinen nächsten Schritt.",
+    subtitle: "Das ist keine Bewertung. Das ist ein Commitment.",
+    tagline: "IRM-04 fragt nicht, ob du diese Entscheidung treffen wirst. Es fragt nur: Wenn du es tust, was hast du vorbereitet?",
+    axiom: "Axiom 1: Jede Entscheidung verändert den Raum zukünftiger Optionen. Bevor du ihn veränderst, sieh ihn.",
+    next_label: "Nächste Handlung",
+    exit_label: "Ausstiegsbedingung",
+    check_label: "Nächster Check-in Zeitpunkt",
+    next_placeholder: "Wenn ich mich entscheide fortzufahren, werde ich als erstes konkret…",
+    exit_placeholder: "Wenn X passiert, werde ich stoppen und neu bewerten…",
+    check_placeholder: "Ich werde diese Entscheidung erneut prüfen, wenn…",
+    next_hint: "Ein Satz. Der minimale nächste Schritt — kein Plan, sondern eine erste Handlung.",
+    exit_hint: "Definiere die Bedingungen für deinen Ausstieg — keine Gefühle, sondern beobachtbare Fakten.",
+    check_hint: "Setze ein konkretes Datum oder einen Auslöser, nicht 'wenn die Zeit kommt'.",
+    submit: "Ich verstehe die Struktur. Dieses Commitment festhalten.",
+    skip: "Vorerst überspringen",
+    warning_title: "Diese Entscheidung hat irreversible Elemente.",
+    warning_body: "Fülle die drei Felder unten aus — nicht um Erlaubnis zu bekommen, sondern um zu sehen, was du tust, bevor du dich verpflichtest.",
+  },
 };
 
-const clamp10 = (n: number) => Math.max(0, Math.min(10, n));
-const clamp01 = (n: number) => Math.max(0, Math.min(1, n));
-
-function getText(lang: Lang) {
-  if (lang === "zh") {
-    return {
-      title: "IRM-04 — 不可逆雷达",
-      subtitle: "在你承诺之前，先看见不可逆性、退出成本与备选空间。",
-      tip:
-        "提示：每题点一次「是/否」即算完成。只有「是（纳入）」的信号会进入计算；「否」代表暂不纳入，但仍算已回答。",
-      answered: "已回答",
-      notAnswered: "未回答",
-      include: "纳入",
-      excluded: "不纳入",
-      valueLabel: (v: number) => `强度：${v}`,
-      yes: "是（纳入）",
-      no: "否（暂不纳入）",
-      back: "返回",
-      unlock: "完成全部题目后解锁结果",
-      see: "查看结果",
-      count: (a: number, b: number) => `${a}/${b} 已回答`,
-      preview: "雷达预览",
-      presenceHint: "Presence Mode 建议",
-      on: "建议开启",
-      off: "暂不需要",
-      metrics: {
-        I: "不可逆 I",
-        B: "备选 B",
-        CG: "引力 CG",
-      },
-      questions: [
-        { id: "importance" as const, text: "这件事对你的长期路径非常重要（影响很大）。" },
-        { id: "reversibility" as const, text: "一旦做出决定，很难撤回或修正（不可逆）。" },
-        { id: "exitCost" as const, text: "退出代价很高（时间/金钱/关系/声誉）。" },
-        { id: "timeLock" as const, text: "它会把你锁进一个时间轨道（长期绑定）。" },
-        { id: "stakeholders" as const, text: "牵涉的人很多，后续协调成本会快速上升。" },
-        { id: "backupPlan" as const, text: "我没有清晰的第二方案/退路（备选不足）。" },
-        { id: "trialPossible" as const, text: "我无法先做小规模试验（无法试错）。" },
-        { id: "commitmentSpeed" as const, text: "外部节奏逼我尽快承诺（过快决定）。" },
-      ],
-    };
-  }
-
-  if (lang === "de") {
-    return {
-      title: "IRM-04 — Irreversibilitäts-Radar",
-      subtitle: "Bevor du dich festlegst: Irreversibilität, Exit-Kosten und Backup-Raum sichtbar machen.",
-      tip:
-        "Tipp: Ein Klick auf Ja/Nein zählt als beantwortet. Nur „Ja (Aufnehmen)“ geht in die Berechnung; „Nein“ heißt: vorerst nicht aufnehmen, aber die Frage ist erledigt.",
-      answered: "Beantwortet",
-      notAnswered: "Nicht beantwortet",
-      include: "Aufnehmen",
-      excluded: "Nicht aufnehmen",
-      valueLabel: (v: number) => `Wert: ${v}`,
-      yes: "Ja (Aufnehmen)",
-      no: "Nein (Nicht aufnehmen)",
-      back: "Zurück",
-      unlock: "Alle Fragen beantworten, um Ergebnis zu sehen",
-      see: "Ergebnis ansehen",
-      count: (a: number, b: number) => `${a}/${b} beantwortet`,
-      preview: "Radar-Vorschau",
-      presenceHint: "Presence Mode Hinweis",
-      on: "Empfohlen",
-      off: "Nicht nötig",
-      metrics: {
-        I: "Irreversibilität I",
-        B: "Backup B",
-        CG: "Kognitive Gravitation CG",
-      },
-      questions: [
-        { id: "importance" as const, text: "Diese Entscheidung ist langfristig sehr wichtig (große Wirkung)." },
-        { id: "reversibility" as const, text: "Nach der Entscheidung ist Rücknahme/Korrektur schwer (irreversibel)." },
-        { id: "exitCost" as const, text: "Ein Exit ist teuer (Zeit/Geld/Beziehungen/Reputation)." },
-        { id: "timeLock" as const, text: "Es bindet mich auf einen Zeitpfad (langfristige Bindung)." },
-        { id: "stakeholders" as const, text: "Viele Stakeholder — Koordinationskosten steigen schnell." },
-        { id: "backupPlan" as const, text: "Kein klarer Plan B / keine Rückfallebene." },
-        { id: "trialPossible" as const, text: "Ich kann nicht klein testen (kaum Experiment-Option)." },
-        { id: "commitmentSpeed" as const, text: "Externer Takt drängt zu schneller Festlegung." },
-      ],
-    };
-  }
-
-  // en
-  return {
-    title: "IRM-04 — Irreversibility Radar",
-    subtitle: "Before you commit: make irreversibility, exit cost, and backup space visible.",
-    tip:
-      "Tip: clicking Yes/No counts as answered. Only “Yes (Include)” enters calculation; “No” means not included for now, but the question is completed.",
-    answered: "Answered",
-    notAnswered: "Not answered",
-    include: "Included",
-    excluded: "Excluded",
-    valueLabel: (v: number) => `Value: ${v}`,
-    yes: "Yes (Include)",
-    no: "No (Not now)",
-    back: "Back",
-    unlock: "Answer all questions to unlock result",
-    see: "See Result",
-    count: (a: number, b: number) => `${a}/${b} answered`,
-    preview: "Radar Preview",
-    presenceHint: "Presence Mode suggestion",
-    on: "Suggested",
-    off: "Not needed",
-    metrics: {
-      I: "Irreversibility I",
-      B: "Backup B",
-      CG: "Cognitive Gravity CG",
-    },
-    questions: [
-      { id: "importance" as const, text: "This decision is highly important for my long-term path." },
-      { id: "reversibility" as const, text: "Once decided, it’s hard to undo or correct (irreversible)." },
-      { id: "exitCost" as const, text: "Exiting would be costly (time/money/relationships/reputation)." },
-      { id: "timeLock" as const, text: "It locks me into a trajectory over time (long-term binding)." },
-      { id: "stakeholders" as const, text: "Many stakeholders are involved; coordination costs will rise." },
-      { id: "backupPlan" as const, text: "I don’t have a clear Plan B / fallback." },
-      { id: "trialPossible" as const, text: "I cannot run a small trial first (low experimentability)." },
-      { id: "commitmentSpeed" as const, text: "External tempo pushes me to commit too quickly." },
-    ],
-  };
-}
-
-export default function IRM04CheckClient({ lang }: { lang: Lang }) {
+export default function IRM04CheckClient() {
+  const { lang: rawLang } = useLang();
+  const lang: Lang = rawLang === "zh" || rawLang === "de" ? rawLang : "en";
+  const t = C[lang];
   const router = useRouter();
-  const dict = getText(lang);
 
-  const [answers, setAnswers] = useState<Record<IRM04Q, Answer>>(() => {
-    const init = {} as Record<IRM04Q, Answer>;
-    for (const q of dict.questions) {
-      init[q.id] = { value: 5, answered: false, include: false };
-    }
-    return init;
-  });
+  const [nextAction, setNextAction] = useState("");
+  const [exitCondition, setExitCondition] = useState("");
+  const [checkTime, setCheckTime] = useState("");
+  const [submitted, setSubmitted] = useState(false);
 
-  const ids = useMemo(() => dict.questions.map((q) => q.id), [dict.questions]);
+  const canSubmit = nextAction.trim().length > 0;
 
-  const allAnswered = ids.every((id) => answers[id]?.answered);
-  const answeredCount = useMemo(
-    () => ids.reduce((s, id) => s + (answers[id]?.answered ? 1 : 0), 0),
-    [answers, ids]
-  );
-
-  function setValue(id: IRM04Q, value: number) {
-    setAnswers((prev) => ({
-      ...prev,
-      [id]: { ...prev[id], value: clamp10(value) },
-    }));
-  }
-
-  // ✅ Yes/No 都算 answered=true；Yes 才 include=true
-  function answer(id: IRM04Q, include: boolean) {
-    setAnswers((prev) => ({
-      ...prev,
-      [id]: { ...prev[id], answered: true, include },
-    }));
-  }
-
-  function computeRadar() {
-    // 只计算 include=true 的题；其他当 0
-    const v = (id: IRM04Q) => (answers[id]?.include ? answers[id].value : 0);
-
-    // I: importance + reversibility + exitCost + timeLock（越高越不可逆）
-    const Iraw = v("importance") + v("reversibility") + v("exitCost") + v("timeLock");
-    const I = clamp01(Iraw / 40);
-
-    // B: 备选空间。这里题目是“缺乏备选/无法试验”，分数越高越糟
-    // Brisk ∈ [0,1]，B = 1 - Brisk
-    const Brisk = (v("backupPlan") + v("trialPossible")) / 20;
-    const B = clamp01(1 - Brisk);
-
-    // CG: 轨道锁定强度（stakeholders + speed + (1-B) + I）
-    const CGraw =
-      ((v("stakeholders") + v("commitmentSpeed")) / 20) * 0.45 +
-      (1 - B) * 0.30 +
-      I * 0.25;
-    const CG = clamp01(CGraw);
-
-    // Presence Mode: 高引力 or 高不可逆且低备选
-    const presence = CG >= 0.6 || (I >= 0.6 && B <= 0.4);
-
-    return { I, B, CG, presence };
-  }
-
-  function onSeeResult() {
-    if (!allAnswered) return;
-
-    const radar = computeRadar();
-
-    // ✅ lock into cockpit
+  const handleSubmit = () => {
     upsertModule("irm04", {
       locked: true,
-      updatedAt: Date.now(),
       payload: {
-        I: radar.I,
-        B: radar.B,
-        CG: radar.CG,
-        presence: radar.presence,
+        nextAction,
+        exitCondition,
+        checkTime,
+        completedAt: new Date().toISOString(),
       },
     });
-
-    const params = new URLSearchParams();
-    params.set("I", String(radar.I));
-    params.set("B", String(radar.B));
-    params.set("CG", String(radar.CG));
-    params.set("PM", radar.presence ? "1" : "0");
-
-    router.push(`${MIRROR_ROUTES.irm04Result}?${params.toString()}`);
-  }
-
-  const radarPreview = useMemo(() => computeRadar(), [answers]);
+    setSubmitted(true);
+    setTimeout(() => {
+      router.push(
+        `/mirror/irm-04/result?next=${encodeURIComponent(nextAction)}&exit=${encodeURIComponent(exitCondition)}&check=${encodeURIComponent(checkTime)}`
+      );
+    }, 400);
+  };
 
   return (
-    <main className="mx-auto max-w-3xl px-6 py-12">
-      <div className="rounded-3xl border border-white/10 bg-black/40 p-7">
-        <div className="text-2xl font-semibold">{dict.title}</div>
-        <div className="mt-2 text-sm opacity-80">{dict.subtitle}</div>
+    <div style={{ minHeight: "100vh", background: "#09090f", color: "#f0f0f8", fontFamily: "'DM Sans', sans-serif", padding: "60px 24px 100px" }}>
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+        textarea{resize:vertical;}
+        textarea:focus{outline:none;border-color:rgba(200,169,110,.45) !important;}
+        @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+      `}</style>
 
-        <div className="mt-4 text-xs opacity-70">{dict.tip}</div>
-        <div className="mt-3 text-xs opacity-70">{dict.count(answeredCount, ids.length)}</div>
+      <div style={{ maxWidth: "640px", margin: "0 auto", animation: "fade .3s ease" }}>
 
-        {/* Preview strip */}
-        <div className="mt-5 rounded-2xl border border-white/10 bg-white/5 p-4">
-          <div className="flex items-center justify-between gap-4">
-            <div className="text-xs font-semibold opacity-80">{dict.preview}</div>
-            <div className="text-[11px] opacity-70">
-              {dict.presenceHint}:{" "}
-              <span className="font-semibold">
-                {radarPreview.presence ? dict.on : dict.off}
-              </span>
+        {/* Badge */}
+        <div style={{ fontFamily: "'Syne',sans-serif", fontSize: "11px", fontWeight: 800, letterSpacing: ".14em", textTransform: "uppercase" as const, color: "#c8a96e", marginBottom: "32px" }}>
+          {t.badge}
+        </div>
+
+        {/* Title */}
+        <h1 style={{ fontFamily: "'Syne',sans-serif", fontSize: "clamp(22px,4vw,34px)", fontWeight: 800, letterSpacing: "-.02em", color: "#f0f0f8", lineHeight: 1.2, marginBottom: "10px" }}>
+          {t.title}
+        </h1>
+        <p style={{ fontSize: "14px", color: "#9ca3af", marginBottom: "8px" }}>{t.subtitle}</p>
+        <p style={{ fontSize: "13px", color: "#6b7280", lineHeight: 1.75, borderLeft: "2px solid rgba(200,169,110,.25)", paddingLeft: "14px", fontStyle: "italic", marginBottom: "28px" }}>
+          {t.tagline}
+        </p>
+
+        {/* Axiom */}
+        <div style={{ background: "#0e0e16", border: "1px solid rgba(200,169,110,.12)", borderRadius: "10px", padding: "14px 16px", marginBottom: "32px" }}>
+          <p style={{ fontSize: "12px", color: "#c8a96e", lineHeight: 1.7, fontStyle: "italic" }}>{t.axiom}</p>
+        </div>
+
+        {/* Warning block */}
+        <div style={{ background: "#0a0a08", border: "1px solid rgba(252,165,165,.15)", borderRadius: "12px", padding: "18px", marginBottom: "32px", position: "relative" as const, overflow: "hidden" as const }}>
+          <div style={{ position: "absolute" as const, top: 0, left: 0, right: 0, height: "2px", background: "linear-gradient(90deg,transparent,rgba(252,165,165,.4),transparent)" }} />
+          <div style={{ fontFamily: "'Syne',sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase" as const, color: "#fca5a5", marginBottom: "8px" }}>
+            {t.warning_title}
+          </div>
+          <p style={{ fontSize: "13px", color: "#9ca3af", lineHeight: 1.75 }}>{t.warning_body}</p>
+        </div>
+
+        {/* Three input fields */}
+        <div style={{ display: "flex", flexDirection: "column" as const, gap: "20px", marginBottom: "32px" }}>
+
+          {/* Next action */}
+          <div>
+            <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "6px" }}>
+              <span style={{ fontFamily: "'Syne',sans-serif", fontSize: "11px", fontWeight: 800, color: "#c8a96e", background: "rgba(200,169,110,.1)", border: "1px solid rgba(200,169,110,.2)", padding: "2px 8px", borderRadius: "4px" }}>01</span>
+              <label style={{ fontFamily: "'Syne',sans-serif", fontSize: "12px", fontWeight: 700, color: "#f0f0f8", letterSpacing: ".04em" }}>{t.next_label}</label>
+              <span style={{ fontSize: "11px", color: "#fca5a5", marginLeft: "auto" }}>*</span>
             </div>
+            <textarea
+              value={nextAction}
+              onChange={e => setNextAction(e.target.value)}
+              placeholder={t.next_placeholder}
+              rows={3}
+              style={{ width: "100%", background: "#111118", border: "1px solid rgba(255,255,255,.08)", borderRadius: "10px", padding: "12px 14px", fontSize: "13px", color: "#f0f0f8", fontFamily: "'DM Sans',sans-serif", lineHeight: 1.7, transition: "border-color .18s" }}
+            />
+            <p style={{ fontSize: "11.5px", color: "#4b5563", marginTop: "6px", lineHeight: 1.6 }}>{t.next_hint}</p>
           </div>
 
-          <div className="mt-3 grid grid-cols-3 gap-3 text-[11px]">
-            <div className="rounded-xl border border-white/10 bg-black/20 p-3">
-              <div className="opacity-70">{dict.metrics.I}</div>
-              <div className="mt-1 font-semibold">{radarPreview.I.toFixed(2)}</div>
+          {/* Exit condition */}
+          <div>
+            <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "6px" }}>
+              <span style={{ fontFamily: "'Syne',sans-serif", fontSize: "11px", fontWeight: 800, color: "#60a5fa", background: "rgba(96,165,250,.1)", border: "1px solid rgba(96,165,250,.2)", padding: "2px 8px", borderRadius: "4px" }}>02</span>
+              <label style={{ fontFamily: "'Syne',sans-serif", fontSize: "12px", fontWeight: 700, color: "#f0f0f8", letterSpacing: ".04em" }}>{t.exit_label}</label>
+              <span style={{ fontSize: "11px", color: "#6b7280", marginLeft: "auto" }}>{lang === "zh" ? "选填" : lang === "de" ? "optional" : "optional"}</span>
             </div>
-            <div className="rounded-xl border border-white/10 bg-black/20 p-3">
-              <div className="opacity-70">{dict.metrics.B}</div>
-              <div className="mt-1 font-semibold">{radarPreview.B.toFixed(2)}</div>
+            <textarea
+              value={exitCondition}
+              onChange={e => setExitCondition(e.target.value)}
+              placeholder={t.exit_placeholder}
+              rows={3}
+              style={{ width: "100%", background: "#111118", border: "1px solid rgba(255,255,255,.08)", borderRadius: "10px", padding: "12px 14px", fontSize: "13px", color: "#f0f0f8", fontFamily: "'DM Sans',sans-serif", lineHeight: 1.7, transition: "border-color .18s" }}
+            />
+            <p style={{ fontSize: "11.5px", color: "#4b5563", marginTop: "6px", lineHeight: 1.6 }}>{t.exit_hint}</p>
+          </div>
+
+          {/* Check time */}
+          <div>
+            <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "6px" }}>
+              <span style={{ fontFamily: "'Syne',sans-serif", fontSize: "11px", fontWeight: 800, color: "#34d399", background: "rgba(52,211,153,.1)", border: "1px solid rgba(52,211,153,.2)", padding: "2px 8px", borderRadius: "4px" }}>03</span>
+              <label style={{ fontFamily: "'Syne',sans-serif", fontSize: "12px", fontWeight: 700, color: "#f0f0f8", letterSpacing: ".04em" }}>{t.check_label}</label>
+              <span style={{ fontSize: "11px", color: "#6b7280", marginLeft: "auto" }}>{lang === "zh" ? "选填" : lang === "de" ? "optional" : "optional"}</span>
             </div>
-            <div className="rounded-xl border border-white/10 bg-black/20 p-3">
-              <div className="opacity-70">{dict.metrics.CG}</div>
-              <div className="mt-1 font-semibold">{radarPreview.CG.toFixed(2)}</div>
-            </div>
+            <textarea
+              value={checkTime}
+              onChange={e => setCheckTime(e.target.value)}
+              placeholder={t.check_placeholder}
+              rows={2}
+              style={{ width: "100%", background: "#111118", border: "1px solid rgba(255,255,255,.08)", borderRadius: "10px", padding: "12px 14px", fontSize: "13px", color: "#f0f0f8", fontFamily: "'DM Sans',sans-serif", lineHeight: 1.7, transition: "border-color .18s" }}
+            />
+            <p style={{ fontSize: "11.5px", color: "#4b5563", marginTop: "6px", lineHeight: 1.6 }}>{t.check_hint}</p>
           </div>
         </div>
+
+        {/* Buttons */}
+        <div style={{ display: "flex", gap: "10px", flexDirection: "column" as const }}>
+          <button
+            onClick={handleSubmit}
+            disabled={!canSubmit || submitted}
+            style={{
+              fontFamily: "'Syne',sans-serif", fontSize: "13px", fontWeight: 700,
+              color: canSubmit ? "#f0f0f8" : "#4b5563",
+              background: canSubmit ? "rgba(200,169,110,.12)" : "rgba(255,255,255,.03)",
+              border: `1px solid ${canSubmit ? "rgba(200,169,110,.3)" : "rgba(255,255,255,.06)"}`,
+              padding: "14px 24px", borderRadius: "10px",
+              cursor: canSubmit ? "pointer" : "not-allowed",
+              transition: "all .18s", textAlign: "left" as const,
+              lineHeight: 1.6,
+            }}
+          >
+            {submitted ? (lang === "zh" ? "已记录 ✓" : lang === "de" ? "Gespeichert ✓" : "Recorded ✓") : t.submit}
+          </button>
+
+          <button
+            onClick={() => router.push("/mirror")}
+            style={{
+              fontFamily: "'Syne',sans-serif", fontSize: "12px", fontWeight: 600,
+              color: "#6b7280", background: "transparent",
+              border: "1px solid rgba(255,255,255,.06)",
+              padding: "11px 20px", borderRadius: "10px",
+              cursor: "pointer", transition: "all .18s",
+            }}
+          >
+            {t.skip}
+          </button>
+        </div>
+
       </div>
-
-      <div className="mt-8 space-y-6">
-        {dict.questions.map((q, idx) => {
-          const a = answers[q.id];
-
-          const yesActive = a.answered && a.include;
-          const noActive = a.answered && !a.include;
-
-          return (
-            <div key={q.id} className="rounded-3xl border border-white/10 bg-white/5 p-6">
-              <div className="flex items-baseline justify-between gap-3">
-                <div className="text-sm font-semibold opacity-90">Q{idx + 1}</div>
-                <div className="text-xs opacity-60">
-                  {a.answered ? dict.answered : dict.notAnswered}
-                  {a.answered ? (
-                    <span className="opacity-70">
-                      {" "}
-                      · {a.include ? dict.include : dict.excluded}
-                    </span>
-                  ) : null}
-                </div>
-              </div>
-
-              <div className="mt-2 text-base">{q.text}</div>
-
-              <div className="mt-4">
-                <input
-                  type="range"
-                  min={0}
-                  max={10}
-                  step={1}
-                  value={a.value}
-                  onChange={(e) => setValue(q.id, Number(e.target.value))}
-                  className="w-full"
-                />
-                <div className="mt-2 flex items-center justify-between text-xs opacity-70">
-                  <span>0</span>
-                  <span>{dict.valueLabel(a.value)}</span>
-                  <span>10</span>
-                </div>
-              </div>
-
-              <div className="mt-4 flex flex-wrap gap-3">
-                <button
-                  type="button"
-                  onClick={() => answer(q.id, true)}
-                  className={
-                    "rounded-2xl px-4 py-2 text-sm font-semibold transition " +
-                    (yesActive
-                      ? "bg-cyan-500/90 text-black"
-                      : "border border-white/10 bg-white/5 hover:bg-white/10")
-                  }
-                >
-                  {dict.yes}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => answer(q.id, false)}
-                  className={
-                    "rounded-2xl px-4 py-2 text-sm font-semibold transition " +
-                    (noActive
-                      ? "bg-white/10"
-                      : "border border-white/10 bg-white/5 hover:bg-white/10")
-                  }
-                >
-                  {dict.no}
-                </button>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-      <div className="mt-8 flex flex-wrap gap-3">
-        <button
-          type="button"
-          onClick={() => router.back()}
-          className="rounded-2xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold hover:bg-white/10"
-        >
-          {dict.back}
-        </button>
-
-        <button
-          type="button"
-          disabled={!allAnswered}
-          onClick={onSeeResult}
-          className={
-            "rounded-2xl px-5 py-3 text-sm font-semibold transition " +
-            (allAnswered
-              ? "bg-cyan-500/90 text-black hover:bg-cyan-400"
-              : "bg-white/10 text-white/50 cursor-not-allowed")
-          }
-        >
-          {allAnswered ? dict.see : dict.unlock}
-        </button>
-      </div>
-    </main>
+    </div>
   );
 }
-

@@ -1,8 +1,10 @@
-import { getLangFromRequest } from "@/lib/lang";
+"use client";
+
+import { useLang } from "@/lib/lang/clientLang";
 import TimeAllocationClient from "@/components/gen-invest/TimeAllocationClient";
 
 export default async function Page() {
-  const lang = await getLangFromRequest();
+  const lang = await useLang();
   return <TimeAllocationClient lang={lang} />;
 }
 

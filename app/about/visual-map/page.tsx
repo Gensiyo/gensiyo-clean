@@ -1,9 +1,11 @@
+"use client";
+
 import Link from "next/link";
-import { getLangFromRequest } from "@/lib/lang";
+import { useLang } from "@/lib/lang/clientLang";
 import ContentLayout from "@/components/ContentLayout";
 
 export default async function VisualMapPage() {
-  const lang = await getLangFromRequest();
+  const lang = await useLang();
 
   return (
     <ContentLayout

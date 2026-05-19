@@ -1,28 +1,45 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import {
-  defaultCockpit,
-  readCockpit,
-  onCockpitChange,
-  type CockpitState,
-} from "@/lib/mirror/cockpitStorage";
+import { useState, useEffect } from "react";
+import { readCockpit, onCockpitChange, getCompleteness } from "@/lib/decision/cockpitBus";
+import type { CockpitState } from "@/lib/decision/cockpitBus";
 
 export function useCockpit() {
-  // ✅ 首屏永远是完整结构
-  const [state, setState] = useState<CockpitState>(() => defaultCockpit());
-  const [hydrated, setHydrated] = useState(false);
+  const [state, setState] = useState<CockpitState | null>(null);
+  const [completeness, setCompleteness] = useState({ completed: 0, total: 4 });
 
   useEffect(() => {
-    // ✅ mount 后读取 + 自动修复旧结构（readCockpit 内部会 normalize 并写回）
-    setState(readCockpit());
-    setHydrated(true);
+    // Initial load
+    try {
+      const cockpit = readCockpit();
+      setState(cockpit);
+      
+      const comp = getCompleteness();
+      setCompleteness(comp);
+    } catch (error) {
+      console.error("Error reading cockpit:", error);
+      setState({
+        modules: {},
+        context: {},
+        ts: Date.now(),
+      });
+      setCompleteness({ completed: 0, total: 4 });
+    }
 
-    return onCockpitChange(() => {
-      setState(readCockpit());
+    // Subscribe to changes
+    const unsubscribe = onCockpitChange((newState) => {
+      setState(newState);
+      const comp = getCompleteness();
+      setCompleteness(comp);
     });
+
+    return () => {
+      unsubscribe();
+    };
   }, []);
 
-  return { state, hydrated };
+  return {
+    state,
+    completeness,
+  };
 }
-

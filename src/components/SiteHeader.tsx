@@ -39,6 +39,7 @@ export default function SiteHeader({
             <NavLink href="/mirror" label="Mirror" />
             <NavLink href="/learn" label="Learn" />
             <NavLink href="/connect" label="Connect" />
+            <NavLink href="/applications" label="Applications" />
             <NavLink href="/about" label="About" />
           </nav>
         </div>
@@ -86,6 +87,7 @@ export default function SiteHeader({
           <NavLink href="/mirror" label="Mirror" />
           <NavLink href="/learn" label="Learn" />
           <NavLink href="/connect" label="Connect" />
+          <NavLink href="/applications" label="Applications" />
           <NavLink href="/about" label="About" />
 
           <div className="ml-auto flex items-center gap-2 text-xs opacity-80">

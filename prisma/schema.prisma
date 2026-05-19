@@ -1,41 +1,113 @@
-// prisma/schema.prisma
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"   // 现在用本地 SQLite，后续换 Postgres 也很容易
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
 model User {
-  id         String   @id @default(cuid())
-  email      String   @unique
-  name       String?
-  avatar     String?
-  role       String   @default("user")        // user | pro | enterprise | admin
-  plan       String   @default("free")        // free | pro | enterprise
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
-
-  // 反向关系，修复第二个错误
-  reports    Report[]
+  id                 String               @id
+  email              String?              @unique
+  name               String?
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+  CapabilitySnapshot CapabilitySnapshot[]
+  CockpitSnapshot    CockpitSnapshot[]
+  IrmDecision        IrmDecision[]
+  MirrorAssessment   MirrorAssessment[]
+  SandboxAttempt     SandboxAttempt[]
+  UserSettings       UserSettings?
 }
 
-model Report {
-  id         String   @id @default(cuid())
-  userId     String
-  user       User     @relation(fields: [userId], references: [id])
+model CapabilitySnapshot {
+  id               String   @id
+  userId           String
+  sourceType       String
+  sourceId         String?
+  vectorJson       Json
+  cognitiveCapital Float
+  createdAt        DateTime @default(now())
+  User             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  // 原来是 String[] —— SQLite 不支持标量数组
-  // 方案 A：用 Json 存数组（最简单）
-  advice     Json     // 例如 ["建议 1", "建议 2"]
-
-  // 你原来已有 Json，保留
-  scores     Json
-
-  level      String
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
+  @@index([userId, createdAt])
 }
 
+model CockpitSnapshot {
+  id                   String   @id
+  userId               String
+  capabilityVectorJson Json
+  cognitiveCapital     Float
+  signalsJson          Json
+  currentDecisionId    String?
+  summaryJson          Json?
+  createdAt            DateTime @default(now())
+  User                 User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model IrmDecision {
+  id                  String   @id
+  userId              String?
+  templateId          String
+  templateSlug        String
+  title               String?
+  inputValuesJson     Json
+  scoringJson         Json
+  combinedInsightJson Json
+  scenarioJson        Json?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime
+  User                User?    @relation(fields: [userId], references: [id])
+
+  @@index([userId, templateSlug, createdAt])
+}
+
+model MirrorAssessment {
+  id             String   @id
+  userId         String?
+  module         String   @default("irm-01")
+  riskLevel      String?
+  answersJson    Json
+  vectorJson     Json
+  topDriversJson Json
+  signalsJson    Json
+  createdAt      DateTime @default(now())
+  User           User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model SandboxAttempt {
+  id                   String   @id
+  userId               String?
+  gensiyoId            String?
+  challengeId          String
+  challengeSlug        String
+  difficulty           String
+  answersJson          Json
+  stepScoresJson       Json
+  capabilityScoresJson Json
+  weightedJson         Json
+  resultJson           Json
+  createdAt            DateTime @default(now())
+  User                 User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, challengeSlug, createdAt])
+}
+
+model UserSettings {
+  id                    String   @id
+  userId                String   @unique
+  language              String   @default("English")
+  theme                 String   @default("Dark")
+  memory                String   @default("Enabled later")
+  defaultEntry          String   @default("/app")
+  preferredDecisionTool String   @default("IRM-09")
+  preferredTrainingMode String   @default("Strategy Lab")
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime
+  User                  User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}

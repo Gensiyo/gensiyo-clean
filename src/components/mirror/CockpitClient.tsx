@@ -1,147 +1,129 @@
 // src/components/mirror/CockpitClient.tsx
 "use client";
 
+import { useCockpit } from "./useCockpit";
+import { getCompleteness } from "@/lib/decision/cockpitBus";
+import { getTrajectoryStatus } from "@/lib/decision/trajectoryEngine";
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
-import type { Lang } from "@/lib/lang";
-import { useCockpit } from "@/components/mirror/useCockpit";
-import {
-  enterPresence,
-  exitPresence,
-  isPresenceActive,
-} from "@/lib/mirror/cockpitStorage";
 
-const AUTO_KEY = "gensiyo_presence_autocontinue";
-
-function t(lang: Lang) {
-  if (lang === "zh")
-    return {
-      title: "Cognitive Cockpit",
-      sub: "Presence, not control. No scoring. No ranking.",
-      presence: "Presence Mode 已进入",
-      toTime: "继续到 Time Allocation →",
-      auto: "自动继续（可随时关闭）",
-      stop: "退出 Presence",
-    };
-  if (lang === "de")
-    return {
-      title: "Cognitive Cockpit",
-      sub: "Presence, nicht Kontrolle. Kein Scoring. Kein Ranking.",
-      presence: "Presence Mode aktiv",
-      toTime: "Weiter zu Time Allocation →",
-      auto: "Auto-Weiter (jederzeit aus)",
-      stop: "Presence beenden",
-    };
-  return {
-    title: "Cognitive Cockpit",
-    sub: "Presence, not control. No scoring. No ranking.",
-    presence: "Presence Mode active",
-    toTime: "Continue to Time Allocation →",
-    auto: "Auto-continue (toggle anytime)",
-    stop: "Exit Presence",
-  };
-}
-
-export default function CockpitClient({ lang, mode }: { lang: Lang; mode?: string }) {
-  const router = useRouter();
+export default function CockpitClient() {
   const { state, hydrated } = useCockpit();
-  const copy = t(lang);
+  const completeness = getCompleteness();
+  const trajectory = getTrajectoryStatus();
 
-  const [auto, setAuto] = useState(false);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    setAuto(localStorage.getItem(AUTO_KEY) === "1");
-  }, []);
-
-  // ✅ Presence entry (from IRM-04 result button)
-  useEffect(() => {
-    if (!hydrated) return;
-    if (mode === "presence") {
-      enterPresence("irm04", 10 * 60 * 1000);
-      // clean URL (optional)
-      router.replace("/mirror/cockpit");
-    }
-  }, [mode, hydrated, router]);
-
-  const presenceActive = useMemo(() => {
-    if (!hydrated) return false;
-    return isPresenceActive();
-  }, [hydrated, state]); // state change triggers re-eval
-
-  // ✅ optional auto-continue
-  useEffect(() => {
-    if (!hydrated) return;
-    if (!presenceActive) return;
-    if (!auto) return;
-
-    const id = window.setTimeout(() => {
-      router.push("/gen-invest/time?from=presence");
-    }, 900);
-
-    return () => window.clearTimeout(id);
-  }, [hydrated, presenceActive, auto, router]);
-
-  function toggleAuto() {
-    const next = !auto;
-    setAuto(next);
-    if (typeof window !== "undefined") {
-      localStorage.setItem(AUTO_KEY, next ? "1" : "0");
-    }
-  }
-
-  function stopPresence() {
-    exitPresence();
-    router.refresh();
+  if (!hydrated) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-slate-400">Loading cockpit...</div>
+      </div>
+    );
   }
 
   return (
-    <main className="mx-auto max-w-4xl px-6 py-12 space-y-8">
-      <div className="rounded-3xl border border-white/10 bg-black/40 p-8">
-        <div className="text-2xl font-semibold">{copy.title}</div>
-        <div className="mt-2 text-sm opacity-70">{copy.sub}</div>
+    <div className="min-h-screen bg-slate-950 text-white p-6">
+      <div className="max-w-4xl mx-auto">
+        {/* Header */}
+        <div className="mb-8 flex items-center justify-between">
+          <Link 
+            href="/mirror"
+            className="flex items-center gap-2 text-slate-400 hover:text-white transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>Back to Mirror</span>
+          </Link>
+        </div>
 
-        {/* ✅ Silent Strip */}
-        {presenceActive ? (
-          <div className="mt-6 rounded-2xl border border-white/10 bg-white/5 p-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="text-sm font-semibold opacity-90">● {copy.presence}</div>
+        <h1 className="text-3xl font-light mb-2">Cockpit</h1>
+        <p className="text-slate-400 mb-8">
+          {completeness.completed}/{completeness.total} modules completed
+        </p>
 
-              <div className="flex flex-wrap items-center gap-3">
-                <Link
-                  href="/gen-invest/time?from=presence"
-                  className="inline-flex items-center justify-center rounded-2xl bg-cyan-500/90 px-4 py-2 text-sm font-semibold text-black hover:bg-cyan-400"
-                >
-                  {copy.toTime}
-                </Link>
+        {/* System Clock */}
+        <div className="mb-6 rounded-2xl border border-white/10 bg-white/5 p-4">
+          <div className="text-xs text-slate-400 mb-2">System Clock</div>
+          <div className="text-sm text-white">
+            Trajectory updates every 7 days
+          </div>
+        </div>
 
-                <button
-                  type="button"
-                  onClick={stopPresence}
-                  className="rounded-2xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold hover:bg-white/10"
-                >
-                  {copy.stop}
-                </button>
+        {/* Modules Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {/* IRM-01 */}
+          {state.modules?.irm01?.locked && (
+            <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
+              <div className="flex items-center gap-2 mb-2">
+                <span className="text-2xl">○</span>
+                <span className="text-sm text-slate-300">Decision Driver</span>
+              </div>
+              <div className="text-xl text-white">
+                {state.modules.irm01.payload?.driverScore || 0}%
               </div>
             </div>
+          )}
 
-            <div className="mt-3 flex items-center gap-2 text-xs opacity-75">
-              <input
-                id="auto"
-                type="checkbox"
-                checked={auto}
-                onChange={toggleAuto}
-              />
-              <label htmlFor="auto">{copy.auto}</label>
+          {/* IRM-02 */}
+          {state.modules?.irm02?.locked && (
+            <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
+              <div className="flex items-center gap-2 mb-2">
+                <span className="text-2xl">⟳</span>
+                <span className="text-sm text-slate-300">Environment</span>
+              </div>
+              <div className="text-xl text-white">
+                {state.modules.irm02.payload?.sigmaScore || 0}%
+              </div>
             </div>
-          </div>
-        ) : null}
-      </div>
+          )}
 
-      {/* 下面放你现有 Cockpit 内容块（modules、reset 等） */}
-      {/* ... */}
-    </main>
+          {/* IRM-03 */}
+          {state.modules?.irm03?.locked && (
+            <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
+              <div className="flex items-center gap-2 mb-2">
+                <span className="text-2xl">●</span>
+                <span className="text-sm text-slate-300">Stability</span>
+              </div>
+              <div className="text-xl text-white">
+                {state.modules.irm03.payload?.stabilityIndex || 0}%
+              </div>
+            </div>
+          )}
+
+          {/* IRM-04 */}
+          {state.modules?.irm04?.locked && (
+            <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
+              <div className="flex items-center gap-2 mb-2">
+                <span className="text-2xl">🎯</span>
+                <span className="text-sm text-slate-300">Cognitive Gravity</span>
+              </div>
+              <div className="text-xl text-white">
+                {(state.modules.irm04.payload?.CG || 0).toFixed(2)}
+              </div>
+              {(state.modules.irm04.payload?.CG || 0) > 0.65 && (
+                <div className="mt-2 text-xs text-amber-400">
+                  Presence suggested
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+
+        {/* Empty State */}
+        {completeness.completed === 0 && (
+          <div className="mt-12 text-center">
+            <div className="text-4xl mb-4">○ ⟳ ● 🎯</div>
+            <p className="text-slate-400 mb-6">
+              Complete IRM modules to see your cognitive state
+            </p>
+            <Link
+              href="/mirror"
+              className="inline-block px-6 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-600 text-white transition-colors"
+            >
+              Start First Module
+            </Link>
+          </div>
+        )}
+      </div>
+    </div>
   );
 }
 

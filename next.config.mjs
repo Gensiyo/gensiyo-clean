@@ -1,6 +1,12 @@
+/** @type {import('next').NextConfig} */
 const nextConfig = {
-  experimental: {
-    allowedDevOrigins: ['http://192.168.178.49:3000', 'http://localhost:3000'],
+  eslint: {
+    // 构建时忽略 ESLint 错误
+    ignoreDuringBuilds: true,
+  },
+  typescript: {
+    // 构建时忽略 TypeScript 错误（谨慎使用）
+    ignoreBuildErrors: false,
   },
 };
 

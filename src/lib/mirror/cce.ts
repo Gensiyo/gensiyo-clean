@@ -1,5 +1,5 @@
 // src/lib/mirror/cce.ts
-import type { CockpitState } from "@/lib/mirror/cockpitStorage";
+import type { CockpitState } from "@/lib/decision/cockpitBus";
 
 const EPS = 1e-6;
 

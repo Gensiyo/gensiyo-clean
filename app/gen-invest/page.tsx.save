@@ -1,0 +1,261 @@
+    readMore: 'Erkunden →',
+  },
+  zh: {
+    tag: 'Gen-Invest',
+    title: '决策不可逆性工程',
+    subtitle: '一个在做决策之前理解决策实际代价的框架',
+    intro: '大多数决策框架问：哪个选项最好？Gen-Invest 问一个更早的问题：哪些选项保持可纠正？这两个问题产生不同的选择。Gen-Invest 建立在一个前提上：在复杂、不确定的环境中，保护纠正路线的能力通常比优化初始选择更有价值。',
+    layersTitle: '三个决策层',
+    layersDesc: '每个决策存在于三个层中的一个，由其影响边界定义——不是由组织规模或个人重要性定义。',
+    layers: [
+      {
+        id: 'Micro',
+        dot: '#2D6A4F',
+        href: '/gen-invest/micro',
+        title: 'Micro — 个人',
+        subtitle: '影响在决策者和直接关系内',
+        desc: '代价主要由决策者承担。退出选项保持可用。治理要求是建议性的——系统通过个人后果自我纠正。',
+        examples: ['职业决策', '个人财务选择', '关系承诺'],
+      },
+      {
+        id: 'Meso',
+        dot: '#1B3A5C',
+        href: '/gen-invest/meso',
+        title: 'Meso — 制度',
+        subtitle: '影响延伸超出决策者边界',
+        desc: '代价由非参与者承担——员工、客户、供应商、社区。退出选项有限。治理要求变为制度性的：信托责任适用。',
+        examples: ['组织战略', '影响用户的产品决策', '就业和资源分配'],
+      },
+      {
+        id: 'Macro',
+        dot: '#4A3260',
+        href: '/gen-invest/macro',
+        title: 'Macro — 系统',
+        subtitle: '影响跨越系统边界',
+        desc: '代价由没有退出选项的人承担——社会、未来世代、由地方定义的社区。治理要求理论上最高。退出在结构上不可用。',
+        examples: ['政策决策', '环境影响', '系统性基础设施'],
+      },
+    ],
+    conceptsTitle: '核心概念',
+    conceptsDesc: '三个使决策不可逆性可测量的变量。',
+    concepts: [
+      {
+        symbol: '\u03A9',
+        id: 'Omega',
+        href: '/gen-invest/omega',
+        title: '\u03A9 — 未来自由',
+        desc: '未来某点可用的决策空间大小。高 Ω 意味着许多路径保持开放。低 Ω 意味着选项已被关闭。压缩 Ω 的决策在结构上代价高昂，即使其即时期望值很高。',
+      },
+      {
+        symbol: '\u03BC',
+        id: 'Mu',
+        href: '/gen-invest/mu',
+        title: '\u03BC — 时间粘度',
+        desc: '决策轨道变得不可逆的速率。高 μ 意味着路径快速硬化——承诺积累，依赖形成，退出成本上升。低 μ 意味着路径保持可纠正状态更长时间。',
+      },
+      {
+        symbol: '\u21BA',
+        id: 'C',
+        href: '/gen-invest/corrigibility',
+        title: '可纠正性',
+        desc: '系统接受纠正的结构性能力。可纠正的系统可以接收新信息、更新轨道并退出失败路径而不产生身份崩溃。可纠正性是使 μ 可管理的属性。',
+      },
+    ],
+    readMore: '探索 →',
+  },
+}
+
+export default function GenInvestPage() {
+  const { lang } = useLang()
+  const t = content[lang]
+
+  return (
+    <div className="gs-page" style={{ background: 'var(--gs-paper)', minHeight: '100vh' }}>
+
+      {/* ── Hero ── */}
+      <div style={{ background: 'var(--gs-navy-deep)', paddingTop: '80px', paddingBottom: '72px' }}>
+        <div style={{ maxWidth: '1320px', margin: '0 auto', padding: '0 32px' }}>
+          <div style={{
+            fontFamily: 'var(--gs-font-ui)', fontSize: '11px', fontWeight: 600,
+            letterSpacing: '0.16em', textTransform: 'uppercase' as const,
+            color: 'var(--gs-accent)', marginBottom: '20px',
+          }}>
+            {t.tag}
+          </div>
+          <h1 style={{
+            fontFamily: 'var(--gs-font-display)', fontSize: 'clamp(40px, 5vw, 72px)',
+            fontWeight: 300, letterSpacing: '0.03em', lineHeight: 1.1,
+            color: 'var(--gs-warm-white)', marginBottom: '20px',
+          }}>
+            {t.title}
+          </h1>
+          <p style={{
+            fontFamily: 'var(--gs-font-display)', fontSize: 'clamp(16px, 2vw, 22px)',
+            fontStyle: 'italic', color: 'var(--gs-fog)', marginBottom: '32px',
+          }}>
+            {t.subtitle}
+          </p>
+          <p style={{
+            fontFamily: 'var(--gs-font-ui)', fontSize: '15px', fontWeight: 300,
+            lineHeight: 1.8, color: 'rgba(196, 213, 222, 0.75)',
+            maxWidth: '680px', letterSpacing: '0.01em',
+          }}>
+            {t.intro}
+          </p>
+        </div>
+      </div>
+
+      {/* ── Accent ── */}
+      <div style={{
+        height: '4px',
+        background: 'linear-gradient(90deg, #2D6A4F, #1B3A5C, #4A3260, transparent)',
+        maxWidth: '1320px', margin: '0 auto',
+      }} />
+
+      {/* ── Three Layers ── */}
+      <div style={{ maxWidth: '1320px', margin: '0 auto', padding: '72px 32px 0' }}>
+        <div style={{
+          fontFamily: 'var(--gs-font-ui)', fontSize: '11px', fontWeight: 600,
+          letterSpacing: '0.16em', textTransform: 'uppercase' as const,
+          color: 'var(--gs-fog)', marginBottom: '12px',
+        }}>
+          {t.layersTitle}
+        </div>
+        <p style={{
+          fontFamily: 'var(--gs-font-ui)', fontSize: '15px', fontWeight: 300,
+          color: 'var(--gs-slate)', marginBottom: '40px', lineHeight: 1.7,
+        }}>
+          {t.layersDesc}
+        </p>
+
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2px' }}>
+          {t.layers.map((layer) => (
+            <Link key={layer.id} href={layer.href} style={{
+              display: 'block', padding: '36px 32px',
+              background: 'var(--gs-warm-white)',
+              borderTop: `4px solid ${layer.dot}`,
+              textDecoration: 'none',
+              transition: 'background 0.2s, transform 0.2s',
+            }}
+              onMouseEnter={e => {
+                (e.currentTarget as HTMLElement).style.background = '#F0EDE8'
+                ;(e.currentTarget as HTMLElement).style.transform = 'translateY(-2px)'
+              }}
+              onMouseLeave={e => {
+                (e.currentTarget as HTMLElement).style.background = 'var(--gs-warm-white)'
+                ;(e.currentTarget as HTMLElement).style.transform = 'translateY(0)'
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
+                <span style={{
+                  width: '8px', height: '8px', borderRadius: '50%',
+                  background: layer.dot, flexShrink: 0,
+                }} />
+                <span style={{
+                  fontFamily: 'var(--gs-font-ui)', fontSize: '10px', fontWeight: 600,
+                  letterSpacing: '0.14em', textTransform: 'uppercase' as const,
+                  color: layer.dot,
+                }}>
+                  {layer.id}
+                </span>
+              </div>
+              <h2 style={{
+                fontFamily: 'var(--gs-font-display)', fontSize: '24px',
+                fontWeight: 400, color: 'var(--gs-navy-deep)',
+                marginBottom: '8px', lineHeight: 1.2,
+              }}>
+                {layer.title}
+              </h2>
+              <p style={{
+                fontFamily: 'var(--gs-font-display)', fontSize: '14px',
+                fontStyle: 'italic', color: 'var(--gs-fog)', marginBottom: '16px',
+              }}>
+                {layer.subtitle}
+              </p>
+              <p style={{
+                fontFamily: 'var(--gs-font-ui)', fontSize: '13px', fontWeight: 300,
+                lineHeight: 1.7, color: 'var(--gs-slate)', marginBottom: '20px',
+              }}>
+                {layer.desc}
+              </p>
+              <div style={{ display: 'flex', flexWrap: 'wrap' as const, gap: '6px' }}>
+                {layer.examples.map((ex) => (
+                  <span key={ex} style={{
+                    fontFamily: 'var(--gs-font-ui)', fontSize: '11px',
+                    color: layer.dot, background: `${layer.dot}12`,
+                    padding: '3px 10px', borderRadius: '3px',
+                    letterSpacing: '0.03em',
+                  }}>
+                    {ex}
+                  </span>
+                ))}
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
+
+      {/* ── Core Concepts ── */}
+      <div style={{ maxWidth: '1320px', margin: '0 auto', padding: '72px 32px 80px' }}>
+        <div style={{
+          fontFamily: 'var(--gs-font-ui)', fontSize: '11px', fontWeight: 600,
+          letterSpacing: '0.16em', textTransform: 'uppercase' as const,
+          color: 'var(--gs-fog)', marginBottom: '12px',
+        }}>
+          {t.conceptsTitle}
+        </div>
+        <p style={{
+          fontFamily: 'var(--gs-font-ui)', fontSize: '15px', fontWeight: 300,
+          color: 'var(--gs-slate)', marginBottom: '40px', lineHeight: 1.7,
+        }}>
+          {t.conceptsDesc}
+        </p>
+
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2px' }}>
+          {t.concepts.map((c) => (
+            <Link key={c.id} href={c.href} style={{
+              display: 'block', padding: '36px 32px',
+              background: 'var(--gs-navy-deep)',
+              textDecoration: 'none',
+              transition: 'background 0.2s',
+            }}
+              onMouseEnter={e => (e.currentTarget.style.background = 'var(--gs-navy)')}
+              onMouseLeave={e => (e.currentTarget.style.background = 'var(--gs-navy-deep)')}
+            >
+              <div style={{
+                fontFamily: 'var(--gs-font-display)', fontSize: '48px',
+                fontWeight: 300, color: 'var(--gs-accent)',
+                lineHeight: 1, marginBottom: '20px',
+              }}>
+                {c.symbol}
+              </div>
+              <h3 style={{
+                fontFamily: 'var(--gs-font-display)', fontSize: '22px',
+                fontWeight: 400, color: 'var(--gs-warm-white)',
+                marginBottom: '14px', lineHeight: 1.2,
+              }}>
+                {c.title}
+              </h3>
+              <p style={{
+                fontFamily: 'var(--gs-font-ui)', fontSize: '13px', fontWeight: 300,
+                lineHeight: 1.75, color: 'var(--gs-fog)',
+                marginBottom: '24px',
+              }}>
+                {c.desc}
+              </p>
+              <span style={{
+                fontFamily: 'var(--gs-font-ui)', fontSize: '12px',
+                fontWeight: 500, color: 'var(--gs-accent)',
+                letterSpacing: '0.06em',
+              }}>
+                {t.readMore}
+              </span>
+            </Link>
+          ))}
+        </div>
+      </div>
+
+    </div>
+  )
+}
+

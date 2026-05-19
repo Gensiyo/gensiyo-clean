@@ -1,74 +1,96 @@
 {
-  "hero": {
-    "aria": "Gensiyo Hero-Banner",
-    "title": {
-      "line1": "Kognitives Potenzial maximieren",
-      "line2": "Gemeinsam die Kognitive Ökonomie™ aufbauen"
+  "meta": {
+    "title": "GENSIYO - Kognitive Ökonomie: Entscheidungswissenschaft und Zivilisation",
+    "description": "In der Komplexität sich selbst werden. Ein sanftes Werkzeug, das der Realität dient."
+  },
+  "symbol": {
+    "outer": {
+      "label": "Welt",
+      "description": "Die Welt verändert sich ständig"
     },
-    "desc": "Gensiyo™ — Ein System zur Verständigung und Kollaboration universeller Intelligenz\nGen–DCE–OS™: Ein dynamisches Operating System der kognitiven Ökonomie für Mensch-KI-Ko-Evolution und dezentrale Innovation.",
-    "cta": {
-      "primary": "Jetzt starten",
-      "secondary": "Mehr erfahren"
-    }
-  },
-
-  "features": {
-    "framework": {
-      "alt": "Illustration des kognitiven Frameworks",
-      "title": "Kognitives Framework",
-      "desc": "Ein strukturiertes Rahmenwerk für Denken, Lernen und Zusammenarbeit.",
-      "points": {
-        "p1": "Systematische kognitive Modelle und Methoden",
-        "p2": "Nachverfolgbare Lern- und Wachstumspfade",
-        "p3": "KI-gestützte Werkzeuge zur Kognitionssteigerung"
-      },
-      "cta": "Framework erkunden"
+    "dynamic": {
+      "label": "Bewegung",
+      "description": "Systeme bewegen sich ständig"
     },
-    "assessment": {
-      "alt": "Abbildung der Assessment-Ansicht",
-      "title": "Mirror-Assessment",
-      "desc": "Ein schneller Einstiegstest für kognitive Bewusstheit.",
-      "roadmapTitle": "Gen-Cog Mirror™ Produkt-Roadmap",
-      "stages": {
-        "alpha": "ALPHA — Leichtgewichtiges Self-Assessment-MVP",
-        "beta": "BETA — Interaktives Metakognitions-Training",
-        "pro": "PRO — KI-Cognition-Coach & Mapping",
-        "enterprise": "ENTERPRISE — Teamkognition & Strategieplanung"
-      },
-      "cta": "Assessment starten"
+    "core": {
+      "label": "Kern",
+      "description": "Der Kern bleibt stabil"
     }
   },
-
-  "final": {
-    "title": "Kognition ist Produktivität™",
-    "subtitle": "Kostenlos testen und der Zukunft der Kognitiven Ökonomie beitreten",
-    "body": "Hier verstärken sich persönliches Wachstum und Creator-Monetarisierung gegenseitig – für eine gemeinsam aufgebaute, dezentrale kognitive Ökonomie.",
-    "cards": {
-      "learn": { "title": "Lernen & Wachsen", "desc": "Personalisierte kognitive Trainings, Skills erweitern, Wachstum nachverfolgen" },
-      "publish": { "title": "Kurse & Reports veröffentlichen", "desc": "Expertise teilen und in Wert verwandeln" },
-      "lab": { "title": "Innovations-Experimente", "desc": "Lösungen entwerfen, testen und ko-kreieren" },
-      "brand": { "title": "Persönliche Marke aufbauen", "desc": "Erfolge zeigen und kognitive Identität formen" }
+  "threeLines": {
+    "outer": "In der Komplexität sich selbst werden",
+    "inner": "Noch tanzend im Sturm",
+    "last": "Ein System mit stabilem Kern kann auch im Sturm noch schwimmen"
+  },
+  "title": "GENSIYO",
+  "subtitle": "Kognitive Ökonomie: Entscheidungswissenschaft und Zivilisation",
+  "premise": {
+    "title": "Ein anderer Ausgangspunkt",
+    "common": {
+      "line1": "Die meisten Systeme streben nach Geschwindigkeit.",
+      "line2": "Die meisten Organisationen streben nach quantifizierbaren Ergebnissen.",
+      "line3": "Die meisten Einzelpersonen streben nach sichtbarem Erfolg."
     },
-    "cta": {
-      "freeTrial": "Kostenlos testen",
-      "signup": "Registrieren",
-      "contact": "Kontakt"
+    "gensiyo": "GENSIYO beginnt mit einer anderen Frage:",
+    "question": "In einer sich beschleunigenden, zunehmend komplexen Welt, was schützt unsere Fähigkeit, rationale Entscheidungen zu treffen?"
+  },
+  "threeStructures": {
+    "title": "Die drei Ebenen der modernen Wirtschaft",
+    "digital": {
+      "title": "Digitale Wirtschaft",
+      "desc1": "Stellt Infrastruktur bereit.",
+      "desc2": "Verstärkt Handlungskapazität und Größenordnung."
+    },
+    "cognitive": {
+      "title": "Kognitive Ökonomie™",
+      "desc1": "Bestimmt, was es wert ist, getan zu werden.",
+      "desc2": "Schützt zukünftigen Entscheidungsraum.",
+      "emphasis": "Hier wird Wert wirklich geschaffen."
+    },
+    "indicator": {
+      "title": "Indikatorwirtschaft",
+      "desc1": "Erfasst Ergebnisse.",
+      "desc2": "Verfolgt, was bereits geschehen ist."
+    },
+    "warning": {
+      "title": "Die Verwechslung dieser Ebenen ist der Weg, wie Systeme ihre Zukunft verlieren.",
+      "line1": "Wenn Geschwindigkeit Wert definiert,",
+      "line2": "Wenn Messung Bedeutung ersetzt,",
+      "line3": "Wenn Infrastruktur die Richtung vorgibt—",
+      "conclusion": "Der Zusammenbruch wird nur aufgeschoben, nicht vermieden."
     }
   },
-
-  "eco": {
-    "title": "Gensiyo Operating System der Kognitiven Ökonomie",
-    "desc": "Ein vollständiges Ökosystem für Kognitions-Enhancement, Lernwachstum, Innovations-Experimente und Talent-Kollaboration.",
-    "cards": {
-      "mirror": { "title": "GEN-COG MIRROR™", "subtitle": "Core Engine", "desc": "Engine für kognitive Kartierung & Selbstwahrnehmung" },
-      "learn": { "title": "GEN-LEARN™", "subtitle": "Learning & Growth", "desc": "Plattform für Lernen und Wachstum" },
-      "lab": { "title": "GEN-LAB™", "subtitle": "Innovation Experiments", "desc": "Labor für Innovationen" },
-      "connect": { "title": "GEN-CONNECT™", "subtitle": "Collaborate & Talent", "desc": "Netzwerk für Kollaboration und Talente" }
+  "cognitiveEconomy": {
+    "title": "Kognitive Ökonomie™: Sich selbst zurückgeben",
+    "definition": "Kognitive Ökonomie™ ist ein vollständiges Framework: vom Individuum zur Organisation, von der Nation zur Zivilisation.",
+    "formula": {
+      "title": "Seine Kernformel:",
+      "explanation1": "Wenn die Komplexität der Welt weiter steigt und die kognitive Stabilität nicht parallel ansteigt, akkumuliert sich das Risiko systematisch.",
+      "explanation2": "Die Aufgabe der Zivilisation ist es nicht, Komplexität zu beseitigen, sondern innerhalb der Komplexität Autonomie zu bewahren."
+    },
+    "mission": {
+      "title": "Die Aufgabe der Zivilisation",
+      "content": "Nicht Komplexität zu beseitigen, sondern innerhalb der Komplexität Autonomie zu bewahren."
     }
   },
-
-  "banner": {
-    "cta": "Kostenlos testen"
+  "coreMetrics": {
+    "title": "Drei Kernmetriken",
+    "csi": {
+      "title": "CSI — Kernstabilitätsindex",
+      "question": "Bleibt Ihr kognitiver Rhythmus unter Druck stabil?"
+    },
+    "ii": {
+      "title": "II — Einsichtsindex",
+      "question": "Sehen Sie 'Ereignisse' oder 'Systeme und Strukturen'?"
+    },
+    "dfl": {
+      "title": "DFL — Entscheidungsfreiheitsgrad",
+      "question": "Wie viel realen Entscheidungsraum haben Sie noch?"
+    },
+    "note": "Dies ist keine Bewertung, kein Ranking. Dies ist ein Spiegel. Er zeigt Ihnen, wo Sie sind, wo sich Risiken anhäufen, wo Erholungswege liegen."
+  },
+  "footer": {
+    "mission": "Die Aufgabe der Zivilisation ist es nicht, Komplexität zu beseitigen, sondern innerhalb der Komplexität Autonomie zu bewahren."
   }
 }
 

@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { Lang } from "@/lib/lang";
 import { MIRROR_ROUTES } from "@/lib/mirror/routing";
-import { readCockpit, upsertContext } from "@/lib/mirror/cockpitStorage";
+import { readCockpit, upsertContext } from "@/lib/decision/cockpitBus";
 
 function t(lang: Lang) {
   if (lang === "zh")

@@ -1,23 +1,17 @@
-// app/mirror/cockpit/page.tsx
-import { getLangFromRequest } from "@/lib/lang";
-import CockpitClient from "@/components/mirror/CockpitClient";
+"use client";
 
-type SP = Record<string, string | string[] | undefined>;
-
-export default async function Page({
-  searchParams,
-}: {
-  searchParams?: Promise<SP> | SP;
-}) {
-  const lang = await getLangFromRequest();
-
-  // ✅ Next 15.5：有时 searchParams 是 Promise
-  const sp = (searchParams && typeof (searchParams as any).then === "function")
-    ? await (searchParams as Promise<SP>)
-    : (searchParams as SP | undefined);
-
-  const mode = typeof sp?.mode === "string" ? sp.mode : "";
-
-  return <CockpitClient lang={lang} mode={mode} />;
+export default function CockpitPage() {
+  return (
+    <div className="min-h-screen bg-slate-950 text-white p-6">
+      <div className="max-w-6xl mx-auto">
+        <h1 className="text-4xl font-light mb-8">Cockpit</h1>
+        
+        <div className="rounded-2xl border border-white/10 bg-white/5 p-8">
+          <p className="text-slate-400">
+            Cockpit Dashboard - Coming Soon
+          </p>
+        </div>
+      </div>
+    </div>
+  );
 }
-

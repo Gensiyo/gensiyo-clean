@@ -1,37 +1,38 @@
 // app/layout.tsx
+// ✅ Server Component — 不加 "use client"
 import type { Metadata } from "next";
-import { cookies } from "next/headers";
-import SiteHeader from "@/components/SiteHeader";
-import SiteFooter from "@/components/SiteFooter";
-import ThemeProvider from "@/components/ThemeProvider";
-import type { Lang } from "@/lib/lang";
-import { getLangFromRequest } from "@/lib/lang";
+import "./globals.css";
+import { LangProvider } from "@/lib/lang/clientLang";
+import { SessionProvider } from "next-auth/react";
+import { AuthProvider } from "@/lib/auth/AuthProvider";
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://gensiyo.com"),
-  title: "GENSIYO",
-  description: "A Decision Governance Platform for the Cognitive Economy",
+  title: {
+    default: "GENSIYO — Cognitive Infrastructure Platform",
+    template: "%s | GENSIYO",
+  },
+  description:
+    "GENSIYO is a cognitive infrastructure for thinking, decision, and capability growth.",
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const lang: Lang = await getLangFromRequest();
-
-  // Next 15: cookies() 要 await
-  const c = await cookies();
-  const isMember = c.get("member")?.value === "active";
-
   return (
-    <html lang={lang} suppressHydrationWarning>
+    <html lang="zh" suppressHydrationWarning>
       <body>
-        <ThemeProvider>
-          <SiteHeader currentLang={lang} isMember={isMember} />
-          <main className="min-h-[70vh]">{children}</main>
-          <SiteFooter />
-        </ThemeProvider>
+        <AuthProvider>
+          {/* ✅ 删掉 initialLang="zh"，让 LangProvider 从 localStorage 自动读取 */}
+          <LangProvider>
+            <Header />
+            <main>{children}</main>
+            <Footer />
+          </LangProvider>
+        </AuthProvider>
       </body>
     </html>
   );

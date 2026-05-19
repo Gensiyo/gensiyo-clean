@@ -1,9 +1,21 @@
-# 成为自己
+---
+title: 成为你自己
+emoji: 🌱
+---
 
-自治有前提。
-先稳定，再边界，再能力。
+# 成为你自己
 
-- [Identity](/learn/become-yours/identity)
-- [Boundary](/learn/become-yours/boundary)
-- [Capability](/learn/become-yours/capability)
+自主有前提条件。稳定优先。然后是边界。然后是能力。
+
+## 导航
+
+* [身份 (Identity)](/learn/become-yours/identity)
+* [边界 (Boundary)](/learn/become-yours/boundary)
+* [能力 (Capability)](/learn/become-yours/capability)
+* [指标 (Metrics)](/learn/become-yours/metrics)
+
+---
+
+在不可逆之前：检查条件，而非评判他人。
+不评分，不排名。最终判断权仍属于人。
 

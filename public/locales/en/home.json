@@ -1,70 +1,96 @@
 {
-  "hero": {
-    "aria": "Gensiyo hero banner",
-    "title": {
-      "line1": "Maximize Cognitive Potential",
-      "line2": "Build the Cognitive Economy™ Together"
+  "meta": {
+    "title": "GENSIYO - Cognitive Economy: Decision Science and Civilization",
+    "description": "In complexity, become yourself. A gentle tool, serving reality."
+  },
+  "symbol": {
+    "outer": {
+      "label": "World",
+      "description": "World continues to change"
     },
-    "desc": "Gensiyo™ — A Universal Intelligence Understanding & Collaboration System\nGen–DCE–OS™: a Dynamic Cognitive Economy Operating System for human–AI co-evolution and decentralized innovation.",
-    "cta": {
-      "primary": "Get Started",
-      "secondary": "Learn More"
-    }
-  },
-  "features": {
-    "framework": {
-      "alt": "Cognitive framework illustration",
-      "title": "Cognitive Framework",
-      "desc": "A structured framework for thinking, learning, and collaboration.",
-      "points": {
-        "p1": "Systematic cognitive models and methodologies",
-        "p2": "Trackable learning and growth paths",
-        "p3": "AI-assisted cognition tools"
-      },
-      "cta": "Explore the Framework"
+    "dynamic": {
+      "label": "Motion",
+      "description": "Systems continue to move"
     },
-    "assessment": {
-      "alt": "Assessment illustration",
-      "title": "Mirror Assessment",
-      "desc": "A quick entry test for cognitive awareness.",
-      "roadmapTitle": "Gen-Cog Mirror™ Product Roadmap",
-      "stages": {
-        "alpha": "ALPHA — Lightweight self-assessment MVP",
-        "beta": "BETA — Interactive metacognition training",
-        "pro": "PRO — AI cognitive coach & mapping",
-        "enterprise": "ENTERPRISE — Team cognition & strategy planning"
-      },
-      "cta": "Start Assessment"
+    "core": {
+      "label": "Core",
+      "description": "Core remains stable"
     }
   },
-  "final": {
-    "title": "Cognition is Productivity™",
-    "subtitle": "Try for free and join the future of the Cognitive Economy",
-    "body": "Here, personal growth and creator monetization reinforce each other to co-build a decentralized cognitive economy.",
-    "cards": {
-      "learn": { "title": "Learn & Grow", "desc": "Personalized cognitive training, skill expansion, growth tracking" },
-      "publish": { "title": "Publish Courses & Reports", "desc": "Share expertise and turn it into value" },
-      "lab": { "title": "Run Innovation Experiments", "desc": "Design, test, and co-create new solutions" },
-      "brand": { "title": "Build Your Personal Brand", "desc": "Showcase achievements and shape your cognitive identity" }
+  "threeLines": {
+    "outer": "In complexity, become yourself",
+    "inner": "Still dancing in the storm",
+    "last": "A system with a stable core can still swim, even in the storm"
+  },
+  "title": "GENSIYO",
+  "subtitle": "Cognitive Economy: Decision Science and Civilization",
+  "premise": {
+    "title": "A Different Starting Point",
+    "common": {
+      "line1": "Most systems pursue speed.",
+      "line2": "Most organizations pursue quantifiable results.",
+      "line3": "Most individuals pursue visible success."
     },
-    "cta": {
-      "freeTrial": "Free Trial",
-      "signup": "Sign Up",
-      "contact": "Contact Us"
+    "gensiyo": "GENSIYO starts with a different question:",
+    "question": "In an accelerating, increasingly complex world, what protects our ability to make rational decisions?"
+  },
+  "threeStructures": {
+    "title": "The Three Layers of Modern Economy",
+    "digital": {
+      "title": "Digital Economy",
+      "desc1": "Provides infrastructure.",
+      "desc2": "Amplifies capacity for action and scale."
+    },
+    "cognitive": {
+      "title": "Cognitive Economy™",
+      "desc1": "Determines what is worth doing.",
+      "desc2": "Protects future choice space.",
+      "emphasis": "This is where value is truly created."
+    },
+    "indicator": {
+      "title": "Indicator Economy",
+      "desc1": "Records outcomes.",
+      "desc2": "Tracks what has already happened."
+    },
+    "warning": {
+      "title": "Confusing these layers is how systems lose their future.",
+      "line1": "When speed defines value,",
+      "line2": "When measurement replaces meaning,",
+      "line3": "When infrastructure dictates direction—",
+      "conclusion": "Collapse is only postponed, not avoided."
     }
   },
-  "eco": {
-    "title": "Gensiyo Cognitive Economy Operating System",
-    "desc": "A complete ecosystem for cognitive enhancement, learning growth, innovation experiments, and talent collaboration.",
-    "cards": {
-      "mirror": { "title": "GEN-COG MIRROR™", "subtitle": "Core Engine", "desc": "Cognitive mapping & self-awareness engine" },
-      "learn": { "title": "GEN-LEARN™", "subtitle": "Learning & Growth", "desc": "Platform for learning and growth" },
-      "lab": { "title": "GEN-LAB™", "subtitle": "Innovation Experiments", "desc": "Innovation laboratory" },
-      "connect": { "title": "GEN-CONNECT™", "subtitle": "Collaborate & Talent", "desc": "Collaboration and talent network" }
+  "cognitiveEconomy": {
+    "title": "Cognitive Economy™: Returning Yourself to Yourself",
+    "definition": "Cognitive Economy™ is a complete framework: from individual to organization, from nation to civilization.",
+    "formula": {
+      "title": "Its core formula:",
+      "explanation1": "As world complexity continues to rise, if cognitive stability does not rise in parallel, risk accumulates systematically.",
+      "explanation2": "The task of civilization is not to eliminate complexity, but to maintain autonomy within complexity."
+    },
+    "mission": {
+      "title": "The Mission of Civilization",
+      "content": "Not to eliminate complexity, but to maintain autonomy within complexity."
     }
   },
-  "banner": {
-    "cta": "Free Trial"
+  "coreMetrics": {
+    "title": "Three Core Metrics",
+    "csi": {
+      "title": "CSI — Core Stability Index",
+      "question": "Under pressure, does your cognitive rhythm remain stable?"
+    },
+    "ii": {
+      "title": "II — Insight Index",
+      "question": "Do you see 'events' or 'systems and structures'?"
+    },
+    "dfl": {
+      "title": "DFL — Decision Freedom Level",
+      "question": "How much real choice space do you have left?"
+    },
+    "note": "This is not scoring, not ranking. This is a mirror. Showing you where you are, where risk accumulates, where recovery paths lie."
+  },
+  "footer": {
+    "mission": "The task of civilization is not to eliminate complexity, but to maintain autonomy within complexity."
   }
 }
 

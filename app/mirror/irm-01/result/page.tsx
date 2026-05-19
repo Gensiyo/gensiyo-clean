@@ -1,9 +1,11 @@
-import IRM01Client from "@/components/mirror/IRM01Client";
-import { getLangFromRequest } from "@/lib/lang";
-import ContextPinger from "@/components/mirror/ContextPinger";
+"use client";
+import { Suspense } from "react";
+import IRM01ResultClient from "@/components/mirror/IRM01ResultClient";
 
-export default async function Page() {
-  const lang = await getLangFromRequest();
-  return <IRM01Client lang={lang} />;
+export default function IRM01ResultPage() {
+  return (
+    <Suspense>
+      <IRM01ResultClient />
+    </Suspense>
+  );
 }
-
