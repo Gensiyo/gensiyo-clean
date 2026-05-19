@@ -4,13 +4,13 @@ import Link from "next/link";
 import { useLang } from "@/lib/lang/clientLang";
 import ContentLayout from "@/components/ContentLayout";
 
-export default async function VisualMapPage() {
-  const lang = await useLang();
+export default function VisualMapPage() {
+  const { lang } = useLang();
 
   return (
     <ContentLayout
       title="GENSIYO Visual Map"
-      subtitle={`Language: ${lang.toUpperCase()}`}
+      subtitle={`Language: ${lang}`}
       lang={lang}
       html={`
         <p>This is the public structural map of GENSIYO 1.0.</p>

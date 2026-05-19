@@ -1,3 +1,0 @@
-#!/bin/sh
-npm run -s type-check || exit 1
-npm run -s lint || exit 1

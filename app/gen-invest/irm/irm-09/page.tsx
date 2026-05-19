@@ -9,7 +9,7 @@ import { useLang } from '@/lib/lang/clientLang'
 type Lang = 'zh' | 'en' | 'de'
 type Template = 'career' | 'house' | 'investment' | 'relocation' | 'education' | 'startup' | 'org_strategy' | 'market_entry' | 'tech_decision' | 'custom'
 type Step = 'template' | 'scenario_a' | 'scenario_b' | 'result'
-type FactorKey = 'timeHorizon' | 'reversibility' | 'dependency' | 'resourceCommitment' | 'skillTransferability' | 'environmentalUncertainty' | 'unknownCostExposure' | 'beneficiaryStability' | 'consciousCommitment' | 'beneficiaryStability' | 'consciousCommitment'
+type FactorKey = 'timeHorizon' | 'reversibility' | 'dependency' | 'resourceCommitment' | 'skillTransferability' | 'environmentalUncertainty' | 'unknownCostExposure' | 'beneficiaryStability' | 'consciousCommitment'
 type MetricKey = 'ff' | 'lr' | 'fg'
 
 interface Scores { timeHorizon: number; reversibility: number; dependency: number; resourceCommitment: number; skillTransferability: number; environmentalUncertainty: number; unknownCostExposure: number; beneficiaryStability: number; consciousCommitment: number }
@@ -32,16 +32,16 @@ const BENCHMARKS: Record<Template, Record<MetricKey, [number,number]>> = {
 }
 
 const PRESETS: Record<Template, Scores> = {
-  career:     { timeHorizon:3, reversibility:3, dependency:3, resourceCommitment:3, skillTransferability:2, environmentalUncertainty:3, unknownCostExposure:2, beneficiaryStability:3, consciousCommitment:4, beneficiaryStability:3, consciousCommitment:4 },
-  house:      { timeHorizon:5, reversibility:4, dependency:4, resourceCommitment:5, skillTransferability:3, environmentalUncertainty:2, unknownCostExposure:3, beneficiaryStability:4, consciousCommitment:4, beneficiaryStability:4, consciousCommitment:4 },
-  investment: { timeHorizon:4, reversibility:2, dependency:2, resourceCommitment:4, skillTransferability:3, environmentalUncertainty:4, unknownCostExposure:4, beneficiaryStability:3, consciousCommitment:3, beneficiaryStability:3, consciousCommitment:3 },
-  relocation: { timeHorizon:4, reversibility:3, dependency:4, resourceCommitment:3, skillTransferability:2, environmentalUncertainty:2, unknownCostExposure:3, beneficiaryStability:3, consciousCommitment:3, beneficiaryStability:3, consciousCommitment:3 },
-  education:  { timeHorizon:3, reversibility:2, dependency:2, resourceCommitment:3, skillTransferability:4, environmentalUncertainty:1, unknownCostExposure:2, beneficiaryStability:4, consciousCommitment:4, beneficiaryStability:4, consciousCommitment:4 },
-  startup:    { timeHorizon:4, reversibility:4, dependency:4, resourceCommitment:5, skillTransferability:3, environmentalUncertainty:5, unknownCostExposure:5, beneficiaryStability:3, consciousCommitment:3, beneficiaryStability:3, consciousCommitment:3 },
-  custom:     { timeHorizon:3, reversibility:3, dependency:3, resourceCommitment:3, skillTransferability:3, environmentalUncertainty:3, unknownCostExposure:3, beneficiaryStability:3, consciousCommitment:3, beneficiaryStability:3, consciousCommitment:3 },
-  org_strategy: { timeHorizon:4, reversibility:3, dependency:4, resourceCommitment:4, skillTransferability:3, environmentalUncertainty:3, unknownCostExposure:4, beneficiaryStability:4, consciousCommitment:4, beneficiaryStability:4, consciousCommitment:4 },
-  market_entry: { timeHorizon:4, reversibility:3, dependency:3, resourceCommitment:4, skillTransferability:3, environmentalUncertainty:4, unknownCostExposure:4, beneficiaryStability:3, consciousCommitment:3, beneficiaryStability:3, consciousCommitment:3 },
-  tech_decision: { timeHorizon:5, reversibility:4, dependency:4, resourceCommitment:5, skillTransferability:2, environmentalUncertainty:5, unknownCostExposure:4, beneficiaryStability:3, consciousCommitment:3, beneficiaryStability:3, consciousCommitment:3 },
+  career:     { timeHorizon:3, reversibility:3, dependency:3, resourceCommitment:3, skillTransferability:2, environmentalUncertainty:3, unknownCostExposure:2, beneficiaryStability:3, consciousCommitment:4 },
+  house:      { timeHorizon:5, reversibility:4, dependency:4, resourceCommitment:5, skillTransferability:3, environmentalUncertainty:2, unknownCostExposure:3, beneficiaryStability:4, consciousCommitment:4 },
+  investment: { timeHorizon:4, reversibility:2, dependency:2, resourceCommitment:4, skillTransferability:3, environmentalUncertainty:4, unknownCostExposure:4, beneficiaryStability:3, consciousCommitment:3 },
+  relocation: { timeHorizon:4, reversibility:3, dependency:4, resourceCommitment:3, skillTransferability:2, environmentalUncertainty:2, unknownCostExposure:3, beneficiaryStability:3, consciousCommitment:3 },
+  education:  { timeHorizon:3, reversibility:2, dependency:2, resourceCommitment:3, skillTransferability:4, environmentalUncertainty:1, unknownCostExposure:2, beneficiaryStability:4, consciousCommitment:4 },
+  startup:    { timeHorizon:4, reversibility:4, dependency:4, resourceCommitment:5, skillTransferability:3, environmentalUncertainty:5, unknownCostExposure:5, beneficiaryStability:3, consciousCommitment:3 },
+  custom:     { timeHorizon:3, reversibility:3, dependency:3, resourceCommitment:3, skillTransferability:3, environmentalUncertainty:3, unknownCostExposure:3, beneficiaryStability:3, consciousCommitment:3 },
+  org_strategy: { timeHorizon:4, reversibility:3, dependency:4, resourceCommitment:4, skillTransferability:3, environmentalUncertainty:3, unknownCostExposure:4, beneficiaryStability:4, consciousCommitment:4 },
+  market_entry: { timeHorizon:4, reversibility:3, dependency:3, resourceCommitment:4, skillTransferability:3, environmentalUncertainty:4, unknownCostExposure:4, beneficiaryStability:3, consciousCommitment:3 },
+  tech_decision: { timeHorizon:5, reversibility:4, dependency:4, resourceCommitment:5, skillTransferability:2, environmentalUncertainty:5, unknownCostExposure:4, beneficiaryStability:3, consciousCommitment:3 },
 }
 
 const DEFAULT_SCORES: Scores = { timeHorizon:3, reversibility:3, dependency:3, resourceCommitment:3, skillTransferability:3, environmentalUncertainty:3, unknownCostExposure:3, beneficiaryStability:3, consciousCommitment:3 }
@@ -219,6 +219,24 @@ const FACTOR_EXPLAIN: Record<Lang, Record<FactorKey, { title: string; what: stri
       affects: 'Treibt hauptsächlich Fragility (40%). Je instabiler das Umfeld, desto anfälliger ist das System für Schocks.',
       axiom: 'Axiom 4: Risiko ist selten unsichtbar — es wird oft nur früh nicht bemerkt. Unsicherheit erscheint nicht plötzlich; sie ist bereits zum Zeitpunkt der Entscheidung vorhanden.',
     },
+    unknownCostExposure: {
+      title: 'Unbekannte Kostenexposition',
+      what: 'Wie viel Risiko dieser Entscheidung ist noch unsichtbar? Versteckte Kosten aus Systemkopplung, strukturelle Schäden, unvorhergesehene Kettenreaktionen.',
+      affects: 'Beeinflusst Fragility (20%). Höhere unbekannte Kostenexposition bedeutet größere strukturelle Verletzlichkeit.',
+      axiom: 'Axiom 5: Alle unbekannten Kosten entstehen aus Systemkopplung.',
+    },
+    beneficiaryStability: {
+      title: 'Begünstigten-Stabilität',
+      what: 'Wie stabil ist die langfristige Nachfrage derer, denen diese Entscheidung dient? Je stabiler der Bedarf, desto vorhersehbarer der langfristige Wert.',
+      affects: 'Modifiziert Lock-in Risk Interpretation. Hohe Stabilität + hoher Lock-in = strategisches Pfadbekenntnis.',
+      axiom: 'Axiom 6: Wahrer langfristiger Wert kommt aus bewusster Bindung an etwas, das immer gebraucht wird.',
+    },
+    consciousCommitment: {
+      title: 'Bewusstes Bekenntnis',
+      what: 'Haben Sie diesen Pfad aktiv gewählt? Bewusstes Bekenntnis bedeutet, Sie verstanden die Kosten und wählten sie bewusst.',
+      affects: 'Modifiziert Future Freedom Interpretation. Niedriger FF + hohes Bekenntnis = strategische Wahl.',
+      axiom: 'Axiom 7: Bewusst gewählter Lock-in ist resilient. Erzwungener Lock-in ist fragil.',
+    },
   },
 }
 
@@ -274,7 +292,7 @@ const METRIC_EXPLAIN: Record<Lang, Record<MetricKey, { title: string; definition
       good: 'Score < 40: System is resilient — has buffer capacity for environmental change',
       bad: 'Score > 60: System is fragile — build buffer mechanisms or diversify risk',
     },
-     beneficiaryStability: {
+    beneficiaryStability: {
       title: "Beneficiary Stability",
       what: "How stable is the long-term demand of those this decision serves — users, patients, clients, society? The more stable the beneficiary need, the more predictable the long-term value of this path.",
       affects: "Modifies the interpretation of Lock-in Risk. High beneficiary stability + high lock-in = strategic path commitment, not risk. Low stability + high lock-in = genuine structural risk.",
@@ -286,7 +304,7 @@ const METRIC_EXPLAIN: Record<Lang, Record<MetricKey, { title: string; definition
       affects: "Modifies Future Freedom interpretation. Low FF + high conscious commitment = strategic choice, not loss. Low FF + low conscious commitment = needs re-evaluation.",
       axiom: "Axiom 7: Consciously chosen lock-in is resilient. Forced lock-in is fragile. The difference is not the degree of commitment, but the intentionality behind it.",
     },
- },
+  },
   de: {
     ff: {
       title: 'Future Freedom',
@@ -977,7 +995,7 @@ function ContextAnalyzer({ lang, t, template, onApply }: {
   const factorNames: Record<Lang, Record<string, string>> = {
     zh: { timeHorizon:'时间跨度', reversibility:'可逆程度', dependency:'依赖集中度', resourceCommitment:'资源投入', skillTransferability:'技能可迁移性', environmentalUncertainty:'环境不确定性' },
     en: { timeHorizon:'Time Horizon', reversibility:'Reversibility', dependency:'Dependency', resourceCommitment:'Resource Commitment', skillTransferability:'Skill Transferability', environmentalUncertainty:'Environmental Uncertainty' },
-    de: { timeHorizon:'Zeithorizont', reversibility:'Reversibilität', dependency:'Abhängigkeit', resourceCommitment:'Ressourceneinsatz', skillTransferability:'Skill-Übertragbarkeit', environmentalUncertainty:'Umweltunsicherheit' },
+    de: { timeHorizon:'Zeithorizont', reversibility:'Reversibilität', dependency:'Abhängigkeit', resourceCommitment:'Ressourceneinsatz', skillTransferability:'Skill-Übertragbarkeit', environmentalUncertainty:'Umweltunsicherheit', unknownCostExposure:'Unbekannte Kosten', beneficiaryStability:'Begünstigten-Stabilität', consciousCommitment:'Bewusstes Bekenntnis' },
   }
 
   const templateNames: Record<Lang, Record<string, string>> = {

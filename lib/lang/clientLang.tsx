@@ -3,6 +3,7 @@
 
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { Lang, isValidLang, DEFAULT_LANG } from "./index";
+export type { Lang };
 
 interface LangContextValue {
   lang: Lang;

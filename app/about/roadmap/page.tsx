@@ -5,8 +5,8 @@ import { useLang } from "@/lib/lang/clientLang";
 import MDXPage from "@/components/MDXPage";
 import RoadmapMap from "@/components/RoadmapMap";
 
-export default async function RoadmapPage() {
-  const lang = await useLang();
+export default function RoadmapPage() {
+  const { lang } = useLang();
 
   // 这里不强依赖 md 内容：没有 md 也能工作。
   // 如果你想加 md：以后再接 getAboutRoadmapContent(lang) 即可。
@@ -14,7 +14,7 @@ export default async function RoadmapPage() {
     <div>
       <MDXPage
         title="Roadmap"
-        subtitle={`Language: ${lang.toUpperCase()}`}
+        subtitle={`Language: ${lang}`}
         html={`<p>GENSIYO 2.0 roadmap (visual structure map).</p>`}
       />
 
